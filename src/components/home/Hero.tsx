@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/rea
 import { Activity, Droplets, HeartPulse, MoonStar, Waves, Gauge } from 'lucide-react';
 import { HERO_HEADLINE, HERO_SUB, portalLink } from '../../content/site';
 import { HUMAN_OS_PATH } from '../../content/human-os';
-import { Button, TextLink } from '../ui/primitives';
+import { Button } from '../ui/primitives';
 import { EASE, SplitHeading } from '../ui/motion';
 import { INTRO_DELAY, Magnetic } from '../ui/effects';
 import { FrostedFigure, type FigurePhoto } from '../aura/FrostedFigure';
@@ -257,13 +257,11 @@ export const Hero: React.FC = () => {
                   Book a demo
                 </Button>
               </Magnetic>
-              <Button href="#offer" size="lg" variant="secondary">
+              {/* Opens the Experience Portal, where visitors see it work on their own data. */}
+              <Button href={portalLink('hero')} newTab={false} size="lg" variant="secondary">
                 See how it works
               </Button>
             </div>
-            <TextLink href={portalLink('hero')} className="-mt-1 self-start">
-              Try it on your own data
-            </TextLink>
           </motion.div>
         </div>
 
