@@ -23,6 +23,10 @@ type ButtonProps = {
   className?: string;
   arrow?: boolean;
   disabled?: boolean;
+  /** Outside links open in a new tab unless this is false. */
+  newTab?: boolean;
+  /** Accessible name, when the visible label is shortened on some screens. */
+  label?: string;
 };
 
 const roll = (children: React.ReactNode) => (
@@ -34,7 +38,7 @@ const roll = (children: React.ReactNode) => (
   </span>
 );
 
-export const Button: React.FC<ButtonProps> = ({ children, to, href, onClick, type = 'button', variant = 'primary', size = 'md', className, arrow = true, disabled }) => {
+export const Button: React.FC<ButtonProps> = ({ children, to, href, onClick, type = 'button', variant = 'primary', size = 'md', className, arrow = true, disabled, newTab, label }) => {
   const classes = cn(
     'group relative inline-flex items-center justify-center gap-2.5 rounded-[10px] font-medium tracking-[-0.005em] whitespace-nowrap select-none',
     'transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-out active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none',
@@ -58,32 +62,46 @@ export const Button: React.FC<ButtonProps> = ({ children, to, href, onClick, typ
     </>
   );
 
-  if (to) return <Link to={to} className={classes}>{inner}</Link>;
-  if (href)
+  if (to) return <Link to={to} aria-label={label} className={classes}>{inner}</Link>;
+  if (href) {
+    const blank = newTab ?? href.startsWith('http');
     return (
-      <a href={href} className={classes} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+      <a href={href} aria-label={label} className={classes} target={blank ? '_blank' : undefined} rel={blank ? 'noopener noreferrer' : undefined}>
         {inner}
       </a>
     );
+  }
   return (
-    <button type={type} onClick={onClick} className={classes} disabled={disabled}>
+    <button type={type} onClick={onClick} aria-label={label} className={classes} disabled={disabled}>
       {inner}
     </button>
   );
 };
 
-/* ── Text link with an underline that draws in ── */
+/* ── Text link with an underline that draws in. `to` for pages on the site, `href` for a plain link (same tab). ── */
 
-export const TextLink: React.FC<{ to: string; children: React.ReactNode; className?: string }> = ({ to, children, className }) => (
-  <Link to={to} className={cn('group inline-flex items-center gap-2 text-[15px] font-medium text-fg', className)}>
-    <span className="relative">
-      {children}
-      <span className="absolute left-0 -bottom-0.5 h-px w-full bg-fg/25" />
-      <span className="absolute left-0 -bottom-[3px] h-[3px] w-full origin-left scale-x-0 rounded-full bg-honey-500 transition-transform duration-500 ease-out group-hover:scale-x-100" />
-    </span>
-    <Arrow diagonal className="transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-  </Link>
-);
+export const TextLink: React.FC<{ to?: string; href?: string; children: React.ReactNode; className?: string }> = ({ to, href, children, className }) => {
+  const classes = cn('group inline-flex items-center gap-2 text-[15px] font-medium text-fg', className);
+  const inner = (
+    <>
+      <span className="relative">
+        {children}
+        <span className="absolute left-0 -bottom-0.5 h-px w-full bg-fg/25" />
+        <span className="absolute left-0 -bottom-[3px] h-[3px] w-full origin-left scale-x-0 rounded-full bg-honey-500 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+      </span>
+      <Arrow diagonal className="transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </>
+  );
+  return href ? (
+    <a href={href} className={classes}>
+      {inner}
+    </a>
+  ) : (
+    <Link to={to ?? '/'} className={classes}>
+      {inner}
+    </Link>
+  );
+};
 
 /* ── Section label: "01 — What we offer" ── */
 

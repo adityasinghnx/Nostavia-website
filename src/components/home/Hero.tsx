@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { Activity, Droplets, HeartPulse, MoonStar, Waves, Gauge } from 'lucide-react';
-import { HERO_HEADLINE, HERO_SUB } from '../../content/site';
+import { HERO_HEADLINE, HERO_SUB, portalLink } from '../../content/site';
 import { HUMAN_OS_PATH } from '../../content/human-os';
-import { Button } from '../ui/primitives';
+import { Button, TextLink } from '../ui/primitives';
 import { EASE, SplitHeading } from '../ui/motion';
 import { INTRO_DELAY, Magnetic } from '../ui/effects';
 import { FrostedFigure, type FigurePhoto } from '../aura/FrostedFigure';
@@ -261,6 +261,9 @@ export const Hero: React.FC = () => {
                 See how it works
               </Button>
             </div>
+            <TextLink href={portalLink('hero')} className="-mt-1 self-start">
+              Try it on your own data
+            </TextLink>
           </motion.div>
         </div>
 

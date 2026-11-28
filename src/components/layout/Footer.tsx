@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ABOUT, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LINKEDIN_URL, REGIONS_LINE, company, nav } from '../../content/site';
+import { ABOUT, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LINKEDIN_URL, REGIONS_LINE, company, nav, portalLink } from '../../content/site';
 import { Arrow } from '../ui/primitives';
 import { RegionClocks } from '../ui/LocalTime';
 
@@ -44,6 +44,12 @@ export const Footer: React.FC = () => (
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={portalLink('footer')} className={linkClass}>
+                Try the portal
+                <Arrow diagonal className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+              </a>
+            </li>
           </ul>
         </nav>
 

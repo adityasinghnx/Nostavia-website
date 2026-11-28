@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { nav, CONTACT_EMAIL, FLAGS } from '../../content/site';
+import { nav, portalLink, CONTACT_EMAIL, FLAGS } from '../../content/site';
 import { families, HUMAN_OS_PATH } from '../../content/human-os';
 import { ABOUT_PATH, companyMenu } from '../../content/company';
 import { useLenis } from '../../lib/smooth-scroll';
@@ -199,9 +199,11 @@ export const Nav: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2 relative z-[2]">
-            <Link to="/demo?interest=sales" className="hidden xl:inline-flex items-center h-9 px-3 rounded-[8px] text-[14.5px] font-medium text-fg/60 hover:text-fg transition-colors duration-300">
-              Contact sales
-            </Link>
+            {/* Shortened between lg and xl so it clears the centred menu; the full name stays for screen readers. */}
+            <Button href={portalLink('header')} newTab={false} size="sm" variant="secondary" label="Try it on your data" className="hidden sm:inline-flex">
+              <span className="lg:max-xl:hidden">Try it on your data</span>
+              <span className="hidden lg:max-xl:inline">Try it</span>
+            </Button>
             <Button to="/demo" size="sm" className="hidden sm:inline-flex">
               Book a demo
             </Button>
@@ -250,9 +252,14 @@ export const Nav: React.FC = () => {
               </ul>
             </nav>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="wrap flex flex-col gap-5">
-              <Button to="/demo" size="lg" className="w-full">
-                Book a demo
-              </Button>
+              <div className="flex flex-col gap-2">
+                <Button to="/demo" size="lg" className="w-full">
+                  Book a demo
+                </Button>
+                <Button href={portalLink('header')} newTab={false} size="lg" variant="secondary" className="w-full">
+                  Try it on your data
+                </Button>
+              </div>
               <Link to="/demo?interest=sales" className="text-center text-[15px] text-fg/75">
                 Contact sales
               </Link>

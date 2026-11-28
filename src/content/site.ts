@@ -50,6 +50,12 @@ export const CONTACT_EMAIL = 'contact@nostaviahealth.com';
 export const CONTACT_PHONE = '+91 95983 20559';
 export const CONTACT_PHONE_HREF = 'tel:+919598320559';
 export const CALENDAR_URL = 'https://calendar.app.google/np2snENvPSkgY28j6';
+
+/** The Experience Portal: visitors try Nostavia's health AI on their own data, with no account. */
+export const PORTAL_URL = 'https://try.nostaviahealth.com';
+/** A portal link tagged with where on the site it was clicked. Opens in the same tab. */
+export const portalLink = (medium: 'header' | 'hero' | 'footer') =>
+  `${PORTAL_URL}?utm_source=website&utm_medium=${medium}&utm_campaign=portal`;
 export const LINKEDIN_URL = 'https://lnkd.in/p/dBqTFF95';
 
 export const company = {
