@@ -22,7 +22,7 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
   const flip = i % 2 === 1;
 
   return (
-    <section id={c.id} data-theme={i % 2 ? 'white' : 'canvas'} aria-labelledby={`${c.id}-title`} className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+    <section id={c.id} data-theme={i % 2 ? 'white' : 'canvas'} aria-labelledby={`${c.id}-title`} className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
       <div className="wrap grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <BlurIn className={cn('lg:col-span-6', flip && 'lg:order-2')}>
           <div ref={ref} className="relative overflow-hidden rounded-tile aspect-[5/4]">

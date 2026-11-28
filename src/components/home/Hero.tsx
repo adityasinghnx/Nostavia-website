@@ -179,8 +179,8 @@ const BodyPanel: React.FC = () => {
 
 /** The reading tiles beside the panel. */
 const ReadingWall: React.FC = () => (
-  <div className="grid h-full grid-cols-2 sm:grid-cols-6 auto-rows-[minmax(190px,auto)] sm:grid-rows-[1fr_1fr_0.9fr] gap-1.5">
-    <AuraTile tone="forest" className="col-span-2 sm:col-span-3 sm:row-span-2 flex min-h-[420px] flex-col p-5">
+  <div className="grid h-full grid-cols-2 sm:grid-cols-6 auto-rows-[minmax(170px,auto)] sm:auto-rows-[minmax(190px,auto)] sm:grid-rows-[1fr_1fr_0.9fr] gap-1.5">
+    <AuraTile tone="forest" className="col-span-2 sm:col-span-3 sm:row-span-2 flex min-h-[330px] sm:min-h-[420px] flex-col p-5">
       <TileHead label="Biological age" aside={<span>vs 38 real age</span>} />
       <div className="mt-3 flex items-end justify-between gap-3">
         <Reading value="34" unit="years" />
@@ -188,7 +188,7 @@ const ReadingWall: React.FC = () => (
           −4 <span className="text-[12px] text-fg/70">years</span>
         </p>
       </div>
-      <Vessel className="relative mx-auto mt-2 w-[62%] flex-1 min-h-[200px]" />
+      <Vessel className="relative mx-auto mt-2 w-[50%] sm:w-[62%] flex-1 min-h-[150px] sm:min-h-[200px]" />
       <div className="mt-3 flex items-center justify-between text-[13px]">
         <span className="flex items-center gap-2 text-fg/90">
           Younger

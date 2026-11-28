@@ -20,7 +20,7 @@ export const HiveSection: React.FC = () => {
   const y = useTransform(scrollYProgress, [0, 1], [50, 0]);
 
   return (
-    <section id="hive" data-theme="canvas" aria-labelledby="hive-title" className="relative isolate py-[clamp(6rem,11vw,10.5rem)] overflow-hidden">
+    <section id="hive" data-theme="canvas" aria-labelledby="hive-title" className="relative isolate py-[clamp(4.25rem,11vw,10.5rem)] overflow-hidden">
       <div aria-hidden="true" className="absolute left-1/2 top-[16%] -translate-x-1/2 w-[1200px] max-w-[160vw] h-[700px] bg-[radial-gradient(closest-side,rgba(242,210,122,0.11),transparent)]" />
       <div className="wrap relative">
         <div className="grid lg:grid-cols-12 gap-10 items-end">

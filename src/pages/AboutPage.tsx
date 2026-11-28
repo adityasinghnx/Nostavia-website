@@ -48,7 +48,7 @@ const AboutPage: React.FC = () => {
 
       <TrustBar />
 
-      <section data-theme="white" aria-labelledby="beliefs-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
+      <section data-theme="white" aria-labelledby="beliefs-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)]">
         <div className="wrap">
           <SectionHead id="beliefs-title" label="What we believe" title="Built on *three ideas.*" />
           <ol className="grid lg:grid-cols-3 gap-1.5">
@@ -68,7 +68,7 @@ const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      <section data-theme="canvas" aria-labelledby="how-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
+      <section data-theme="canvas" aria-labelledby="how-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)]">
         <div className="wrap">
           <SectionHead id="how-title" label="How we work" title="One company, *built for regulated care.*" intro={<TextLink to={TRUST_PATH}>Visit the Trust Center</TextLink>} />
           <RuledList items={howWeWork} columns={2} />
@@ -77,7 +77,7 @@ const AboutPage: React.FC = () => {
 
       <GlobalSection index="" theme="white" />
 
-      <section data-theme="canvas" aria-labelledby="principles-about-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
+      <section data-theme="canvas" aria-labelledby="principles-about-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)]">
         <div className="wrap">
           <SectionHead id="principles-about-title" label="Principles" title="The lines *we hold.*" intro="With every customer, in every region." />
           <RuledList items={principles} columns={2} />

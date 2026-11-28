@@ -109,7 +109,7 @@ export const Section: React.FC<{
     id={id}
     data-theme={theme}
     aria-labelledby={labelledBy}
-    className={cn('relative isolate', tight ? 'py-[clamp(4.5rem,8vw,7rem)]' : 'py-[clamp(6rem,11vw,10rem)]', className)}
+    className={cn('relative isolate', tight ? 'py-[clamp(4.5rem,8vw,7rem)]' : 'py-[clamp(4.25rem,11vw,10rem)]', className)}
   >
     {children}
   </section>

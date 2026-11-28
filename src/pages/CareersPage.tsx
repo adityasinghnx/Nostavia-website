@@ -165,7 +165,7 @@ const CareersPage: React.FC = () => {
         }
       />
 
-      <section data-theme="white" aria-labelledby="values-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
+      <section data-theme="white" aria-labelledby="values-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)]">
         <div className="wrap">
           <SectionHead id="values-title" label="Working here" title="What the work *is like.*" />
           <RuledList items={careerValues} columns={2} />
@@ -174,7 +174,7 @@ const CareersPage: React.FC = () => {
 
       <GlobalSection index="" />
 
-      <section id="apply" data-theme="white" aria-labelledby="apply-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+      <section id="apply" data-theme="white" aria-labelledby="apply-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap grid lg:grid-cols-12 gap-14 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionHead id="apply-title" label="Apply" title="Tell us what *you would build.*" className="lg:!grid-cols-1 !mb-8" />

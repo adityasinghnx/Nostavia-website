@@ -57,7 +57,7 @@ export const HumanOsSection: React.FC = () => {
   };
 
   return (
-    <section id="human-os" data-theme="canvas" aria-labelledby="hos-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)]">
+    <section id="human-os" data-theme="canvas" aria-labelledby="hos-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
       <div className="wrap">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">

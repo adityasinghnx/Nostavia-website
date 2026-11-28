@@ -117,7 +117,7 @@ export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
           </AnimatePresence>
         </div>
         <div className="border-t border-white/[0.07] bg-white/[0.015] px-5 py-4">
-          <p className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F4F4F2]/40">
+          <p className="flex items-center justify-between font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#F4F4F2]/45">
             <span>Response</span>
             <span className="text-[#F2D27A]/85">200 OK</span>
           </p>
@@ -127,7 +127,7 @@ export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
                 <span className="text-[#F4F4F2]/80">{m.name}</span>
                 <span className="flex items-center gap-3">
                   <span className="text-[#F4F4F2] tabular-nums">{m.value}</span>
-                  <span className={cn('w-[70px] text-center rounded-[4px] px-2 py-1 text-[10.5px] font-sans font-medium', verdictClass[m.verdict])}>{m.verdict}</span>
+                  <span className={cn('w-[70px] text-center rounded-[4px] px-2 py-1 text-[11.5px] font-sans font-medium', verdictClass[m.verdict])}>{m.verdict}</span>
                 </span>
               </li>
             ))}

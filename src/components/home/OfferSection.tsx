@@ -102,7 +102,7 @@ const ProductCopy: React.FC<{ p: (typeof products)[number] }> = ({ p }) => (
 );
 
 export const OfferSection: React.FC = () => (
-  <section id="offer" data-theme="canvas" aria-labelledby="offer-title" className="relative isolate py-[clamp(6rem,10vw,9rem)] scroll-mt-16">
+  <section id="offer" data-theme="canvas" aria-labelledby="offer-title" className="relative isolate py-[clamp(4.25rem,10vw,9rem)] scroll-mt-16">
     <div className="wrap">
       <div className="grid lg:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
         <div className="lg:col-span-8">

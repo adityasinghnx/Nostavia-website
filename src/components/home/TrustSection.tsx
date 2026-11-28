@@ -20,7 +20,7 @@ export const ControlGrid: React.FC = () => (
     {controls.map((c, i) => {
       const Icon = controlIcons[c.icon];
       return (
-        <Reveal as="li" key={c.title} delay={(i % 3) * 0.06} className="rounded-tile bg-surface p-6 md:p-8 flex min-h-[250px] flex-col justify-between gap-8">
+        <Reveal as="li" key={c.title} delay={(i % 3) * 0.06} className="rounded-tile bg-surface p-6 md:p-8 flex sm:min-h-[250px] flex-col justify-between gap-6 sm:gap-8">
           <div className="flex items-center justify-between">
             <IconSquare size={40}>
               <Icon className="w-[17px] h-[17px]" strokeWidth={1.4} />
@@ -39,7 +39,7 @@ export const ControlGrid: React.FC = () => (
 
 /* Home: how health data is protected, and the rules the platform is built to. */
 export const TrustSection: React.FC<{ index?: string }> = ({ index = '07' }) => (
-  <section id="trust" data-theme="white" aria-labelledby="trust-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)]">
+  <section id="trust" data-theme="white" aria-labelledby="trust-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
     <div className="wrap relative">
       <div className="grid lg:grid-cols-12 gap-10 items-end mb-14 md:mb-20">
         <div className="lg:col-span-7">

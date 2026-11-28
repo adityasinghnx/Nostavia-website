@@ -60,14 +60,14 @@ const TrustPage: React.FC = () => {
         }
       />
 
-      <section id="data" data-theme="canvas" aria-labelledby="data-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+      <section id="data" data-theme="canvas" aria-labelledby="data-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap">
           <SectionHead id="data-title" index="01" label="Data protection" title="Six things that are true *for every customer.*" intro="These are how the platform is built, not options added per contract." />
           <ControlGrid />
         </div>
       </section>
 
-      <section id="regulations" data-theme="white" aria-labelledby="regulations-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+      <section id="regulations" data-theme="white" aria-labelledby="regulations-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap">
           <SectionHead
             id="regulations-title"
@@ -90,7 +90,7 @@ const TrustPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="clinical" data-theme="canvas" aria-labelledby="clinical-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+      <section id="clinical" data-theme="canvas" aria-labelledby="clinical-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap">
           <SectionHead id="clinical-title" index="03" label="Clinical governance" title="Clinicians check the work. *Clinicians make the calls.*" intro={SAFETY_LINE} />
           <Reveal>
@@ -114,7 +114,7 @@ const TrustPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="assurance" data-theme="white" aria-labelledby="assurance-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
+      <section id="assurance" data-theme="white" aria-labelledby="assurance-title" className="relative isolate py-[clamp(4rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionHead id="assurance-title" index="04" label="Agreements and disclosure" title="Ready for *your review.*" className="!mb-8 lg:!grid-cols-1" />

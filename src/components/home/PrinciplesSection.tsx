@@ -8,7 +8,7 @@ import { Ripple } from '../aura/art';
 
 /* Principles as an editorial list: a pinned heading on the left with the safety line on a quiet tile, four statements set large on the right. */
 export const PrinciplesSection: React.FC<{ index?: string }> = ({ index = '06' }) => (
-  <section id="principles" data-theme="canvas" aria-labelledby="principles-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)]">
+  <section id="principles" data-theme="canvas" aria-labelledby="principles-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
     <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">

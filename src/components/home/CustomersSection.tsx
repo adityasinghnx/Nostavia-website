@@ -39,7 +39,7 @@ export const CustomersSection: React.FC = () => {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="customers" data-theme="white" aria-labelledby="customers-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)] overflow-hidden">
+    <section id="customers" data-theme="white" aria-labelledby="customers-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)] overflow-hidden">
       <div className="wrap">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-8">

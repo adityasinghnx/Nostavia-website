@@ -30,7 +30,7 @@ export const GlobalSection: React.FC<{ index?: string; theme?: 'canvas' | 'white
   const openCount = now.filter((n) => n.open).length;
 
   return (
-    <section id="global" data-theme={theme} aria-labelledby="global-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)]">
+    <section id="global" data-theme={theme} aria-labelledby="global-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
       <div className="wrap">
         <div className="grid lg:grid-cols-12 gap-10 items-end mb-14 md:mb-20">
           <div className="lg:col-span-7">

@@ -11,7 +11,7 @@ import { StudioShowcase } from '../visuals/StudioShowcase';
 import { StudioSteps } from '../page/StudioSteps';
 
 export const StudioSection: React.FC = () => (
-  <section id="studio" data-theme="white" aria-labelledby="studio-title" className="relative isolate py-[clamp(6rem,11vw,10.5rem)] overflow-clip">
+  <section id="studio" data-theme="white" aria-labelledby="studio-title" className="relative isolate py-[clamp(4.25rem,11vw,10.5rem)] overflow-clip">
     <div className="wrap">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
         <div className="lg:col-span-8">
@@ -31,17 +31,17 @@ export const StudioSection: React.FC = () => (
         <StudioShowcase />
       </Reveal>
 
-      <ul className="mt-12 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
+      <ul className="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-1.5">
         {studioBuilds.map((b, i) => {
           const Icon = buildIcons[i];
           return (
-            <Reveal as="li" key={b.title} delay={i * 0.05} className="flex min-h-[210px] flex-col justify-between gap-8 rounded-tile bg-surface p-6">
+            <Reveal as="li" key={b.title} delay={i * 0.05} className="flex min-h-[180px] sm:min-h-[210px] flex-col justify-between gap-6 sm:gap-8 rounded-tile bg-surface p-4 sm:p-6">
               <IconSquare>
                 <Icon className="h-4 w-4" strokeWidth={1.4} />
               </IconSquare>
               <div>
-                <h3 className="text-[20px] font-[500] tracking-[-0.015em]">{b.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-fg/55 max-w-[30ch]">{b.body}</p>
+                <h3 className="text-[17px] sm:text-[20px] font-[500] tracking-[-0.015em]">{b.title}</h3>
+                <p className="mt-2 text-[13.5px] sm:text-[14.5px] leading-relaxed text-fg/55 max-w-[30ch]">{b.body}</p>
               </div>
             </Reveal>
           );
