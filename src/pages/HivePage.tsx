@@ -102,7 +102,7 @@ const HivePage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <Label>You stay in control</Label>
-              <SplitHeading id="control-title" className="t-h1 mt-6 max-w-[11ch]" text="A Bee earns its freedom." />
+              <SplitHeading id="control-title" className="t-h2 mt-6 max-w-[11ch]" text="A Bee earns its freedom." />
             </div>
           </div>
           <ol className="lg:col-span-7 border-t border-fg/[0.14]">

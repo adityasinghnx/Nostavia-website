@@ -15,7 +15,7 @@ export const RegionClocks: React.FC<{ className?: string }> = ({ className }) =>
   return (
     <ul className={cn('grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5', className)}>
       {REGIONS.map((r, i) => (
-        <li key={r.name} className="rounded-tile bg-surface px-5 py-5 flex flex-col gap-3">
+        <li key={r.name} className="sheet px-5 py-5 flex flex-col gap-3">
           <span className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] text-fg/85">
             {r.name}
           </span>

@@ -76,9 +76,9 @@ const TrustPage: React.FC = () => {
             title="Built to the rules *where we work.*"
             intro="We name a standard here only when the work behind it is done. Working somewhere else? Ask us how the platform maps to your rules."
           />
-          <ul className="grid md:grid-cols-2 gap-4">
+          <ul className="grid md:grid-cols-2 gap-1.5">
             {regulations.map((r, i) => (
-              <Reveal as="li" key={r.region} delay={i * 0.06} className="rounded-tile bg-surface p-8 md:p-10 flex flex-col gap-8 min-h-[280px] justify-between">
+              <Reveal as="li" key={r.region} delay={i * 0.06} className="sheet p-8 md:p-10 flex flex-col gap-8 min-h-[280px] justify-between">
                 <span className="w-fit rounded-[5px] bg-fg/[0.06] px-2 py-1 text-[12px] font-medium leading-none text-fg/70">{r.region}</span>
                 <div>
                   <h3 className="t-h3 max-w-[22ch]">{r.name}</h3>
@@ -98,7 +98,7 @@ const TrustPage: React.FC = () => {
           </Reveal>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
             {advisors.map((a, i) => (
-              <Reveal as="li" key={a.name} delay={(i % 4) * 0.05} className="rounded-tile bg-surface p-6 md:p-7 flex flex-col gap-4 min-h-[200px]">
+              <Reveal as="li" key={a.name} delay={(i % 4) * 0.05} className="sheet p-6 md:p-7 flex flex-col gap-4 min-h-[200px]">
                 <p className="text-[19px] leading-tight font-[500] tracking-[-0.02em]">{a.name}</p>
                 <div className="mt-auto">
                   <p className="text-[14px] text-fg/70">{a.role}</p>

@@ -17,6 +17,8 @@
 
 :root {
   --photo-filter: saturate(0.58) sepia(0.12) contrast(0.95) brightness(1.06);
+  /* The spectrum: every aura tone in one sweep. Brand moments only (footer wordmark, progress rails). */
+  --spectrum: linear-gradient(90deg, #2f6a3b 0%, #8db77a 26%, #e1c45a 50%, #ec8c66 72%, #6a8396 100%);
 }
 
 :root,
@@ -142,11 +144,12 @@ html.lenis body {
     letter-spacing: -0.035em;
     font-weight: 390;
   }
+  /* Every section title on every page. The hero is the only larger type. */
   .t-h2 {
-    font-size: clamp(1.95rem, 3.4vw, 3.25rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-    font-weight: 400;
+    font-size: clamp(2.05rem, 3.7vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.032em;
+    font-weight: 390;
   }
   .t-h3 {
     font-size: clamp(1.3rem, 1.7vw, 1.6rem);
@@ -186,6 +189,30 @@ html.lenis body {
 
   .hairline {
     border-color: rgb(var(--fg) / 0.1);
+  }
+
+  /* Sheet: the one card for content without colour. White, a hairline, the tile radius. */
+  .sheet {
+    background: #fcfcfb;
+    border: 1px solid rgb(21 21 21 / 0.07);
+    border-radius: 8px;
+    color: #151515;
+  }
+  [data-theme='white'] .sheet {
+    background: #f6f6f4;
+  }
+  a.sheet,
+  button.sheet {
+    transition: border-color 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1), background-color 400ms;
+  }
+  a.sheet:hover,
+  button.sheet:hover {
+    border-color: rgb(21 21 21 / 0.14);
+    box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.28);
+  }
+
+  .spectrum {
+    background-image: var(--spectrum);
   }
 
   /* Natural, slightly softened photography */

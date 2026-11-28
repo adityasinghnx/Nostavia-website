@@ -129,6 +129,17 @@ export const IconSquare: React.FC<{ children: React.ReactNode; className?: strin
   );
 };
 
+/** The small aura: a gradient square with a white line icon. The icon of every content card, in its product's tone. */
+export const AuraChip: React.FC<{ tone: AuraTone; children: React.ReactNode; size?: number; className?: string }> = ({ tone, children, size = 44, className }) => (
+  <span
+    aria-hidden="true"
+    className={cn('aura inline-grid shrink-0 place-items-center rounded-[8px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]', toneClass[tone], className)}
+    style={{ width: size, height: size }}
+  >
+    {children}
+  </span>
+);
+
 /** "Sample data", as it travels with every product view. */
 export const SampleNote: React.FC<{ className?: string; children?: React.ReactNode }> = ({ className, children = 'Sample data' }) => (
   <span className={cn('inline-flex items-center text-[11.5px] text-fg/45', className)}>

@@ -13,7 +13,7 @@ export const PrinciplesSection: React.FC<{ index?: string }> = ({ index = '06' }
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
           <Label index={index || undefined}>Principles</Label>
-          <SplitHeading id="principles-title" className="t-h1 mt-6 max-w-[11ch]" text="Health AI, with *people in charge.*" />
+          <SplitHeading id="principles-title" className="t-h2 mt-6 max-w-[11ch]" text="Health AI, with *people in charge.*" />
           <Reveal className="mt-10">
             <AuraTile tone="slate" className="flex items-center gap-5 p-5 max-w-[440px]">
               <Ripple className="h-[84px] w-[84px] shrink-0" rings={5} />

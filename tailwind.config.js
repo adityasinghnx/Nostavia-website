@@ -74,8 +74,8 @@ export default {
         site: '1440px',
       },
       borderRadius: {
-        tile: '6px',
-        panel: '10px',
+        tile: '8px',
+        panel: '14px',
       },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.22, 1, 0.36, 1)',

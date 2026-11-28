@@ -13,7 +13,7 @@ export const StudioSteps: React.FC = () => {
   return (
     <ol ref={ref} className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12 pt-10">
       <span aria-hidden="true" className="absolute left-0 right-0 top-0 h-px bg-fg/15" />
-      <motion.span aria-hidden="true" style={{ scaleX: reduce ? 1 : fill }} className="absolute left-0 right-0 -top-px h-[3px] rounded-full origin-left bg-[linear-gradient(90deg,#2F6A3B_0%,#9DBF88_30%,#E0B155_62%,#EC8C66_100%)]" />
+      <motion.span aria-hidden="true" style={{ scaleX: reduce ? 1 : fill }} className="spectrum absolute left-0 right-0 -top-px h-[3px] rounded-full origin-left" />
       {studioSteps.map((s, i) => (
         <Reveal as="li" key={s.n} delay={i * 0.07} className="relative">
           <span aria-hidden="true" className="absolute -top-10 left-0 h-3 w-px -translate-y-1/2 bg-fg/30" />

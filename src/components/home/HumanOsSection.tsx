@@ -4,8 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { familiesIn, groups, HUMAN_OS_PATH, usage, type Family, type GroupId } from '../../content/human-os';
 import { FLAGS } from '../../content/site';
 import { cn } from '../../lib/cn';
-import { Arrow, Label, TextLink } from '../ui/primitives';
-import { EASE, Reveal, SplitHeading } from '../ui/motion';
+import { Arrow } from '../ui/primitives';
+import { EASE, Reveal } from '../ui/motion';
+import { SectionHead } from '../page/PageKit';
 import { AuraTile, TileHead, type AuraTone } from '../aura/kit';
 
 /** Each family keeps one aura across the site. */
@@ -45,7 +46,7 @@ export const FamilyModules: React.FC<{ family: Family; dense?: boolean }> = ({ f
     <p className="text-[15px] leading-relaxed text-fg/60">{family.does}</p>
   );
 
-export const HumanOsSection: React.FC = () => {
+export const HumanOsSection: React.FC<{ index?: string }> = ({ index = '03' }) => {
   const [group, setGroup] = useState<GroupId>('customers');
   const list = familiesIn(group);
   const [activeId, setActiveId] = useState(list[0].id);
@@ -59,16 +60,15 @@ export const HumanOsSection: React.FC = () => {
   return (
     <section id="human-os" data-theme="canvas" aria-labelledby="hos-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
       <div className="wrap">
-        <div className="grid lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-7">
-            <Label index="03">Human OS · Ready-made</Label>
-            <SplitHeading id="hos-title" className="t-h1 mt-6 max-w-[14ch]" text="Health AI modules, ready to switch on." />
-          </div>
-          <Reveal className="lg:col-span-5 flex flex-col gap-6">
-            <p className="t-lead text-fg/60 text-pretty">Modules for the people you serve and the team that serves them. Switch one on through our API, without a new app release.</p>
-            <TextLink to={HUMAN_OS_PATH}>Explore Human OS</TextLink>
-          </Reveal>
-        </div>
+        <SectionHead
+          id="hos-title"
+          index={index}
+          label="Human OS · Ready-made"
+          title="Health AI modules, *ready to switch on.*"
+          intro="Modules for the people you serve and the team that serves them. Switch one on through our API, without a new app release."
+          link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS' }}
+          className="!mb-0"
+        />
 
         <Reveal className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-fg/10 pb-6">
           <GroupSwitch id="home-hos" value={group} onChange={switchTo} />

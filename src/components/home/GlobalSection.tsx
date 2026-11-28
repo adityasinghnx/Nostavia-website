@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { REGIONS } from '../../content/site';
-import { Label } from '../ui/primitives';
-import { Reveal, SplitHeading } from '../ui/motion';
+import { Reveal } from '../ui/motion';
+import { SectionHead } from '../page/PageKit';
 import { cn } from '../../lib/cn';
 
 /** Working hours shaded on each day line. */
@@ -32,17 +32,13 @@ export const GlobalSection: React.FC<{ index?: string; theme?: 'canvas' | 'white
   return (
     <section id="global" data-theme={theme} aria-labelledby="global-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
       <div className="wrap">
-        <div className="grid lg:grid-cols-12 gap-10 items-end mb-14 md:mb-20">
-          <div className="lg:col-span-7">
-            <Label index={index}>Global</Label>
-            <SplitHeading id="global-title" className="t-h1 mt-6 max-w-[12ch]" text="One platform, *five regions.*" />
-          </div>
-          <Reveal className="lg:col-span-5">
-            <p className="text-[16px] leading-relaxed text-fg/60 text-pretty">
-              Health businesses across India, the UAE, Europe, the USA and Australia work with Nostavia. Wherever you are, your data stays in the region you work in.
-            </p>
-          </Reveal>
-        </div>
+        <SectionHead
+          id="global-title"
+          index={index || undefined}
+          label="Global"
+          title="One platform, *five regions.*"
+          intro="Health businesses across India, the UAE, Europe, the USA and Australia work with Nostavia. Wherever you are, your data stays in the region you work in."
+        />
 
         <Reveal>
           {/* Hour scale, aligned with the day lines below */}
@@ -62,7 +58,7 @@ export const GlobalSection: React.FC<{ index?: string; theme?: 'canvas' | 'white
             {REGIONS.map((r, i) => {
               const n = now[i];
               return (
-                <li key={r.name} className="grid grid-cols-[1fr_auto] md:grid-cols-[11rem_1fr_11rem] items-center gap-x-8 gap-y-4 rounded-tile bg-surface px-5 py-5 md:px-6">
+                <li key={r.name} className="grid grid-cols-[1fr_auto] md:grid-cols-[11rem_1fr_11rem] items-center gap-x-8 gap-y-4 sheet px-5 py-5 md:px-6">
                   <p className="text-[clamp(1.3rem,2vw,1.75rem)] leading-none tracking-[-0.025em] font-[400]">{r.name}</p>
 
                   {/* The day as a strip: the working day in colour, a honey mark at the time now */}

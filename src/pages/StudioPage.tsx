@@ -4,7 +4,7 @@ import { useSeo } from '../lib/useSeo';
 import { FLAGS, STUDIO, STUDIO_PATH } from '../content/site';
 import { STUDIO_PROMISE, STUDIO_SUB, studioBuilds } from '../content/studio';
 import { PageArt, PageHero, SectionHead } from '../components/page/PageKit';
-import { IconSquare } from '../components/aura/kit';
+import { AuraChip } from '../components/aura/kit';
 import { Blueprint } from '../components/aura/art';
 import { StudioSteps } from '../components/page/StudioSteps';
 import { FinalCta } from '../components/home/FinalCta';
@@ -52,9 +52,9 @@ const StudioPage: React.FC = () => {
               return (
                 <Reveal as="li" key={b.title} delay={(i % 4) * 0.05} className="group grid grid-cols-[3.5rem_1fr] md:grid-cols-12 items-center gap-x-6 gap-y-2 py-8 md:py-10 border-b border-fg/[0.1]">
                   <span className="md:col-span-1">
-                    <IconSquare size={44}>
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.4} />
-                    </IconSquare>
+                    <AuraChip tone="ember">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.3} />
+                    </AuraChip>
                   </span>
                   <h3 className="md:col-span-6 text-[clamp(1.6rem,3.2vw,2.75rem)] leading-[1.05] tracking-[-0.03em] font-[400]">{b.title}</h3>
                   <p className="col-start-2 md:col-start-auto md:col-span-5 text-[16px] leading-relaxed text-fg/55">{b.body}</p>
@@ -75,7 +75,7 @@ const StudioPage: React.FC = () => {
       <Section theme="white" labelledBy="studio-promise" className="overflow-hidden">
         <div className="wrap grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
-            <SplitHeading id="studio-promise" className="t-h1 max-w-[14ch]" text={STUDIO_PROMISE} />
+            <SplitHeading id="studio-promise" className="t-h2 max-w-[14ch]" text={STUDIO_PROMISE} />
             <Reveal className="mt-10">
               <Button to="/demo" size="lg">
                 Talk to us about a build

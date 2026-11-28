@@ -115,7 +115,7 @@ export const Footer: React.FC = () => (
       <div
         className="w-full aspect-[5253/1381] translate-y-[22%]"
         style={{
-          background: 'linear-gradient(100deg, #2f6a3b 0%, #8db77a 26%, #e1c45a 50%, #ec8c66 72%, #6a8396 100%)',
+          backgroundImage: 'var(--spectrum)',
           WebkitMaskImage: 'url(/logo.png)',
           maskImage: 'url(/logo.png)',
           WebkitMaskSize: '100% 100%',

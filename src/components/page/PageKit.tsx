@@ -1,10 +1,10 @@
 import React from 'react';
-import { Label } from '../ui/primitives';
+import { Label, TextLink } from '../ui/primitives';
 import { Reveal, SplitHeading } from '../ui/motion';
 import { cn } from '../../lib/cn';
 import { AuraTile, TileHead, type AuraTone } from '../aura/kit';
 
-/* Building blocks shared by the inner pages. */
+/* Building blocks shared by the home page and the inner pages. */
 
 /** The page's signature tile: one aura with its drawing, beside the hero title. */
 export const PageArt: React.FC<{ tone: AuraTone; label: string; caption?: string; children: React.ReactNode; className?: string }> = ({ tone, label, caption, children, className }) => (
@@ -59,22 +59,31 @@ export const PageHero: React.FC<{
   </section>
 );
 
+/**
+ * The one section head, on every page: index and label over a honey rule, the title
+ * (grey second half in *asterisks*), and an intro with at most one link on the right.
+ */
 export const SectionHead: React.FC<{
   label: string;
   index?: string;
   title: string;
   id: string;
   intro?: React.ReactNode;
+  link?: { to: string; label: string };
+  actions?: React.ReactNode;
   className?: string;
-}> = ({ label, index, title, id, intro, className }) => (
+  titleClassName?: string;
+}> = ({ label, index, title, id, intro, link, actions, className, titleClassName }) => (
   <div className={cn('grid lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-14 md:mb-20', className)}>
     <div className="lg:col-span-7">
       <Label index={index}>{label}</Label>
-      <SplitHeading id={id} className="t-h2 mt-6" text={title} />
+      <SplitHeading id={id} className={cn('t-h2 mt-6 max-w-[20ch]', titleClassName)} text={title} />
     </div>
-    {intro && (
-      <Reveal className="lg:col-span-5">
-        <div className="text-[16px] leading-relaxed text-fg/60 text-pretty">{intro}</div>
+    {(intro || link || actions) && (
+      <Reveal className="lg:col-span-5 flex flex-col items-start gap-6">
+        {intro && <div className="text-[16px] leading-relaxed text-fg/60 text-pretty max-w-[46ch]">{intro}</div>}
+        {actions}
+        {link && <TextLink to={link.to}>{link.label}</TextLink>}
       </Reveal>
     )}
   </div>

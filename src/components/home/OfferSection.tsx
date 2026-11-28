@@ -5,8 +5,9 @@ import { products, ways } from '../../content/offer';
 import { FLAGS } from '../../content/site';
 import { families } from '../../content/human-os';
 import { bees } from '../../content/bees';
-import { Arrow, Label } from '../ui/primitives';
-import { EASE, Reveal, SplitHeading } from '../ui/motion';
+import { Arrow } from '../ui/primitives';
+import { EASE, Reveal } from '../ui/motion';
+import { SectionHead } from '../page/PageKit';
 import { HiveMark } from '../ui/marks';
 import { BeeAvatar } from '../hive/HiveConsole';
 import { AuraTile, TileHead } from '../aura/kit';
@@ -101,18 +102,17 @@ const ProductCopy: React.FC<{ p: (typeof products)[number] }> = ({ p }) => (
   </div>
 );
 
-export const OfferSection: React.FC = () => (
+export const OfferSection: React.FC<{ index?: string }> = ({ index = '01' }) => (
   <section id="offer" data-theme="canvas" aria-labelledby="offer-title" className="relative isolate py-[clamp(4.25rem,10vw,9rem)] scroll-mt-16">
     <div className="wrap">
-      <div className="grid lg:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
-        <div className="lg:col-span-8">
-          <Label index="01">What we offer</Label>
-          <SplitHeading id="offer-title" className="t-h1 mt-6 max-w-[14ch]" text={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products. Ready-made or *built for you.*'} />
-        </div>
-        <Reveal className="lg:col-span-4">
-          <p className="text-[16px] leading-relaxed text-fg/60">{FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Start with what is ready, and have us build what is not.'}</p>
-        </Reveal>
-      </div>
+      <SectionHead
+        id="offer-title"
+        index={index}
+        label="What we offer"
+        title={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products. Ready-made or *built for you.*'}
+        intro={FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Start with what is ready, and have us build what is not. Both run on the same health AI.'}
+        className="!mb-12 md:!mb-16"
+      />
 
       <div className="grid md:grid-cols-2 gap-1.5">
         <Reveal className="h-full">
@@ -139,38 +139,39 @@ export const OfferSection: React.FC = () => (
 
       {/* How you use them */}
       {FLAGS.SHOW_HIVE && (
-        <Reveal delay={0.1} className="mt-1.5">
-          <AuraTile tone="sun" to={hive.to} label={hive.headline} className="p-6 md:p-8">
-            <div className="grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7">
-                <p className="t-label text-fg/80 flex items-center gap-2">
-                  <HiveMark className="w-4 h-4" /> How you use them
-                </p>
-                <h3 className="mt-5 text-[clamp(1.8rem,2.8vw,2.5rem)] leading-none tracking-[-0.035em]">{hive.headline}</h3>
-                <p className="mt-4 text-[15.5px] leading-relaxed text-fg/80 max-w-[44ch]">{hive.body}</p>
+        <>
+          <Reveal delay={0.1} className="mt-1.5">
+            <AuraTile tone="sun" to={hive.to} label={hive.headline} className="p-6 md:p-8">
+              <div className="grid lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <p className="t-label text-fg/80 flex items-center gap-2">
+                    <HiveMark className="w-4 h-4" /> How you use them
+                  </p>
+                  <h3 className="mt-5 text-[clamp(1.8rem,2.8vw,2.5rem)] leading-none tracking-[-0.035em]">{hive.headline}</h3>
+                  <p className="mt-4 text-[15.5px] leading-relaxed text-fg/80 max-w-[44ch]">{hive.body}</p>
+                </div>
+                <div className="lg:col-span-5 flex items-center lg:justify-end gap-4">
+                  <span className="flex -space-x-3">
+                    {bees.slice(0, 5).map((b) => (
+                      <BeeAvatar key={b.id} id={b.id} size={46} className="ring-2 ring-white/40" />
+                    ))}
+                  </span>
+                  <Arrow diagonal className="w-5 h-5" />
+                </div>
               </div>
-              <div className="lg:col-span-5 flex items-center lg:justify-end gap-4">
-                <span className="flex -space-x-3">
-                  {bees.slice(0, 5).map((b) => (
-                    <BeeAvatar key={b.id} id={b.id} size={46} className="ring-2 ring-white/40" />
-                  ))}
-                </span>
-                <Arrow diagonal className="w-5 h-5" />
-              </div>
-            </div>
-          </AuraTile>
-        </Reveal>
+            </AuraTile>
+          </Reveal>
+          <Reveal delay={0.15} className="mt-1.5">
+            <Link to={api.to} className="sheet group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-5 md:px-8">
+              <span className="flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1">
+                <span className="text-[17px] tracking-[-0.01em] text-fg">{api.headline}</span>
+                <span className="text-[15px] text-fg/55">{api.body}</span>
+              </span>
+              <Arrow diagonal className="h-4 w-4 shrink-0 text-fg/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Reveal>
+        </>
       )}
-
-      <Reveal delay={0.15} className="mt-1.5">
-        <Link to={api.to} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-tile bg-surface px-6 py-5 md:px-8 transition-colors hover:bg-white">
-          <span className="flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1">
-            <span className="text-[17px] tracking-[-0.01em] text-fg">{api.headline}</span>
-            <span className="text-[15px] text-fg/55">{api.body}</span>
-          </span>
-          <Arrow diagonal className="h-4 w-4 shrink-0 text-fg/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </Link>
-      </Reveal>
     </div>
   </section>
 );

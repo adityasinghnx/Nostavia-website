@@ -113,7 +113,7 @@ const DemoPage: React.FC = () => {
         </div>
 
         <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.3}>
-          <div className="rounded-panel bg-surface p-6 sm:p-9 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.3)] ring-1 ring-fg/[0.04]">
+          <div className="sheet !rounded-panel p-6 sm:p-9 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.3)]">
             <AnimatePresence mode="wait">
               {state === 'done' ? (
                 <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="py-10 flex flex-col items-start gap-6" role="status">

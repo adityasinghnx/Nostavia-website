@@ -6,16 +6,7 @@ import { Globe } from '../components/aura/art';
 import { FinalCta } from '../components/home/FinalCta';
 import { Button, Section } from '../components/ui/primitives';
 import { Reveal } from '../components/ui/motion';
-
-/* The SDK Portal has no public URL yet: both buttons lead to the demo form, tagged for developers. */
-const PORTAL_CTA = '/demo?interest=developers';
-
-const portal = [
-  { title: 'Sign up', body: 'Create your SDK Portal account.' },
-  { title: 'API keys', body: 'Get keys for your team in one place.' },
-  { title: 'Docs', body: 'Guides and the API reference.' },
-  { title: 'Usage', body: 'Track what your app is calling.' },
-];
+import { PORTAL_CTA, portal } from '../content/developers';
 
 const DevelopersPage: React.FC = () => {
   useSeo({

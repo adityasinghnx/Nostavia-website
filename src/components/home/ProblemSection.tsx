@@ -68,23 +68,21 @@ const Glue: React.FC = () => {
       <circle cx={C.x} cy={C.y} r="96" fill="none" stroke="rgb(var(--fg) / 0.07)" />
       <circle cx={C.x} cy={C.y} r="80" fill="none" stroke="rgb(var(--fg) / 0.1)" strokeDasharray="2 5" />
       <circle cx={C.x} cy={C.y} r="64" fill="rgb(var(--bg))" stroke="rgb(var(--fg) / 0.14)" />
-      <circle cx={C.x} cy={C.y - 30} r="13" fill="#F2D27A" opacity="0.25" />
-      <circle cx={C.x} cy={C.y - 30} r="5" fill="#F2D27A" stroke="rgba(201,154,46,0.35)" strokeWidth="0.8" />
-      <text x={C.x} y={C.y + 6} textAnchor="middle" fontSize="18" fill="rgb(var(--fg))" style={{ fontFamily: 'inherit', letterSpacing: '-0.02em', fontWeight: 450 }}>
+      <text x={C.x} y={C.y - 2} textAnchor="middle" fontSize="18" fill="rgb(var(--fg))" style={{ fontFamily: 'inherit', letterSpacing: '-0.02em', fontWeight: 450 }}>
         Your team
       </text>
-      <text x={C.x} y={C.y + 26} textAnchor="middle" fontSize="12" fill="rgb(var(--fg) / 0.45)" style={{ fontFamily: 'inherit' }}>
+      <text x={C.x} y={C.y + 18} textAnchor="middle" fontSize="12" fill="rgb(var(--fg) / 0.45)" style={{ fontFamily: 'inherit' }}>
         by hand
       </text>
     </svg>
   );
 };
 
-export const ProblemSection: React.FC = () => (
+export const ProblemSection: React.FC<{ index?: string }> = ({ index = '02' }) => (
   <section id="problem" data-theme="white" aria-labelledby="problem-title" className="relative isolate py-[clamp(4.25rem,11vw,10.5rem)] overflow-hidden">
     <div className="wrap grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
       <div className="lg:col-span-5">
-        <Label index="02">The problem</Label>
+        <Label index={index}>The problem</Label>
         <SplitHeading id="problem-title" className="t-h2 mt-6" text={problems.heading} />
         <ol className="mt-10 border-t border-fg/[0.12]">
           {problems.items.map((item, i) => (
@@ -100,7 +98,7 @@ export const ProblemSection: React.FC = () => (
           <Glue />
         </div>
         {/* Phones: the diagram's labels would be too small, so the systems sit as chips around the team */}
-        <div className="sm:hidden rounded-tile bg-surface p-5" role="img" aria-label="Ten everyday systems, all connected only through your team, who move the work between them by hand.">
+        <div className="sm:hidden sheet p-5" role="img" aria-label="Ten everyday systems, all connected only through your team, who move the work between them by hand.">
           <ul aria-hidden="true" className="flex flex-wrap justify-center gap-1.5">
             {problems.systems.slice(0, 5).map((s) => (
               <li key={s} className="rounded-[7px] border border-fg/10 bg-bg px-2.5 py-1.5 text-[13px] text-fg/75">{s}</li>
@@ -110,7 +108,6 @@ export const ProblemSection: React.FC = () => (
             <span className="absolute left-1/2 top-[-14px] bottom-[-14px] w-px -translate-x-1/2 bg-fg/15" />
             <span className="relative grid h-28 w-28 place-items-center rounded-full border border-fg/15 bg-bg text-center">
               <span>
-                <span className="mx-auto mb-2 block h-2 w-2 rounded-full bg-honey shadow-[0_0_10px_rgba(242,210,122,0.9)]" />
                 <span className="block text-[16px] leading-none tracking-[-0.02em]">Your team</span>
                 <span className="mt-1.5 block text-[12px] text-fg/45">by hand</span>
               </span>

@@ -106,7 +106,7 @@ const HumanOsPage: React.FC = () => {
               ) : FLAGS.SHOW_MODULE_NAMES && (
                 <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-1.5 content-start">
                   {f.modules.map((m, i) => (
-                    <Reveal as="li" key={m.name} delay={(i % 2) * 0.05} className="group rounded-tile bg-surface p-6 min-h-[170px] flex flex-col justify-between gap-6">
+                    <Reveal as="li" key={m.name} delay={(i % 2) * 0.05} className="group sheet p-6 min-h-[170px] flex flex-col justify-between gap-6">
                       <h4 className="text-[18px] font-[500] tracking-[-0.015em]">
                         {m.name}
                       </h4>
@@ -124,7 +124,7 @@ const HumanOsPage: React.FC = () => {
       <Section theme="white" labelledBy="usage-title">
         <div className="wrap">
           <Label>{FLAGS.SHOW_HIVE ? 'Three ways to use it' : 'Two ways to use it'}</Label>
-          <h2 id="usage-title" className="t-h1 mt-6 max-w-[21ch] text-balance">
+          <h2 id="usage-title" className="t-h2 mt-6 max-w-[21ch] text-balance">
             {FLAGS.SHOW_HIVE ? 'Run it in Hive, build it in, or have us build around it.' : 'Build it into your app, or have us build around it.'}
           </h2>
           <ul className={cn('mt-14 grid gap-1.5', usage.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>

@@ -4,8 +4,8 @@ import { customerTypes, type CustomerType } from '../../content/customers';
 import { getBee } from '../../content/bees';
 import { FLAGS } from '../../content/site';
 import { cn } from '../../lib/cn';
-import { Label, TextLink } from '../ui/primitives';
-import { EASE, Reveal, SplitHeading } from '../ui/motion';
+import { EASE, Reveal } from '../ui/motion';
+import { SectionHead } from '../page/PageKit';
 import { BeeAvatar } from '../hive/HiveConsole';
 import { PhotoBlur } from '../ui/effects';
 
@@ -35,22 +35,21 @@ export const PanelBody: React.FC<{ c: CustomerType }> = ({ c }) => (
   </>
 );
 
-export const CustomersSection: React.FC = () => {
+export const CustomersSection: React.FC<{ index?: string }> = ({ index = '09' }) => {
   const [active, setActive] = useState(0);
 
   return (
     <section id="customers" data-theme="white" aria-labelledby="customers-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)] overflow-hidden">
       <div className="wrap">
-        <div className="grid lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8">
-            <Label index="09">Who we work with</Label>
-            <SplitHeading id="customers-title" className="t-h1 mt-6" text="Built for the businesses that keep people healthy." />
-          </div>
-          <Reveal className="lg:col-span-4 flex flex-col gap-6">
-            <p className="text-[16px] leading-relaxed text-fg/60">Diagnostic labs, clinics, wellness and health apps, and hospitals. Different work, the same products.</p>
-            <TextLink to="/customers">See what each one gets</TextLink>
-          </Reveal>
-        </div>
+        <SectionHead
+          id="customers-title"
+          index={index}
+          label="Who we work with"
+          title="Built for the businesses that *keep people healthy.*"
+          intro="Diagnostic labs, clinics, wellness and health apps, and hospitals. Different work, the same products."
+          link={{ to: '/customers', label: 'See what each one gets' }}
+          className="!mb-0"
+        />
 
         {/* Wide screens: panels that open on hover */}
         <Reveal className="hidden lg:flex mt-16 h-[620px] gap-1.5">
@@ -74,7 +73,6 @@ export const CustomersSection: React.FC = () => {
                 <div className={cn('absolute inset-0 transition-colors duration-700', open ? 'bg-black/5' : 'bg-[#2b3a2e]/35')} />
                 <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent via-35% to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1b1a17]/80 via-[#1b1a17]/25 via-45% to-transparent" />
-                <span aria-hidden="true" className={cn('absolute left-0 top-0 h-[3px] bg-honey transition-[width] duration-700 ease-out', open ? 'w-full' : 'w-0')} />
                 <span className="absolute left-5 top-5 flex items-center gap-2 text-[12px] tabular-nums text-white/85">
                   {String(i + 1).padStart(2, '0')}
                 </span>
