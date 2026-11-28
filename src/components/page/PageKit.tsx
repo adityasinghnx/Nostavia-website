@@ -2,9 +2,18 @@ import React from 'react';
 import { Label } from '../ui/primitives';
 import { Reveal, SplitHeading } from '../ui/motion';
 import { cn } from '../../lib/cn';
-import { CodeField } from '../ui/CodeField';
+import { AuraTile, TileHead, type AuraTone } from '../aura/kit';
 
 /* Building blocks shared by the inner pages. */
+
+/** The page's signature tile: one aura with its drawing, beside the hero title. */
+export const PageArt: React.FC<{ tone: AuraTone; label: string; caption?: string; children: React.ReactNode; className?: string }> = ({ tone, label, caption, children, className }) => (
+  <AuraTile tone={tone} scrim="bottom" className={cn('flex h-[300px] flex-col p-5', className)}>
+    <TileHead label={label} />
+    <div className="flex flex-1 items-center justify-center">{children}</div>
+    {caption && <p className="text-[13px] text-fg/80">{caption}</p>}
+  </AuraTile>
+);
 
 export const PageHero: React.FC<{
   label: string;
@@ -12,20 +21,28 @@ export const PageHero: React.FC<{
   intro: React.ReactNode;
   actions?: React.ReactNode;
   aside?: React.ReactNode;
+  art?: React.ReactNode;
   children?: React.ReactNode;
-  theme?: 'ink' | 'paper';
+  theme?: 'canvas' | 'white';
   display?: boolean;
-}> = ({ label, title, intro, actions, aside, children, theme = 'ink', display }) => (
-  <section data-theme={theme} aria-labelledby="page-title" className="relative isolate overflow-clip pt-36 md:pt-44 pb-[clamp(4rem,8vw,7rem)]">
-    <CodeField variant="feature" />
-    {theme === 'ink' && <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(60%_80%_at_20%_0%,rgba(242,210,122,0.08),transparent_70%)]" />}
+}> = ({ label, title, intro, actions, aside, art, children, theme = 'canvas', display }) => (
+  <section data-theme={theme} aria-labelledby="page-title" className="relative isolate overflow-clip pt-32 md:pt-40 pb-[clamp(4rem,8vw,7rem)]">
     <div className="wrap relative">
-      <Label>{label}</Label>
-      <SplitHeading id="page-title" as="h1" trigger="mount" delay={0.15} className={cn('mt-7', display ? 't-display max-w-[13ch]' : 't-h1 max-w-[16ch]')} text={title} />
+      <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className={art ? 'lg:col-span-8' : 'lg:col-span-12'}>
+          <Label>{label}</Label>
+          <SplitHeading id="page-title" as="h1" trigger="mount" delay={0.15} className={cn('mt-7', display ? 't-display max-w-[13ch]' : 't-h1 max-w-[16ch]')} text={title} />
+        </div>
+        {art && (
+          <Reveal className="hidden lg:block lg:col-span-4" delay={0.35}>
+            {art}
+          </Reveal>
+        )}
+      </div>
       <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 items-end">
         <Reveal className="lg:col-span-6 flex flex-col items-start gap-8" delay={0.5}>
-          <div className="t-lead text-fg/65 text-pretty max-w-[50ch]">{intro}</div>
-          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
+          <div className="t-lead text-fg/60 text-pretty max-w-[50ch]">{intro}</div>
+          {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
         </Reveal>
         {aside && (
           <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.6}>
@@ -65,13 +82,15 @@ export const SectionHead: React.FC<{
 
 /** Numbered list with hairlines, used for principles and steps. */
 export const RuledList: React.FC<{ items: { title: string; body: string }[]; numbered?: boolean; columns?: 1 | 2 }> = ({ items, numbered = true, columns = 1 }) => (
-  <ul className={cn('border-t border-fg/[0.12]', columns === 2 && 'grid md:grid-cols-2 md:gap-x-12')}>
+  <ul className={cn('border-t border-fg/[0.1]', columns === 2 && 'grid md:grid-cols-2 md:gap-x-12')}>
     {items.map((item, i) => (
-      <Reveal as="li" key={item.title} delay={(i % 4) * 0.05} className="grid grid-cols-[2.5rem_1fr] gap-4 py-8 border-b border-fg/[0.12]">
-        <span className="font-mono text-[12px] text-fg/40 pt-2">{numbered ? String(i + 1).padStart(2, '0') : ''}</span>
+      <Reveal as="li" key={item.title} delay={(i % 4) * 0.05} className="grid grid-cols-[2.75rem_1fr] gap-4 py-8 border-b border-fg/[0.1]">
+        <span className="self-start pt-2 text-[12px] tabular-nums text-fg/35">
+          {numbered ? String(i + 1).padStart(2, '0') : ''}
+        </span>
         <div>
           <h3 className="t-h3">{item.title}</h3>
-          <p className="mt-3 text-[15.5px] leading-relaxed text-fg/60 max-w-[52ch]">{item.body}</p>
+          <p className="mt-3 text-[15.5px] leading-relaxed text-fg/55 max-w-[52ch]">{item.body}</p>
         </div>
       </Reveal>
     ))}

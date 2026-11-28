@@ -6,10 +6,13 @@ import { FLAGS } from '../../content/site';
 import { cn } from '../../lib/cn';
 import { Arrow, Label, TextLink } from '../ui/primitives';
 import { EASE, Reveal, SplitHeading } from '../ui/motion';
-import { CodeField } from '../ui/CodeField';
+import { AuraTile, TileHead, type AuraTone } from '../aura/kit';
+
+/** Each family keeps one aura across the site. */
+export const familyTone: Record<string, AuraTone> = { reports: 'ember', everyday: 'sun', body: 'forest', devices: 'slate', care: 'sage' };
 
 export const GroupSwitch: React.FC<{ value: GroupId; onChange: (id: GroupId) => void; id: string }> = ({ value, onChange, id }) => (
-  <div role="tablist" aria-label="Human OS groups" className="inline-flex rounded-full border border-fg/10 p-1 bg-fg/[0.02]">
+  <div role="tablist" aria-label="Human OS groups" className="inline-flex rounded-[10px] p-1 bg-fg/[0.05]">
     {groups.map((g) => (
       <button
         key={g.id}
@@ -18,9 +21,9 @@ export const GroupSwitch: React.FC<{ value: GroupId; onChange: (id: GroupId) => 
         aria-selected={value === g.id}
         aria-controls={`${id}-panel`}
         onClick={() => onChange(g.id)}
-        className={cn('relative h-10 px-4 sm:px-5 rounded-full text-[14px] transition-colors duration-300', value === g.id ? 'text-ink' : 'text-fg/60 hover:text-fg')}
+        className={cn('relative h-10 px-4 sm:px-5 rounded-[8px] text-[14.5px] font-medium transition-colors duration-300', value === g.id ? 'text-fg' : 'text-fg/55 hover:text-fg')}
       >
-        {value === g.id && <motion.span layoutId={`${id}-pill`} transition={{ type: 'spring', stiffness: 380, damping: 34 }} className="absolute inset-0 rounded-full bg-honey" />}
+        {value === g.id && <motion.span layoutId={`${id}-pill`} transition={{ type: 'spring', stiffness: 380, damping: 34 }} className="absolute inset-0 rounded-[8px] bg-white shadow-[0_4px_14px_-6px_rgba(0,0,0,0.18)] ring-1 ring-fg/[0.05]" />}
         <span className="relative">{g.name}</span>
       </button>
     ))}
@@ -30,11 +33,11 @@ export const GroupSwitch: React.FC<{ value: GroupId; onChange: (id: GroupId) => 
 /** Module names and one-liners for a family, or just the family line when module names are switched off. */
 export const FamilyModules: React.FC<{ family: Family; dense?: boolean }> = ({ family, dense }) =>
   FLAGS.SHOW_MODULE_NAMES ? (
-    <ul className="divide-y divide-fg/[0.07]">
+    <ul className="divide-y divide-fg/[0.1]">
       {family.modules.map((m) => (
         <li key={m.name} className={cn('grid gap-1', dense ? 'py-2.5' : 'py-3.5')}>
-          <span className="text-[15px] text-fg/90">{m.name}</span>
-          {!dense && <span className="text-[13.5px] leading-snug text-fg/50">{m.body}</span>}
+          <span className="text-[15px] font-medium text-fg/90">{m.name}</span>
+          {!dense && <span className="text-[13.5px] leading-snug text-fg/80">{m.body}</span>}
         </li>
       ))}
     </ul>
@@ -54,8 +57,7 @@ export const HumanOsSection: React.FC = () => {
   };
 
   return (
-    <section id="human-os" data-theme="ink" aria-labelledby="hos-title" className="relative isolate py-[clamp(6rem,11vw,10.5rem)]">
-      <CodeField />
+    <section id="human-os" data-theme="canvas" aria-labelledby="hos-title" className="relative isolate py-[clamp(6rem,10vw,9.5rem)]">
       <div className="wrap">
         <div className="grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7">
@@ -80,12 +82,15 @@ export const HumanOsSection: React.FC = () => {
               return (
                 <li key={f.id} className="border-b border-fg/10" onMouseEnter={() => setActiveId(f.id)}>
                   <Link to={`${HUMAN_OS_PATH}#${f.id}`} onFocus={() => setActiveId(f.id)} className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-7 md:py-8">
-                    <span className={cn('font-mono text-[12px] transition-colors duration-500', isActive ? 'text-accent' : 'text-fg/35')}>{f.number}</span>
+                    <span className={cn('flex items-center gap-2 text-[12px] tabular-nums transition-colors duration-500', isActive ? 'text-fg' : 'text-fg/35')}>
+                      <span aria-hidden="true" className={cn('h-[2px] rounded-full bg-honey-500 transition-all duration-500 ease-out', isActive ? 'w-4' : 'w-0')} />
+                      {f.number}
+                    </span>
                     <span>
-                      <span className={cn('block text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.05] tracking-[-0.03em] transition-colors duration-500', isActive ? 'text-fg' : 'text-fg/45')}>{f.name}</span>
+                      <span className={cn('block text-[clamp(1.45rem,2.5vw,2.15rem)] leading-[1.05] tracking-[-0.03em] font-[400] transition-colors duration-500', isActive ? 'text-fg' : 'text-fg/40')}>{f.name}</span>
                       <span className="mt-2 block text-[15px] text-fg/50 max-w-[48ch]">{f.does}</span>
                     </span>
-                    <Arrow className={cn('w-5 h-5 transition-all duration-500 ease-out', isActive ? 'text-accent translate-x-0 opacity-100' : '-translate-x-2 opacity-0')} />
+                    <Arrow diagonal className={cn('w-5 h-5 transition-all duration-500 ease-out', isActive ? 'text-fg translate-x-0 opacity-100' : '-translate-x-2 opacity-0')} />
                   </Link>
                   <AnimatePresence initial={false}>
                     {isActive && (
@@ -110,24 +115,23 @@ export const HumanOsSection: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.45, ease: EASE }}
-                  className="rounded-2xl border border-fg/10 bg-[radial-gradient(120%_70%_at_100%_0%,rgba(242,210,122,0.08),transparent_60%)] p-7"
                 >
-                  <p className="t-label text-fg/45">
-                    {active.number} · {active.name}
-                  </p>
-                  <div className="mt-4">
-                    <FamilyModules family={active} />
-                  </div>
-                  <div className="mt-6 border-t border-fg/10 pt-5">
-                    <p className="t-label text-fg/40">Use it</p>
-                    <p className="mt-3 flex flex-wrap gap-2">
-                      {usage.map((u) => (
-                        <Link key={u.title} to={u.to} className="rounded-full border border-fg/15 px-3 py-1.5 text-[13px] text-fg/75 hover:border-accent/60 hover:text-fg transition-colors">
-                          {u.title}
-                        </Link>
-                      ))}
-                    </p>
-                  </div>
+                  <AuraTile tone={familyTone[active.id] ?? 'forest'} scrim="top" className="p-7">
+                    <TileHead label={`${active.number} · ${active.name}`} />
+                    <div className="mt-4">
+                      <FamilyModules family={active} />
+                    </div>
+                    <div className="mt-6 border-t border-fg/20 pt-5">
+                      <p className="t-label text-fg/70">Use it</p>
+                      <p className="mt-3 flex flex-wrap gap-1.5">
+                        {usage.map((u) => (
+                          <Link key={u.title} to={u.to} className="rounded-[6px] bg-white/15 px-3 py-1.5 text-[13px] text-fg/90 ring-1 ring-inset ring-white/25 hover:bg-white/25 transition-colors">
+                            {u.title}
+                          </Link>
+                        ))}
+                      </p>
+                    </div>
+                  </AuraTile>
                 </motion.div>
               </AnimatePresence>
             </div>

@@ -43,7 +43,7 @@ const pages: Record<Kind, { path: string; title: string; description: string; in
 
 const Doc: React.FC<{ sections: DocSection[] }> = ({ sections }) => (
   <div className="grid lg:grid-cols-12 gap-10">
-    <p className="lg:col-span-4 font-mono text-[12px] text-fg/45">Effective {RECOUNT_EFFECTIVE}</p>
+    <p className="lg:col-span-4 text-[13px] text-fg/50">Effective {RECOUNT_EFFECTIVE}</p>
     <div className="lg:col-span-8 border-t border-fg/[0.12]">
       {sections.map((s) => (
         <div key={s.title} className="border-b border-fg/[0.12] py-9">
@@ -90,7 +90,7 @@ const RecountDocPage: React.FC<{ kind: Kind }> = ({ kind }) => {
           )
         }
       />
-      <Section theme="paper" tight>
+      <Section theme="white" tight>
         <div className="wrap">
           {kind === 'privacy' && <Doc sections={recountPrivacyPolicy} />}
           {kind === 'terms' && <Doc sections={recountTerms} />}

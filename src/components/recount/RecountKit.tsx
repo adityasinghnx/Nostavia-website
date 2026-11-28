@@ -118,7 +118,7 @@ export const RecountFaq: React.FC<{ items: { q: string; a: string }[] }> = ({ it
       <details key={f.q} className="group border-b border-fg/[0.12] py-7">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-6 t-h3 [&::-webkit-details-marker]:hidden">
           {f.q}
-          <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-fg/15 text-[18px] text-fg/60 transition-transform duration-500 group-open:rotate-45">
+          <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] bg-fg/[0.05] text-[18px] text-fg/60 transition-transform duration-500 group-open:rotate-45">
             +
           </span>
         </summary>
@@ -130,7 +130,7 @@ export const RecountFaq: React.FC<{ items: { q: string; a: string }[] }> = ({ it
 
 /** Recount's own links, at the foot of each Recount page. */
 export const RecountLinks: React.FC = () => (
-  <section data-theme="ink" aria-label="Recount" className="relative border-t border-fg/[0.07]">
+  <section data-theme="canvas" aria-label="Recount" className="relative border-t border-fg/[0.07]">
     <Reveal className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between">
       <p className="t-label text-fg/55">
         <span className="text-accent">Recount</span> · An app from Nostavia

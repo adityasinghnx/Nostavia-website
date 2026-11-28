@@ -74,7 +74,7 @@ const Shell: React.FC = () => {
     <>
       <Nav />
       <HashScroll />
-      <main id="main" data-theme="ink" className="relative min-h-screen">
+      <main id="main" data-theme="canvas" className="relative min-h-screen">
         <AnimatePresence mode="wait" onExitComplete={() => scrollToTop(lenis)}>
           <motion.div
             key={location.pathname}
@@ -108,7 +108,6 @@ const Shell: React.FC = () => {
         </AnimatePresence>
       </main>
       <Footer />
-      <div className="grain" aria-hidden="true" />
       <Intro />
     </>
   );

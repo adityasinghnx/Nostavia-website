@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { cn } from '../../lib/cn';
 import { EASE } from './motion';
-import { hexPoints } from './marks';
 
 /* ── Magnetic pull towards the pointer. Fine pointers only. ── */
 
@@ -72,9 +71,6 @@ const shouldPlayIntro = (() => {
 /** Seconds the hero should wait so its entrance plays after the intro. */
 export const INTRO_DELAY = shouldPlayIntro ? 1.15 : 0;
 
-const outer = hexPoints(50, 50, 38).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-const inner = hexPoints(50, 50, 12).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-
 export const Intro: React.FC = () => {
   const [show, setShow] = useState(shouldPlayIntro);
 
@@ -94,14 +90,16 @@ export const Intro: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 z-[90] grid place-items-center bg-ink pointer-events-none"
+      className="fixed inset-0 z-[90] grid place-items-center bg-canvas pointer-events-none"
       initial={{ clipPath: 'inset(0 0 0% 0)' }}
       animate={{ clipPath: 'inset(0 0 100% 0)' }}
       transition={{ delay: 0.8, duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
     >
-      <motion.svg viewBox="0 0 100 100" className="w-16 h-16 text-honey" initial={{ opacity: 1 }} animate={{ opacity: 0, y: -12 }} transition={{ delay: 0.75, duration: 0.4 }}>
-        <motion.polygon points={outer} fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.65, ease: EASE }} />
-        <motion.polygon points={inner} fill="currentColor" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.45, duration: 0.35, ease: EASE }} style={{ transformOrigin: '50px 50px' }} />
+      <motion.svg viewBox="0 0 100 100" className="w-20 h-20" initial={{ opacity: 1 }} animate={{ opacity: 0, y: -12 }} transition={{ delay: 0.75, duration: 0.4 }}>
+        {[38, 28, 18].map((r, i) => (
+          <motion.circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#151515" strokeOpacity={0.25 + i * 0.15} strokeWidth="0.8" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }} />
+        ))}
+        <motion.circle cx="50" cy="50" r="5" fill="#F2D27A" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4, duration: 0.4, ease: EASE }} style={{ transformOrigin: '50px 50px', filter: 'drop-shadow(0 0 6px rgba(242,210,122,0.9))' }} />
       </motion.svg>
     </motion.div>
   );
@@ -120,7 +118,7 @@ export const PhotoBlur: React.FC<{ src: string; className?: string }> = ({ src, 
   <>
     {blurLayers.map(({ blur, mask }) => (
       <div key={blur} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-        <img src={src} alt="" loading="lazy" decoding="async" className={cn('photo absolute inset-0 h-full w-full object-cover', className)} style={{ filter: `grayscale(1) sepia(0.22) contrast(1.06) brightness(0.82) blur(${blur}px)` }} />
+        <img src={src} alt="" loading="lazy" decoding="async" className={cn('photo absolute inset-0 h-full w-full object-cover', className)} style={{ filter: `var(--photo-filter) blur(${blur}px)` }} />
       </div>
     ))}
   </>

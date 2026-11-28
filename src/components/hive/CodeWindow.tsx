@@ -53,12 +53,12 @@ const examples: Record<string, { file: string; lines: Tok[][] }> = {
 };
 
 const tok: Record<Tok[0], string> = {
-  c: 'text-[#F2EDE3]/35 italic',
+  c: 'text-[#F4F4F2]/35 italic',
   k: 'text-[#F2D27A]',
-  s: 'text-[#B7DCA4]',
-  f: 'text-[#9CC7E8]',
-  n: 'text-[#E8A98C]',
-  t: 'text-[#F2EDE3]/85',
+  s: 'text-[#A9C691]',
+  f: 'text-[#A9BFCE]',
+  n: 'text-[#EC8C66]',
+  t: 'text-[#F4F4F2]/85',
 };
 
 const markers = [
@@ -68,9 +68,9 @@ const markers = [
 ];
 
 const verdictClass: Record<string, string> = {
-  Optimal: 'text-[#9FD8A8] border-[#9FD8A8]/25',
-  'In range': 'text-[#F2EDE3]/60 border-white/10',
-  Outlier: 'text-[#F2D27A] border-[#F2D27A]/30',
+  Optimal: 'text-[#F2D27A] bg-[#F2D27A]/10',
+  'In range': 'text-white/60 bg-white/[0.06]',
+  Outlier: 'text-[#F0A587] bg-[#EC8C66]/15',
 };
 
 export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
@@ -80,7 +80,7 @@ export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
 
   return (
     <figure className={cn('relative', className)}>
-      <div className="rounded-[18px] border border-white/[0.09] bg-[#0E0C0A] shadow-[0_50px_100px_-40px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div className="rounded-panel bg-[#161616] shadow-[0_60px_100px_-50px_rgba(0,0,0,0.6),0_20px_40px_-30px_rgba(0,0,0,0.4)] overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/[0.07] pl-2 pr-4">
           <div role="tablist" aria-label="Code language" className="flex">
             {tabs.map((t) => (
@@ -89,21 +89,21 @@ export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={cn('relative h-11 px-3.5 text-[12.5px] transition-colors', tab === t ? 'text-[#F2EDE3]' : 'text-[#F2EDE3]/45 hover:text-[#F2EDE3]/80')}
+                className={cn('relative h-11 px-3.5 text-[12.5px] transition-colors', tab === t ? 'text-[#F4F4F2]' : 'text-[#F4F4F2]/45 hover:text-[#F4F4F2]/80')}
               >
                 {t}
-                {tab === t && <motion.span layoutId="code-tab" className="absolute inset-x-3 -bottom-px h-px bg-[#F2D27A]" />}
+                {tab === t && <motion.span layoutId="code-tab" className="absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-[#F2D27A] shadow-[0_0_10px_rgba(242,210,122,0.7)]" />}
               </button>
             ))}
           </div>
-          <span className="font-mono text-[11px] text-[#F2EDE3]/35">{ex.file}</span>
+          <span className="font-mono text-[11px] text-[#F4F4F2]/35">{ex.file}</span>
         </div>
         <div className="relative px-5 py-5 font-mono text-[12.5px] leading-[1.75] min-h-[17.5rem] overflow-x-auto">
           <AnimatePresence mode="wait">
             <motion.pre key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE }} className="whitespace-pre">
               {ex.lines.map((line, i) => (
                 <div key={i} className="flex">
-                  <span aria-hidden="true" className="w-7 shrink-0 select-none text-[#F2EDE3]/20 tabular-nums">{line.length ? i + 1 : ''}</span>
+                  <span aria-hidden="true" className="w-7 shrink-0 select-none text-[#F4F4F2]/20 tabular-nums">{line.length ? i + 1 : ''}</span>
                   <code>
                     {line.length === 0 ? ' ' : line.map(([k, text], j) => (
                       <span key={j} className={tok[k]}>
@@ -117,24 +117,24 @@ export const CodeWindow: React.FC<{ className?: string }> = ({ className }) => {
           </AnimatePresence>
         </div>
         <div className="border-t border-white/[0.07] bg-white/[0.015] px-5 py-4">
-          <p className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F2EDE3]/40">
+          <p className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#F4F4F2]/40">
             <span>Response</span>
-            <span className="text-[#9FD8A8]/80">200 OK</span>
+            <span className="text-[#F2D27A]/85">200 OK</span>
           </p>
           <ul className="mt-3 divide-y divide-white/[0.06]">
             {markers.map((m) => (
               <li key={m.name} className="flex items-center justify-between py-2 text-[13px]">
-                <span className="text-[#F2EDE3]/80">{m.name}</span>
+                <span className="text-[#F4F4F2]/80">{m.name}</span>
                 <span className="flex items-center gap-3">
-                  <span className="text-[#F2EDE3] tabular-nums">{m.value}</span>
-                  <span className={cn('w-[70px] text-center rounded-full border px-2 py-0.5 text-[10.5px]', verdictClass[m.verdict])}>{m.verdict}</span>
+                  <span className="text-[#F4F4F2] tabular-nums">{m.value}</span>
+                  <span className={cn('w-[70px] text-center rounded-[4px] px-2 py-1 text-[10.5px] font-sans font-medium', verdictClass[m.verdict])}>{m.verdict}</span>
                 </span>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <figcaption className="mt-4 font-mono text-[11px] tracking-[0.04em] text-fg/35">Illustrative call and sample response. Full reference in the SDK Portal.</figcaption>
+      <figcaption className="mt-4 text-[12.5px] text-fg/45">Illustrative call and sample response. Full reference in the SDK Portal.</figcaption>
     </figure>
   );
 };

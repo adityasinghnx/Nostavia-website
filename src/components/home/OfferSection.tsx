@@ -1,106 +1,174 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { products, ways } from '../../content/offer';
 import { FLAGS } from '../../content/site';
+import { families } from '../../content/human-os';
 import { bees } from '../../content/bees';
 import { Arrow, Label } from '../ui/primitives';
-import { Reveal, SplitHeading } from '../ui/motion';
+import { EASE, Reveal, SplitHeading } from '../ui/motion';
 import { HiveMark } from '../ui/marks';
-import { HumanOsScene } from '../visuals/HumanOsScene';
-import { StudioScene } from '../visuals/StudioScene';
 import { BeeAvatar } from '../hive/HiveConsole';
-import { CodeField } from '../ui/CodeField';
+import { AuraTile, TileHead } from '../aura/kit';
+import { Blueprint, Globe, HoneyPoint } from '../aura/art';
+import { ScaledFrame } from '../visuals/ScaledFrame';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * The positioning in one screen: two products side by side, and underneath,
- * the two ways to use them (Hive, or your own app through the API).
+ * The positioning in one screen: two products as two reading tiles, and
+ * underneath, the ways to use them (Hive, or your own app through the API).
  * ──────────────────────────────────────────────────────────────────────────── */
 
 const [humanOs, studio] = products;
 const [hive, api] = ways;
 
-const FADE = 'linear-gradient(to bottom, #000 68%, transparent 100%)';
+/* The five families as readings pinned to one turning globe: one core, every module around it.
+   Drawn at a fixed size and scaled to the tile; on phones it becomes a plain list. */
+const W = 600;
+const H = 300;
+const pins: { x: number; y: number; px: number; py: number; side: 'left' | 'right' }[] = [
+  { x: 168, y: 58, px: 238, py: 98, side: 'left' },
+  { x: 168, y: 152, px: 212, py: 160, side: 'left' },
+  { x: 168, y: 246, px: 246, py: 214, side: 'left' },
+  { x: 432, y: 92, px: 364, py: 108, side: 'right' },
+  { x: 432, y: 214, px: 360, py: 204, side: 'right' },
+];
 
-const ProductCard: React.FC<{ p: (typeof products)[number]; visual: React.ReactNode; delay?: number }> = ({ p, visual, delay = 0 }) => (
-  <Reveal delay={delay} className="h-full">
-    <Link to={p.to} className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-fg/10 bg-fg/[0.02] transition-colors duration-500 hover:border-fg/20">
-      <div className="flex flex-1 flex-col p-7 md:p-9">
-        <div className="flex items-baseline justify-between gap-6">
-          <h3 className="text-[clamp(1.8rem,2.8vw,2.5rem)] leading-none tracking-[-0.035em]">{p.name}</h3>
-          <span className="t-label text-fg/40">{p.tag}</span>
-        </div>
-        <p className="mt-6 text-[clamp(1.05rem,1.25vw,1.18rem)] leading-snug tracking-[-0.015em] text-fg/85 max-w-[30ch]">{p.headline}</p>
-        <p className="mt-3 text-[15px] leading-relaxed text-fg/50 max-w-[48ch]">{p.body}</p>
-        <span className="mt-6 inline-flex items-center gap-2 text-[14.5px] text-fg/70 transition-colors duration-300 group-hover:text-accent">
-          Explore {p.name}
-          <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1" />
-        </span>
+const FamilyOrbit: React.FC = () => {
+  const reduce = useReducedMotion();
+  return (
+    <>
+      <div className="hidden sm:block mx-auto w-full max-w-[680px]">
+        <ScaledFrame width={W} height={H} upscale label="The five Human OS families around one core: reports and lab insight, everyday health, body systems and life stages, devices, and care pathways.">
+          <div className="relative h-full w-full">
+            <Globe dot={false} className="absolute left-[190px] top-[40px] h-[220px] w-[220px]" />
+            <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible">
+              {pins.map((p, i) => (
+                <motion.line
+                  key={i}
+                  x1={p.side === 'left' ? p.x + 6 : p.x - 6}
+                  y1={p.y}
+                  x2={p.px}
+                  y2={p.py}
+                  stroke="rgba(255,255,255,0.55)"
+                  strokeWidth="0.8"
+                  initial={reduce ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, delay: 0.3 + i * 0.12, ease: EASE }}
+                />
+              ))}
+              {pins.map((p, i) => (
+                <HoneyPoint key={`p${i}`} x={p.px} y={p.py} r={4} />
+              ))}
+            </svg>
+            {families.map((f, i) => {
+              const p = pins[i];
+              return (
+                <motion.div
+                  key={f.id}
+                  initial={reduce ? false : { opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: 0.5 + i * 0.12, ease: EASE }}
+                  className="absolute w-[160px] -translate-y-1/2"
+                  style={p.side === 'left' ? { right: W - p.x, top: p.y, textAlign: 'right' } : { left: p.x, top: p.y }}
+                >
+                  <p className="text-[11.5px] tabular-nums text-white/65">{f.number}</p>
+                  <p className="mt-0.5 text-[15px] leading-snug text-white">{f.name}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </ScaledFrame>
       </div>
-      {/* The product on a tilted stage: it runs off the card's bottom edge and dissolves into it */}
-      <div className="relative h-[clamp(280px,36vw,480px)] overflow-hidden" style={{ maskImage: FADE, WebkitMaskImage: FADE }}>
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(55%_70%_at_55%_45%,rgba(242,210,122,0.09),transparent_70%)]" />
-        {visual}
-      </div>
-    </Link>
-  </Reveal>
+      <ul className="sm:hidden border-t border-white/25">
+        {families.map((f) => (
+          <li key={f.id} className="flex items-baseline gap-4 border-b border-white/25 py-3">
+            <span className="text-[11.5px] tabular-nums text-white/65">{f.number}</span>
+            <span className="text-[15px] text-white">{f.name}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+};
+
+const ProductCopy: React.FC<{ p: (typeof products)[number] }> = ({ p }) => (
+  <div className="max-w-[30rem]">
+    <h3 className="text-[clamp(2.1rem,3.4vw,3.2rem)] leading-[0.98] tracking-[-0.035em] font-[380]">{p.name}</h3>
+    <p className="mt-5 text-[clamp(1.1rem,1.35vw,1.3rem)] leading-snug tracking-[-0.01em] text-fg">{p.headline}</p>
+    <p className="mt-3 text-[15px] leading-relaxed text-fg/75">{p.body}</p>
+  </div>
 );
 
 export const OfferSection: React.FC = () => (
-  <section id="offer" data-theme="ink" aria-labelledby="offer-title" className="relative isolate py-[clamp(6rem,11vw,10rem)]">
-    <CodeField />
+  <section id="offer" data-theme="canvas" aria-labelledby="offer-title" className="relative isolate py-[clamp(6rem,10vw,9rem)] scroll-mt-16">
     <div className="wrap">
       <div className="grid lg:grid-cols-12 gap-8 items-end mb-12 md:mb-16">
         <div className="lg:col-span-8">
           <Label index="01">What we offer</Label>
-          <SplitHeading id="offer-title" className="t-h1 mt-6 max-w-[14ch]" text={FLAGS.SHOW_HIVE ? 'Two products. One place to run them.' : 'Two products. Ready-made or built for you.'} />
+          <SplitHeading id="offer-title" className="t-h1 mt-6 max-w-[14ch]" text={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products. Ready-made or *built for you.*'} />
         </div>
         <Reveal className="lg:col-span-4">
           <p className="text-[16px] leading-relaxed text-fg/60">{FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Start with what is ready, and have us build what is not.'}</p>
         </Reveal>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <ProductCard
-          p={humanOs}
-          visual={<HumanOsScene className="absolute inset-x-0 top-6" />}
-        />
-        <ProductCard
-          p={studio}
-          delay={0.08}
-          visual={<StudioScene className="absolute inset-x-0 top-1" />}
-        />
+      <div className="grid md:grid-cols-2 gap-1.5">
+        <Reveal className="h-full">
+          <AuraTile tone="forest" scrim="bottom" to={humanOs.to} className="flex h-full min-h-[640px] flex-col p-6 md:p-8">
+            <TileHead label={`${humanOs.name} · ${humanOs.tag}`} arrow />
+            <div className="mt-8">
+              <ProductCopy p={humanOs} />
+            </div>
+            <div className="relative mt-auto pt-10">
+              <FamilyOrbit />
+            </div>
+          </AuraTile>
+        </Reveal>
+        <Reveal className="h-full" delay={0.08}>
+          <AuraTile tone="ember" scrim="top" to={studio.to} className="flex h-full min-h-[640px] flex-col p-6 md:p-8">
+            <TileHead label={`${studio.name} · ${studio.tag}`} arrow />
+            <div className="mt-8">
+              <ProductCopy p={studio} />
+            </div>
+            <Blueprint className="mt-auto pt-8 w-full max-w-[460px] self-end" />
+          </AuraTile>
+        </Reveal>
       </div>
 
       {/* How you use them */}
       {FLAGS.SHOW_HIVE && (
-      <Reveal delay={0.1} className="mt-4">
-        <Link to={hive.to} className="group relative block overflow-hidden rounded-[28px] border border-accent/25 bg-[radial-gradient(70%_120%_at_0%_0%,rgba(242,210,122,0.12),transparent_60%)] p-7 md:p-9 transition-colors duration-500 hover:border-accent/50">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7">
-              <p className="t-label text-accent flex items-center gap-2">
-                <HiveMark className="w-4 h-4" /> How you use them
-              </p>
-              <h3 className="mt-5 text-[clamp(1.8rem,2.8vw,2.5rem)] leading-none tracking-[-0.035em]">{hive.headline}</h3>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-fg/60 max-w-[44ch]">{hive.body}</p>
+        <Reveal delay={0.1} className="mt-1.5">
+          <AuraTile tone="sun" to={hive.to} label={hive.headline} className="p-6 md:p-8">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7">
+                <p className="t-label text-fg/80 flex items-center gap-2">
+                  <HiveMark className="w-4 h-4" /> How you use them
+                </p>
+                <h3 className="mt-5 text-[clamp(1.8rem,2.8vw,2.5rem)] leading-none tracking-[-0.035em]">{hive.headline}</h3>
+                <p className="mt-4 text-[15.5px] leading-relaxed text-fg/80 max-w-[44ch]">{hive.body}</p>
+              </div>
+              <div className="lg:col-span-5 flex items-center lg:justify-end gap-4">
+                <span className="flex -space-x-3">
+                  {bees.slice(0, 5).map((b) => (
+                    <BeeAvatar key={b.id} id={b.id} size={46} className="ring-2 ring-white/40" />
+                  ))}
+                </span>
+                <Arrow diagonal className="w-5 h-5" />
+              </div>
             </div>
-            <div className="lg:col-span-5 flex items-center lg:justify-end gap-4">
-              <span className="flex -space-x-3">
-                {bees.slice(0, 5).map((b) => (
-                  <BeeAvatar key={b.id} id={b.id} size={46} className="ring-2 ring-bg" />
-                ))}
-              </span>
-              <Arrow className="w-5 h-5 text-fg/30 transition-all duration-500 group-hover:text-accent group-hover:translate-x-1" />
-            </div>
-          </div>
-        </Link>
-      </Reveal>
+          </AuraTile>
+        </Reveal>
       )}
 
-      <Reveal delay={0.15} className="mt-6">
-        <Link to={api.to} className="group inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-fg/60 hover:text-fg transition-colors">
-          <span className="text-fg">{api.headline}</span>
-          {api.body}
-          <Arrow className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      <Reveal delay={0.15} className="mt-1.5">
+        <Link to={api.to} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-tile bg-surface px-6 py-5 md:px-8 transition-colors hover:bg-white">
+          <span className="flex flex-col sm:flex-row sm:items-baseline gap-x-4 gap-y-1">
+            <span className="text-[17px] tracking-[-0.01em] text-fg">{api.headline}</span>
+            <span className="text-[15px] text-fg/55">{api.body}</span>
+          </span>
+          <Arrow diagonal className="h-4 w-4 shrink-0 text-fg/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </Reveal>
     </div>

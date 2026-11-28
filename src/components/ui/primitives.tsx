@@ -1,17 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/cn';
-import { CodeField } from './CodeField';
 
-/* ── Arrow used across buttons and links ── */
+/* ── Arrow used across buttons and links. Diagonal (↗) is the house arrow, as on the dashboard tiles. ── */
 
 export const Arrow: React.FC<{ className?: string; diagonal?: boolean }> = ({ className, diagonal }) => (
   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={cn('w-4 h-4', diagonal && '-rotate-45', className)}>
-    <path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-/* ── Buttons. Text rolls up on hover; the arrow nudges. ── */
+/* ── Buttons. Soft rounded rectangles. On hover the primary fills with the signature honey from below and its text rolls up. ── */
 
 type ButtonProps = {
   children: React.ReactNode;
@@ -37,20 +36,25 @@ const roll = (children: React.ReactNode) => (
 
 export const Button: React.FC<ButtonProps> = ({ children, to, href, onClick, type = 'button', variant = 'primary', size = 'md', className, arrow = true, disabled }) => {
   const classes = cn(
-    'group relative inline-flex items-center justify-center gap-2.5 rounded-full font-medium tracking-[-0.01em] whitespace-nowrap select-none',
-    'transition-[background-color,border-color,color,transform] duration-300 ease-out active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none',
-    size === 'sm' && 'h-9 px-4 text-[13.5px]',
-    size === 'md' && 'h-11 px-5 text-[15px]',
+    'group relative inline-flex items-center justify-center gap-2.5 rounded-[10px] font-medium tracking-[-0.005em] whitespace-nowrap select-none',
+    'transition-[background-color,border-color,color,transform,box-shadow] duration-300 ease-out active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none',
+    size === 'sm' && 'h-9 px-3.5 text-[14px]',
+    size === 'md' && 'h-11 px-[18px] text-[15px]',
     size === 'lg' && 'h-[52px] px-6 text-[15.5px]',
-    variant === 'primary' && 'bg-honey text-ink hover:bg-honey-300',
-    variant === 'secondary' && 'border border-fg/15 text-fg hover:border-fg/40 bg-fg/[0.03]',
-    variant === 'ghost' && 'px-0 h-auto text-fg hover:text-accent',
+    variant === 'primary' && 'overflow-hidden bg-fg text-bg hover:text-graphite shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_24px_-14px_rgba(0,0,0,0.5)]',
+    variant === 'secondary' && 'bg-fg/[0.06] text-fg hover:bg-fg/[0.1]',
+    variant === 'ghost' && 'px-0 h-auto text-fg hover:text-fg/70',
     className,
   );
   const inner = (
     <>
-      {roll(children)}
-      {arrow && <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-0.5" />}
+      {variant === 'primary' && (
+        <span aria-hidden="true" className="absolute inset-0 translate-y-[101%] rounded-[inherit] bg-honey transition-transform duration-500 ease-out group-hover:translate-y-0" />
+      )}
+      <span className="relative z-[1] inline-flex items-center gap-2.5">
+        {roll(children)}
+        {arrow && <Arrow diagonal className={cn('transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5', variant === 'primary' ? 'opacity-70' : 'opacity-55')} />}
+      </span>
     </>
   );
 
@@ -74,18 +78,19 @@ export const TextLink: React.FC<{ to: string; children: React.ReactNode; classNa
   <Link to={to} className={cn('group inline-flex items-center gap-2 text-[15px] font-medium text-fg', className)}>
     <span className="relative">
       {children}
-      <span className="absolute left-0 -bottom-0.5 h-px w-full origin-left scale-x-100 bg-fg/30 transition-transform duration-500 ease-out group-hover:bg-accent" />
+      <span className="absolute left-0 -bottom-0.5 h-px w-full bg-fg/25" />
+      <span className="absolute left-0 -bottom-[3px] h-[3px] w-full origin-left scale-x-0 rounded-full bg-honey-500 transition-transform duration-500 ease-out group-hover:scale-x-100" />
     </span>
-    <Arrow className="transition-transform duration-500 ease-out group-hover:translate-x-1" />
+    <Arrow diagonal className="transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
   </Link>
 );
 
-/* ── Section label: "01  Hive" ── */
+/* ── Section label: "01 — What we offer" ── */
 
 export const Label: React.FC<{ index?: string; children: React.ReactNode; className?: string }> = ({ index, children, className }) => (
-  <p className={cn('t-label flex items-center gap-3 text-fg/55', className)}>
-    {index && <span className="text-accent">{index}</span>}
-    {index && <span aria-hidden="true" className="h-px w-6 bg-fg/25" />}
+  <p className={cn('t-label flex items-center gap-2.5 text-fg/50', className)}>
+    {index && <span className="tabular-nums text-fg/35">{index}</span>}
+    {index && <span aria-hidden="true" className="h-[1.5px] w-6 rounded-full bg-honey-500" />}
     <span>{children}</span>
   </p>
 );
@@ -94,19 +99,18 @@ export const Label: React.FC<{ index?: string; children: React.ReactNode; classN
 
 export const Section: React.FC<{
   children: React.ReactNode;
-  theme?: 'ink' | 'paper';
+  theme?: 'canvas' | 'white';
   className?: string;
   id?: string;
   labelledBy?: string;
   tight?: boolean;
-}> = ({ children, theme = 'ink', className, id, labelledBy, tight }) => (
+}> = ({ children, theme = 'canvas', className, id, labelledBy, tight }) => (
   <section
     id={id}
     data-theme={theme}
     aria-labelledby={labelledBy}
-    className={cn('relative isolate', tight ? 'py-[clamp(4.5rem,8vw,7rem)]' : 'py-[clamp(6rem,11vw,10.5rem)]', className)}
+    className={cn('relative isolate', tight ? 'py-[clamp(4.5rem,8vw,7rem)]' : 'py-[clamp(6rem,11vw,10rem)]', className)}
   >
-    <CodeField />
     {children}
   </section>
 );
@@ -118,7 +122,7 @@ export const StatusDot: React.FC<{ status: 'live' | 'next' | 'vision'; className
     aria-hidden="true"
     className={cn(
       'relative inline-flex h-1.5 w-1.5 shrink-0 rounded-full',
-      status === 'live' && 'bg-signal-live',
+      status === 'live' && 'bg-honey shadow-[0_0_8px_rgba(242,210,122,0.8)]',
       status === 'next' && 'bg-fg/35',
       status === 'vision' && 'border border-fg/35',
       className,

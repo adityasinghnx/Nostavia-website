@@ -1,40 +1,43 @@
 import React from 'react';
 import { CALENDAR_URL, CONTACT_EMAIL } from '../../content/site';
 import { CLOSING } from '../../content/offer';
-import { HiveSwarm } from '../hive/HiveSwarm';
 import { Button } from '../ui/primitives';
 import { Reveal, SplitHeading } from '../ui/motion';
 import { Magnetic } from '../ui/effects';
-import { CodeField } from '../ui/CodeField';
+import { AuraTile } from '../aura/kit';
+import { Vessel, Wave } from '../aura/art';
 
-/** Closing call to action, shared by every page. */
-export const FinalCta: React.FC<{ title?: string; body?: string }> = ({
-  title = CLOSING.title,
-  body = CLOSING.body,
-}) => (
-  <section data-theme="ink" aria-labelledby="cta-title" className="relative isolate overflow-hidden border-t border-fg/[0.07]">
-    <CodeField />
-    <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_100%,rgba(242,210,122,0.12),transparent_70%)]" />
-    <div className="absolute inset-0 opacity-70">
-      <HiveSwarm anchor={{ x: 0.5, y: 0.98 }} mobileAnchor={{ x: 0.5, y: 0.98 }} scale={0.2} />
-    </div>
-    <div className="wrap relative py-[clamp(7rem,14vw,13rem)] flex flex-col items-center text-center">
-      <SplitHeading id="cta-title" className="t-display max-w-[14ch]" text={title} />
-      <Reveal className="mt-8 flex flex-col items-center gap-9">
-        <p className="t-lead text-fg/60 max-w-[44ch]">{body}</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Magnetic>
-            <Button to="/demo" size="lg">
-              Book a demo
-            </Button>
-          </Magnetic>
-          <Button href={CALENDAR_URL} size="lg" variant="secondary">
-            Pick a time
-          </Button>
-        </div>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-[14px] text-fg/45 hover:text-fg transition-colors">
-          or write to {CONTACT_EMAIL}
-        </a>
+/** Closing call to action, shared by every page: one large forest tile. */
+export const FinalCta: React.FC<{ title?: string; body?: string }> = ({ title = CLOSING.title, body = CLOSING.body }) => (
+  <section data-theme="canvas" aria-labelledby="cta-title" className="relative isolate pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2rem,4vw,3rem)]">
+    <div className="wrap">
+      <Reveal y={20}>
+        <AuraTile tone="deep" className="rounded-panel">
+          <div className="relative grid lg:grid-cols-12 gap-10 px-6 py-14 sm:px-10 md:px-14 md:py-20 lg:py-24 min-h-[520px] items-end">
+            <div className="lg:col-span-8 relative z-[1]">
+              <p className="t-label text-fg/75">Book a demo</p>
+              <SplitHeading id="cta-title" className="mt-6 text-[clamp(2.4rem,5.4vw,5.2rem)] leading-[0.98] tracking-[-0.038em] font-[360] max-w-[13ch]" text={title} />
+              <p className="mt-8 text-[clamp(1.05rem,1.2vw,1.2rem)] leading-relaxed text-fg/85 max-w-[44ch]">{body}</p>
+              <div className="mt-10 flex flex-wrap items-center gap-2">
+                <Magnetic strength={0.18}>
+                  <Button to="/demo" size="lg">
+                    Book a demo
+                  </Button>
+                </Magnetic>
+                <Button href={CALENDAR_URL} size="lg" variant="secondary" className="!bg-white/15 hover:!bg-white/25 ring-1 ring-inset ring-white/30">
+                  Pick a time
+                </Button>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="ml-2 text-[14px] text-fg/75 underline decoration-white/30 underline-offset-4 hover:text-fg hover:decoration-white transition-colors">
+                  or write to {CONTACT_EMAIL}
+                </a>
+              </div>
+            </div>
+            <div className="hidden lg:flex lg:col-span-4 h-full items-center justify-center">
+              <Vessel className="h-[380px] w-[230px]" />
+            </div>
+            <Wave className="absolute inset-x-0 bottom-0 h-[90px] opacity-50" lines={3} />
+          </div>
+        </AuraTile>
       </Reveal>
     </div>
   </section>

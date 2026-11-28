@@ -1,16 +1,17 @@
 import React from 'react';
 import { STUDIO, STUDIO_PATH } from '../../content/site';
 import { STUDIO_SUB, studioBuilds } from '../../content/studio';
-import { cn } from '../../lib/cn';
+import { Globe as GlobeIcon, LayoutDashboard, Mic, Smartphone } from 'lucide-react';
+import { IconSquare } from '../aura/kit';
+
+const buildIcons = [Smartphone, LayoutDashboard, GlobeIcon, Mic];
 import { Button, Label, TextLink } from '../ui/primitives';
 import { Reveal, SplitHeading } from '../ui/motion';
 import { StudioShowcase } from '../visuals/StudioShowcase';
 import { StudioSteps } from '../page/StudioSteps';
-import { CodeField } from '../ui/CodeField';
 
 export const StudioSection: React.FC = () => (
-  <section id="studio" data-theme="paper" aria-labelledby="studio-title" className="relative isolate py-[clamp(6rem,11vw,10.5rem)] overflow-clip">
-    <CodeField />
+  <section id="studio" data-theme="white" aria-labelledby="studio-title" className="relative isolate py-[clamp(6rem,11vw,10.5rem)] overflow-clip">
     <div className="wrap">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
         <div className="lg:col-span-8">
@@ -30,17 +31,25 @@ export const StudioSection: React.FC = () => (
         <StudioShowcase />
       </Reveal>
 
-      <ul className="mt-12 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-y-8">
-        {studioBuilds.map((b, i) => (
-          <Reveal as="li" key={b.title} delay={i * 0.05} className={cn('border-t border-fg/[0.12] pt-6 sm:pr-8', i > 0 && 'lg:border-l lg:pl-8', i % 2 === 1 && 'sm:border-l sm:pl-8 lg:pl-8')}>
-            <h3 className="text-[19px] tracking-[-0.015em]">{b.title}</h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-fg/55 max-w-[30ch]">{b.body}</p>
-          </Reveal>
-        ))}
+      <ul className="mt-12 md:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
+        {studioBuilds.map((b, i) => {
+          const Icon = buildIcons[i];
+          return (
+            <Reveal as="li" key={b.title} delay={i * 0.05} className="flex min-h-[210px] flex-col justify-between gap-8 rounded-tile bg-surface p-6">
+              <IconSquare>
+                <Icon className="h-4 w-4" strokeWidth={1.4} />
+              </IconSquare>
+              <div>
+                <h3 className="text-[20px] font-[500] tracking-[-0.015em]">{b.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-fg/55 max-w-[30ch]">{b.body}</p>
+              </div>
+            </Reveal>
+          );
+        })}
       </ul>
 
       <div className="mt-24 md:mt-32">
-        <p className="t-label text-fg/45 mb-8">How a build runs</p>
+        <p className="t-label text-fg/50 mb-8">How a build runs</p>
         <StudioSteps />
       </div>
     </div>

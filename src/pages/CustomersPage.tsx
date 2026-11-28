@@ -4,7 +4,8 @@ import { useSeo } from '../lib/useSeo';
 import { customerTypes, type CustomerType } from '../content/customers';
 import { getBee } from '../content/bees';
 import { FLAGS } from '../content/site';
-import { PageHero } from '../components/page/PageKit';
+import { PageArt, PageHero } from '../components/page/PageKit';
+import { Helix } from '../components/aura/art';
 import { FinalCta } from '../components/home/FinalCta';
 import { LogoStrip } from '../components/home/LogoStrip';
 import { BeeAvatar } from '../components/hive/HiveConsole';
@@ -12,7 +13,6 @@ import { Arrow, Label } from '../components/ui/primitives';
 import { Reveal } from '../components/ui/motion';
 import { BlurIn } from '../components/ui/effects';
 import { cn } from '../lib/cn';
-import { CodeField } from '../components/ui/CodeField';
 
 const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,22 +22,24 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
   const flip = i % 2 === 1;
 
   return (
-    <section id={c.id} data-theme={i % 2 ? 'paper' : 'ink'} aria-labelledby={`${c.id}-title`} className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
-      <CodeField />
+    <section id={c.id} data-theme={i % 2 ? 'white' : 'canvas'} aria-labelledby={`${c.id}-title`} className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
       <div className="wrap grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <BlurIn className={cn('lg:col-span-6', flip && 'lg:order-2')}>
-          <div ref={ref} className="relative overflow-hidden rounded-[20px] aspect-[5/4]">
+          <div ref={ref} className="relative overflow-hidden rounded-tile aspect-[5/4]">
             <motion.img src={c.photo} alt="" loading="lazy" decoding="async" style={reduce ? undefined : { y, scale: 1.18 }} className="photo absolute inset-0 h-full w-full object-cover" />
-            <span className="absolute left-5 top-5 font-mono text-[12px] text-honey">{String(i + 1).padStart(2, '0')}</span>
+            <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent via-40% to-[#1b1a17]/35" />
+            <span className="absolute left-5 top-5 rounded-[6px] bg-white/80 px-2.5 py-1.5 text-[12px] font-medium tabular-nums text-graphite backdrop-blur">
+              {String(i + 1).padStart(2, '0')} · {c.short}
+            </span>
           </div>
         </BlurIn>
         <div className={cn('lg:col-span-6', flip && 'lg:order-1')}>
           <Label>{c.name}</Label>
           <Reveal>
-            <h2 id={`${c.id}-title`} className="t-h2 mt-6 max-w-[18ch]">
+            <h2 id={`${c.id}-title`} className="t-h2 mt-6 max-w-[18ch] text-balance">
               {c.headline}
             </h2>
-            <div className={cn('mt-10 grid gap-8 border-t border-fg/[0.12] pt-8', FLAGS.SHOW_HIVE && 'sm:grid-cols-2')}>
+            <div className={cn('mt-10 grid gap-8 border-t border-fg/[0.1] pt-8', FLAGS.SHOW_HIVE && 'sm:grid-cols-2')}>
               <div>
                 <p className="t-label text-fg/45">What it helps with</p>
                 <ul className="mt-4 flex flex-col gap-3">
@@ -80,17 +82,22 @@ const CustomersPage: React.FC = () => {
     <>
       <PageHero
         label="Customers"
+        art={
+          <PageArt tone="sun" label="Who we work with" caption="Labs, clinics, health apps and hospitals.">
+            <Helix className="h-[100px] w-[260px]" />
+          </PageArt>
+        }
         title="Built for the businesses that keep people healthy."
         intro={FLAGS.SHOW_HIVE ? 'Four kinds of health business, the same products. Here is what we help each with, and the Bees that usually start the work in Hive.' : 'Four kinds of health business, the same products. Here is what we help each with.'}
         aside={
-          <nav aria-label="Jump to" className="flex flex-col border-t border-fg/10">
+          <nav aria-label="Jump to" className="flex flex-col border-t border-fg/[0.1]">
             {customerTypes.map((c, i) => (
-              <a key={c.id} href={`#${c.id}`} className="group flex items-center justify-between py-3 border-b border-fg/10 text-[15px] text-fg/70 hover:text-fg transition-colors">
+              <a key={c.id} href={`#${c.id}`} className="group flex items-center justify-between py-3.5 border-b border-fg/[0.1] text-[15.5px] text-fg/70 hover:text-fg transition-colors">
                 <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-[11.5px] text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[11.5px] tabular-nums text-fg/40">{String(i + 1).padStart(2, '0')}</span>
                   {c.name}
                 </span>
-                <Arrow className="w-4 h-4 rotate-90 text-fg/30 group-hover:text-accent transition-colors" />
+                <Arrow className="w-4 h-4 rotate-90 text-fg/30 group-hover:text-fg transition-colors" />
               </a>
             ))}
           </nav>

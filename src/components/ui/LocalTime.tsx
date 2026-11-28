@@ -13,14 +13,13 @@ export const RegionClocks: React.FC<{ className?: string }> = ({ className }) =>
     return () => window.clearInterval(t);
   }, []);
   return (
-    <ul className={cn('grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-t border-l border-fg/[0.08]', className)}>
+    <ul className={cn('grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5', className)}>
       {REGIONS.map((r, i) => (
-        <li key={r.name} className="border-b border-r border-fg/[0.08] px-5 py-5 flex flex-col gap-3">
-          <span className="flex items-center gap-2 text-[14.5px] tracking-[-0.01em] text-fg/85">
-            <span aria-hidden="true" className="h-[5px] w-[5px] rounded-full bg-accent/80" />
+        <li key={r.name} className="rounded-tile bg-surface px-5 py-5 flex flex-col gap-3">
+          <span className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] text-fg/85">
             {r.name}
           </span>
-          <span className="font-mono text-[12.5px] text-fg/45 tabular-nums">
+          <span className="text-[13.5px] text-fg/50 tabular-nums">
             {times[i]} <span className="text-fg/30">{r.zone}</span>
           </span>
         </li>

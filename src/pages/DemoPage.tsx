@@ -8,7 +8,6 @@ import { CALENDAR_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FLAGS }
 import { Button, Label } from '../components/ui/primitives';
 import { EASE, Reveal, SplitHeading } from '../components/ui/motion';
 import { cn } from '../lib/cn';
-import { CodeField } from '../components/ui/CodeField';
 
 const types = ['Lab', 'Clinic', 'Health app', 'Hospital', 'Insurer', 'Other'];
 const regions = ['India', 'UAE and GCC', 'Europe and UK', 'USA and Canada', 'Australia and New Zealand', 'Elsewhere'];
@@ -23,10 +22,10 @@ const expect = [
 /* Reply time is still to be confirmed by Aditya; this line is the copy from the website source. */
 const THANKS = 'Thank you. We will reply within one working day.';
 
-const selectField = 'appearance-none pr-10 [&>option]:bg-[#1a1a1a]';
+const selectField = 'appearance-none pr-10 [&>option]:bg-white';
 
 const field =
-  'w-full h-12 rounded-xl border border-fg/15 bg-fg/[0.03] px-4 text-[15px] text-fg placeholder:text-fg/30 transition-colors focus:outline-none focus:border-accent/70 aria-[invalid=true]:border-signal-alert/70';
+  'w-full h-12 rounded-[8px] border border-fg/[0.1] bg-white px-4 text-[15px] text-fg placeholder:text-fg/30 transition-[border-color,box-shadow] focus:outline-none focus:border-fg/35 focus:shadow-[0_0_0_4px_rgba(242,210,122,0.35)] aria-[invalid=true]:border-signal-alert/70';
 
 const required = [
   { id: 'name', label: 'Name', type: 'text', auto: 'name', error: 'Please add your name.' },
@@ -77,9 +76,7 @@ const DemoPage: React.FC = () => {
   };
 
   return (
-    <section data-theme="ink" aria-labelledby="page-title" className="relative isolate overflow-hidden pt-36 md:pt-44 pb-[clamp(5rem,10vw,9rem)]">
-      <CodeField variant="feature" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[700px] bg-[radial-gradient(50%_70%_at_15%_0%,rgba(242,210,122,0.09),transparent_70%)]" />
+    <section data-theme="canvas" aria-labelledby="page-title" className="relative isolate overflow-hidden pt-36 md:pt-44 pb-[clamp(5rem,10vw,9rem)]">
       <div className="wrap relative grid lg:grid-cols-12 gap-14 lg:gap-10">
         <div className="lg:col-span-5">
           <Label>{sales ? 'Contact sales' : 'Book a demo'}</Label>
@@ -93,7 +90,7 @@ const DemoPage: React.FC = () => {
             <ol className="mt-12 border-t border-fg/10">
               {expect.map((x, i) => (
                 <li key={x.title} className="grid grid-cols-[2.25rem_1fr] gap-3 py-5 border-b border-fg/10">
-                  <span className="font-mono text-[12px] text-accent pt-1">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[12px] tabular-nums text-fg/40 pt-1">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <p className="text-[17px] tracking-[-0.01em]">{x.title}</p>
                     <p className="mt-1 text-[14.5px] text-fg/55">{x.body}</p>
@@ -116,11 +113,11 @@ const DemoPage: React.FC = () => {
         </div>
 
         <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.3}>
-          <div className="rounded-[24px] border border-fg/10 bg-surface/60 p-6 sm:p-9">
+          <div className="rounded-panel bg-surface p-6 sm:p-9 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.3)] ring-1 ring-fg/[0.04]">
             <AnimatePresence mode="wait">
               {state === 'done' ? (
                 <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="py-10 flex flex-col items-start gap-6" role="status">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-honey text-ink">
+                  <span className="grid h-12 w-12 place-items-center rounded-[10px] bg-honey text-graphite shadow-[0_0_24px_rgba(242,210,122,0.6)]">
                     <Check className="w-5 h-5" />
                   </span>
                   <h2 className="t-h2">{sales ? THANKS : 'Thank you. Now pick a time.'}</h2>
@@ -172,7 +169,7 @@ const DemoPage: React.FC = () => {
                       {types.map((t) => {
                         const on = type === t;
                         return (
-                          <label key={t} className={cn('cursor-pointer select-none inline-flex items-center gap-2 h-10 px-4 rounded-full border text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent', on ? 'border-honey bg-honey text-ink' : 'border-fg/15 text-fg/70 hover:border-fg/35')}>
+                          <label key={t} className={cn('cursor-pointer select-none inline-flex items-center gap-2 h-10 px-4 rounded-[8px] border text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent', on ? 'border-fg bg-fg text-bg' : 'border-fg/[0.1] bg-white text-fg/70 hover:border-fg/30')}>
                             <input type="radio" name="type" value={t} className="sr-only" checked={on} onChange={() => setType(t)} />
                             {on && <Check className="w-3.5 h-3.5" />}
                             {t}

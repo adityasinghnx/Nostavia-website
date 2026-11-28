@@ -1,7 +1,8 @@
 import React from 'react';
 import { useSeo } from '../lib/useSeo';
 import { CodeWindow } from '../components/hive/CodeWindow';
-import { PageHero, SectionHead } from '../components/page/PageKit';
+import { PageArt, PageHero, SectionHead } from '../components/page/PageKit';
+import { Globe } from '../components/aura/art';
 import { FinalCta } from '../components/home/FinalCta';
 import { Button, Section } from '../components/ui/primitives';
 import { Reveal } from '../components/ui/motion';
@@ -28,6 +29,11 @@ const DevelopersPage: React.FC = () => {
       <PageHero
         label="Developers"
         display
+        art={
+          <PageArt tone="slate" label="SDK Portal" caption="Call any Human OS module from your app.">
+            <Globe className="h-[190px] w-[190px]" />
+          </PageArt>
+        }
         title="Build with Nostavia."
         intro="Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Call any Human OS module from your app and get a result back."
         actions={
@@ -43,26 +49,26 @@ const DevelopersPage: React.FC = () => {
       >
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4">
-            <h2 className="text-[19px] tracking-[-0.015em]">Decoding a lab report</h2>
+            <h2 className="text-[22px] font-[500] tracking-[-0.015em]">Decoding a lab report</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-fg/55 max-w-[36ch]">Send a lab report, get every marker back explained, in your brand.</p>
           </div>
           <CodeWindow className="lg:col-span-8" />
         </div>
       </PageHero>
 
-      <Section theme="paper" labelledBy="portal-title">
+      <Section theme="white" labelledBy="portal-title">
         <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
               <SectionHead id="portal-title" label="The SDK Portal" title="Everything your engineers need, in one place." className="lg:block mb-0" />
             </div>
           </div>
-          <ol className="lg:col-span-7 border-t border-fg/[0.14]">
+          <ol className="lg:col-span-7 border-t border-fg/[0.1]">
             {portal.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.05} className="grid grid-cols-[3rem_1fr] gap-4 py-9 border-b border-fg/[0.14]">
-                <span className="font-mono text-[12px] text-accent pt-3">{String(i + 1).padStart(2, '0')}</span>
+              <Reveal as="li" key={p.title} delay={i * 0.05} className="grid grid-cols-[3rem_1fr] gap-4 py-9 border-b border-fg/[0.1]">
+                <span className="text-[12px] tabular-nums text-fg/40 pt-3">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <h3 className="text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.05] tracking-[-0.03em]">{p.title}</h3>
+                  <h3 className="text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.05] tracking-[-0.03em] font-[400]">{p.title}</h3>
                   <p className="mt-2 text-[16.5px] leading-relaxed text-fg/60">{p.body}</p>
                 </div>
               </Reveal>

@@ -88,7 +88,7 @@ const WIDE: FlowLayout = {
     const k = i - 2;
     return { x: rowX0 + i * (PHONE.w * ROW.s + ROW.gap), y: ROW.y, z: 140 - i * 4, s: ROW.s, ry: -k * 8, lift: Math.abs(k) * 28 };
   },
-  plane: { closed: { x: 18, y: 12, z: -3 }, open: { x: 8, y: 0, z: 0 } },
+  plane: { closed: { x: 0, y: 0, z: 0 }, open: { x: 0, y: 0, z: 0 } },
   label: 26,
 };
 
@@ -100,7 +100,7 @@ const NARROW: FlowLayout = {
     const k = i - 2;
     return { x: 220 + k * 64 - (PHONE.w * 0.4) / 2, y: 120 + k * k * 9, z: -i * 4, s: 0.4, rz: k * 6 };
   },
-  plane: { closed: { x: 10, y: 14, z: -3 }, open: { x: 4, y: 0, z: 0 } },
+  plane: { closed: { x: 0, y: 0, z: 0 }, open: { x: 0, y: 0, z: 0 } },
   label: 0,
 };
 

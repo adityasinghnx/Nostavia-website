@@ -8,16 +8,8 @@ import { useLenis } from '../../lib/smooth-scroll';
 import { cn } from '../../lib/cn';
 import { Arrow, Button } from '../ui/primitives';
 import { HiveMark, Wordmark } from '../ui/marks';
+import { Vessel } from '../aura/art';
 import { EASE } from '../ui/motion';
-
-type Tone = 'ink' | 'paper';
-
-/** Which section theme sits under the bar, so the bar can match it. */
-const toneUnder = (bar: HTMLElement | null): Tone => {
-  const els = document.elementsFromPoint(window.innerWidth / 2, 34);
-  const host = els.find((el) => !bar?.contains(el))?.closest('[data-theme]');
-  return host?.getAttribute('data-theme') === 'paper' ? 'paper' : 'ink';
-};
 
 const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
   <motion.div
@@ -28,30 +20,32 @@ const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
     style={{ x: '-50%' }}
     className="fixed left-1/2 top-[56px] pt-3 w-[min(920px,calc(100vw-2rem))]"
   >
-    <div data-theme="ink" className="rounded-2xl border border-fg/10 !bg-ink-900/95 backdrop-blur-xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] p-2 grid grid-cols-[1fr_2.4fr] gap-2">
+    <div data-theme="white" className="rounded-[12px] border border-fg/[0.06] !bg-white/95 backdrop-blur-xl shadow-[0_40px_80px_-36px_rgba(0,0,0,0.28),0_10px_30px_-18px_rgba(0,0,0,0.16)] p-1.5 grid grid-cols-[1fr_2.4fr] gap-1.5">
       <Link
         to={HUMAN_OS_PATH}
         onClick={onNavigate}
-        className="group relative overflow-hidden rounded-xl bg-[radial-gradient(120%_90%_at_0%_0%,rgba(242,210,122,0.16),transparent_60%)] border border-fg/[0.07] p-5 flex flex-col justify-between min-h-[250px]"
+        data-theme="aura"
+        className="aura aura-forest group rounded-tile p-5 flex flex-col justify-between min-h-[250px]"
       >
+        <Vessel className="!absolute right-4 bottom-4 h-[110px] w-[66px] opacity-80" />
         <div>
-          <p className="t-label text-accent">Human OS</p>
-          <p className="mt-3 text-[22px] leading-tight tracking-[-0.02em]">
+          <p className="t-label text-fg/75">Human OS</p>
+          <p className="mt-3 text-[23px] leading-tight tracking-[-0.025em]">
             Ready-made <span className="em">health AI</span>
           </p>
-          <p className="mt-2 text-[13.5px] text-fg/55 leading-relaxed">Modules for your customers and your care team. Switch one on without a new app release.</p>
+          <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">Modules for your customers and your care team. Switch one on without a new app release.</p>
         </div>
-        <span className="inline-flex items-center gap-2 text-[13.5px] text-fg/80 group-hover:text-accent transition-colors">
-          Explore Human OS <Arrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+        <span className="inline-flex items-center gap-2 text-[13.5px] text-fg">
+          Explore Human OS <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </Link>
       <ul className="grid grid-cols-2 gap-1 p-2">
         {families.map((f) => (
           <li key={f.id}>
-            <Link to={`${HUMAN_OS_PATH}#${f.id}`} onClick={onNavigate} className="group flex h-full flex-col rounded-lg px-3 py-2.5 hover:bg-fg/[0.05] transition-colors">
+            <Link to={`${HUMAN_OS_PATH}#${f.id}`} onClick={onNavigate} className="group flex h-full flex-col rounded-[8px] px-3 py-2.5 hover:bg-fg/[0.04] transition-colors">
               <span className="flex items-baseline gap-2.5">
-                <span className="font-mono text-[10.5px] text-accent">{f.number}</span>
-                <span className="text-[14px] text-fg/90 group-hover:text-fg">{f.name}</span>
+                <span className="text-[11px] tabular-nums text-fg/35">{f.number}</span>
+                <span className="text-[14.5px] font-medium text-fg/90 group-hover:text-fg">{f.name}</span>
               </span>
               <span className="mt-1 pl-[1.6rem] text-[12.5px] text-fg/45 leading-snug">{FLAGS.SHOW_MODULE_NAMES ? f.modules.map((m) => m.name).join(' · ') : f.does}</span>
             </Link>
@@ -71,11 +65,11 @@ const CompanyMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
     style={{ x: '-50%' }}
     className="absolute left-1/2 top-full pt-3 w-[300px]"
   >
-    <ul data-theme="ink" className="rounded-2xl border border-fg/10 !bg-ink-900/95 backdrop-blur-xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] p-2">
+    <ul data-theme="white" className="rounded-[12px] border border-fg/[0.06] !bg-white/95 backdrop-blur-xl shadow-[0_40px_80px_-36px_rgba(0,0,0,0.28),0_10px_30px_-18px_rgba(0,0,0,0.16)] p-1.5">
       {companyMenu.map((m) => (
         <li key={m.to}>
-          <Link to={m.to} onClick={onNavigate} className="group flex flex-col rounded-lg px-4 py-3 hover:bg-fg/[0.05] transition-colors">
-            <span className="text-[14px] text-fg/90 group-hover:text-fg">{m.label}</span>
+          <Link to={m.to} onClick={onNavigate} className="group flex flex-col rounded-[8px] px-4 py-3 hover:bg-fg/[0.04] transition-colors">
+            <span className="text-[14.5px] font-medium text-fg/90 group-hover:text-fg">{m.label}</span>
             <span className="mt-0.5 text-[12.5px] text-fg/45 leading-snug">{m.line}</span>
           </Link>
         </li>
@@ -93,7 +87,6 @@ export const Nav: React.FC = () => {
   const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [tone, setTone] = useState<Tone>('ink');
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<'human-os' | 'company' | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -109,7 +102,6 @@ export const Nav: React.FC = () => {
         setHidden(y > last && y > 520);
         last = y;
       }
-      setTone(toneUnder(bar.current));
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -141,25 +133,23 @@ export const Nav: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, lenis]);
 
-  const barTone: Tone = open ? 'ink' : tone;
-
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-honey focus:text-ink focus:px-4 focus:py-2 focus:text-sm">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[8px] focus:bg-fg focus:text-bg focus:px-4 focus:py-2 focus:text-sm">
         Skip to content
       </a>
       <header
         ref={bar}
-        data-theme={barTone}
+        data-theme="canvas"
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-out border-b',
-          scrolled && !open ? 'bg-bg/70 backdrop-blur-xl backdrop-saturate-150 border-fg/[0.07]' : 'bg-transparent border-transparent',
+          scrolled && !open ? 'bg-canvas/75 backdrop-blur-xl backdrop-saturate-150 border-fg/[0.06]' : 'bg-transparent border-transparent',
           hidden && !open && !menu ? '-translate-y-full' : 'translate-y-0',
         )}
       >
         <div className="wrap h-[68px] flex items-center justify-between gap-6">
           <Link to="/" aria-label="Nostavia home" className="relative z-[2] shrink-0">
-            <Wordmark tone={barTone === 'ink' ? 'light' : 'dark'} className="h-[21px] sm:h-[22px]" />
+            <Wordmark tone="dark" className="h-[20px] sm:h-[21px]" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block absolute left-1/2 -translate-x-1/2">
@@ -184,19 +174,19 @@ export const Nav: React.FC = () => {
                       to={item.to}
                       className={({ isActive }) =>
                         cn(
-                          'relative z-[1] flex items-center gap-1.5 px-3 xl:px-4 h-9 rounded-full text-[14px] tracking-[-0.005em] transition-colors duration-300',
-                          isActive || active ? 'text-fg' : 'text-fg/65 hover:text-fg',
+                          'relative z-[1] flex items-center gap-1.5 px-3 xl:px-4 h-9 rounded-[8px] text-[14.5px] font-medium tracking-[-0.005em] transition-colors duration-300',
+                          isActive || active ? 'text-fg' : 'text-fg/60 hover:text-fg',
                         )
                       }
                     >
                       {item.to === '/hive' && <HiveMark className="w-3.5 h-3.5 text-accent" />}
                       {item.label}
                       {active && (
-                        <span aria-hidden="true" className="absolute left-1/2 -bottom-1 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-accent" />
+                        <span aria-hidden="true" className="absolute left-1/2 bottom-0.5 h-[2px] w-4 -translate-x-1/2 rounded-full bg-honey-500" />
                       )}
                     </NavLink>
                     {hover === item.to && (
-                      <motion.span layoutId="nav-hover" aria-hidden="true" transition={{ type: 'spring', stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-full bg-fg/[0.07]" />
+                      <motion.span layoutId="nav-hover" aria-hidden="true" transition={{ type: 'spring', stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-[8px] bg-fg/[0.05]" />
                     )}
                     <AnimatePresence>
                       {menu === 'human-os' && itemMenu === 'human-os' && <HumanOsMenu onNavigate={() => setMenu(null)} />}
@@ -209,7 +199,7 @@ export const Nav: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2 relative z-[2]">
-            <Link to="/demo?interest=sales" className="hidden xl:inline-flex items-center h-9 px-3 rounded-full text-[14px] text-fg/65 hover:text-fg transition-colors duration-300">
+            <Link to="/demo?interest=sales" className="hidden xl:inline-flex items-center h-9 px-3 rounded-[8px] text-[14.5px] font-medium text-fg/60 hover:text-fg transition-colors duration-300">
               Contact sales
             </Link>
             <Button to="/demo" size="sm" className="hidden sm:inline-flex">
@@ -221,7 +211,7 @@ export const Nav: React.FC = () => {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="lg:hidden relative h-10 w-10 -mr-2 grid place-items-center rounded-full"
+              className="lg:hidden relative h-10 w-10 -mr-1 grid place-items-center rounded-[8px] bg-fg/[0.05]"
             >
               <span className={cn('absolute h-px w-5 bg-fg transition-transform duration-500 ease-out', open ? 'rotate-45' : '-translate-y-[4px]')} />
               <span className={cn('absolute h-px w-5 bg-fg transition-transform duration-500 ease-out', open ? '-rotate-45' : 'translate-y-[4px]')} />
@@ -234,7 +224,7 @@ export const Nav: React.FC = () => {
         {open && (
           <motion.div
             id="mobile-menu"
-            data-theme="ink"
+            data-theme="canvas"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.5, ease: EASE } }}
@@ -251,9 +241,9 @@ export const Nav: React.FC = () => {
                     transition={{ delay: 0.15 + i * 0.05, duration: 0.7, ease: EASE }}
                     className="border-b border-fg/10"
                   >
-                    <Link to={item.to} className="flex items-center justify-between py-4 text-[30px] leading-none tracking-[-0.03em]">
+                    <Link to={item.to} className="flex items-center justify-between py-4 text-[30px] font-[400] leading-none tracking-[-0.03em]">
                       {item.label}
-                      <Arrow className="w-5 h-5 text-fg/40" />
+                      <Arrow diagonal className="w-5 h-5 text-fg/35" />
                     </Link>
                   </motion.li>
                 ))}

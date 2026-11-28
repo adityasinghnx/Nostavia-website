@@ -44,7 +44,7 @@ const Chart: React.FC = () => {
         <figcaption className="text-[13.5px] text-fg/70">
           Heart rate variability <span className="text-fg/40">· ms</span>
         </figcaption>
-        <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.08em] text-fg/40">Sample data</span>
+        <span className="whitespace-nowrap text-[11.5px] text-fg/45">Sample data</span>
       </div>
 
       <div
@@ -55,7 +55,7 @@ const Chart: React.FC = () => {
         {/* Grid */}
         {[40, 50, 60].map((v) => (
           <div key={v} aria-hidden="true" className="absolute inset-x-0 border-t border-fg/[0.07]" style={{ top: `${py(v)}%` }}>
-            <span className="absolute -top-[17px] left-0 font-mono text-[10.5px] text-fg/30">{v}</span>
+            <span className="absolute -top-[17px] left-0 text-[11px] tabular-nums text-fg/30">{v}</span>
           </div>
         ))}
 
@@ -96,7 +96,7 @@ const Chart: React.FC = () => {
 
         {/* Device change */}
         <div aria-hidden="true" className="absolute inset-y-0 border-l border-dashed border-fg/30" style={{ left: `${swapX}%` }} />
-        <span aria-hidden="true" className="absolute bottom-1 -translate-x-1/2 whitespace-nowrap font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg/40" style={{ left: `${(gapL + gapR) / 2}%` }}>
+        <span aria-hidden="true" className="absolute bottom-1 -translate-x-1/2 whitespace-nowrap text-[11px] text-fg/45" style={{ left: `${(gapL + gapR) / 2}%` }}>
           Not worn
         </span>
 
@@ -109,7 +109,7 @@ const Chart: React.FC = () => {
         </span>
       </div>
 
-      <div aria-hidden="true" className="relative mt-3 flex justify-between font-mono text-[10.5px] text-fg/35">
+      <div aria-hidden="true" className="relative mt-3 flex justify-between text-[11px] tabular-nums text-fg/35">
         <span>Night 1</span>
         <span className="absolute -translate-x-1/2 whitespace-nowrap text-fg/60" style={{ left: `${swapX}%` }}>
           Night {SWAP + 1} · new ring
@@ -137,7 +137,7 @@ const Chart: React.FC = () => {
 
 export const WearableEngine: React.FC<{ moduleName?: string }> = ({ moduleName }) => (
   <div className="lg:col-span-8 flex flex-col gap-3">
-    <Reveal className="rounded-[24px] border border-fg/[0.12] bg-surface/60 p-6 md:p-9">
+    <Reveal className="rounded-tile bg-surface p-6 md:p-9">
       <p className="t-label text-fg/55">
         {FLAGS.SHOW_MODULE_NAMES && moduleName ? (
           <>
@@ -152,7 +152,7 @@ export const WearableEngine: React.FC<{ moduleName?: string }> = ({ moduleName }
       <Chart />
     </Reveal>
 
-    <Reveal className="rounded-[24px] border border-fg/[0.12] p-6 md:p-9">
+    <Reveal className="rounded-tile border border-fg/[0.08] p-6 md:p-9">
       <h4 className="text-[18px] tracking-[-0.015em]">What it handles</h4>
       <dl className="mt-5">
         {e.handles.map((h) => (
@@ -163,14 +163,14 @@ export const WearableEngine: React.FC<{ moduleName?: string }> = ({ moduleName }
         ))}
       </dl>
       <p className="mt-4 border-t border-fg/10 pt-5 text-[13px] leading-relaxed text-fg/45">
-        <span className="font-mono uppercase tracking-[0.06em] text-fg/55">Signals</span>
+        <span className="font-medium text-fg/55">Signals</span>
         <span className="ml-3">{e.signals.join(', ')} and more.</span>
       </p>
     </Reveal>
 
     <ul className="grid gap-3 sm:grid-cols-2">
       {e.facts.map((f, i) => (
-        <Reveal as="li" key={f.title} delay={(i % 2) * 0.05} className="rounded-2xl border border-fg/10 bg-[linear-gradient(180deg,rgb(var(--fg)/0.03),transparent)] p-6">
+        <Reveal as="li" key={f.title} delay={(i % 2) * 0.05} className="rounded-tile bg-surface p-6">
           <h5 className="text-[16.5px] tracking-[-0.015em]">{f.title}</h5>
           <p className="mt-2.5 text-[14px] leading-relaxed text-fg/55">{f.body}</p>
         </Reveal>

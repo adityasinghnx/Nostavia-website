@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import { ABOUT, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, LINKEDIN_URL, REGIONS_LINE, company, nav } from '../../content/site';
 import { Arrow } from '../ui/primitives';
 import { RegionClocks } from '../ui/LocalTime';
-import { CodeField } from '../ui/CodeField';
 
-const linkClass = 'group inline-flex items-center gap-1.5 text-[14.5px] text-fg/60 hover:text-fg transition-colors duration-300';
+const linkClass = 'group inline-flex items-center gap-1.5 text-[15px] text-fg/60 hover:text-fg transition-colors duration-300';
 
 /* Trust and legal links. Only pages that exist; Terms, DPA and subprocessors are added once drafted. */
 const trust = [
@@ -16,13 +15,12 @@ const trust = [
 ];
 
 export const Footer: React.FC = () => (
-  <footer data-theme="ink" className="relative isolate overflow-hidden border-t border-fg/[0.07] pt-20 sm:pt-28">
-    <CodeField variant="feature" />
+  <footer data-theme="canvas" className="relative isolate overflow-hidden pt-16 sm:pt-20">
     <div className="wrap">
       <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-2 md:col-span-5 flex flex-col gap-6">
-          <p className="text-[clamp(1.4rem,2vw,1.75rem)] leading-[1.1] tracking-[-0.03em] max-w-[18ch]">
-            Health AI, ready-made or <span className="em text-accent">built for you.</span>
+          <p className="text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.08] tracking-[-0.03em] font-[400] max-w-[18ch]">
+            Health AI, ready-made or <span className="em">built for you.</span>
           </p>
           <p className="text-[15px] leading-relaxed text-fg/55 max-w-[46ch]">{ABOUT}</p>
           <div className="flex flex-col gap-2">
@@ -103,8 +101,8 @@ export const Footer: React.FC = () => (
       </div>
 
       {/* Where we work: one live clock per region served */}
-      <div className="mt-20 sm:mt-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+      <div className="mt-16 sm:mt-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
           <p className="t-label text-fg/40">Global</p>
           <p className="text-[14.5px] text-fg/55 max-w-[52ch] md:text-right">{REGIONS_LINE}</p>
         </div>
@@ -112,13 +110,12 @@ export const Footer: React.FC = () => (
       </div>
     </div>
 
-    {/* Oversized wordmark, cropped by the page edge. The cursor's code field is cut around it (data-code-mask). */}
-    <div aria-hidden="true" className="relative mt-20 sm:mt-28 wrap">
+    {/* Oversized wordmark, cropped by the page edge, filled with the aura gradient. */}
+    <div aria-hidden="true" className="relative mt-12 sm:mt-16 wrap">
       <div
-        data-code-mask="/logo.png"
         className="w-full aspect-[5253/1381] translate-y-[22%]"
         style={{
-          background: 'linear-gradient(180deg, rgba(242,210,122,0.22) 0%, rgba(242,237,227,0.05) 55%, rgba(242,237,227,0) 85%)',
+          background: 'linear-gradient(100deg, #2f6a3b 0%, #8db77a 26%, #e1c45a 50%, #ec8c66 72%, #6a8396 100%)',
           WebkitMaskImage: 'url(/logo.png)',
           maskImage: 'url(/logo.png)',
           WebkitMaskSize: '100% 100%',
@@ -129,7 +126,7 @@ export const Footer: React.FC = () => (
       />
     </div>
 
-    <div className="relative border-t border-fg/[0.07] bg-bg">
+    <div className="relative border-t border-fg/[0.08] bg-bg">
       <div className="wrap py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-[12.5px] text-fg/45">
         <p>
           © {new Date().getFullYear()} {company.legal}

@@ -19,7 +19,6 @@ import { FRAME, RecountFaq, RecountHeroScene, RecountLinks, RecountPhone, Recoun
 import { ScaledFrame } from '../components/visuals/ScaledFrame';
 import { Button, Label, Section, TextLink } from '../components/ui/primitives';
 import { Reveal, SplitHeading } from '../components/ui/motion';
-import { CodeField } from '../components/ui/CodeField';
 import { cn } from '../lib/cn';
 
 const privacyIcons = [Smartphone, UserRoundX, Plane, Lock];
@@ -59,7 +58,7 @@ const Story: React.FC = () => {
             <ul className="mt-8 flex flex-col border-t border-fg/[0.12] max-w-[420px]">
               {s.how.map((h) => (
                 <li key={h} className="flex items-center gap-4 border-b border-fg/[0.12] py-3.5 text-[15px] text-fg/75">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  <span aria-hidden="true" className="h-[2px] w-3 rounded-full bg-honey-500" />
                   {h}
                 </li>
               ))}
@@ -91,9 +90,7 @@ const RecountPage: React.FC = () => {
 
   return (
     <>
-      <section data-theme="ink" aria-labelledby="page-title" className="relative isolate overflow-clip pt-36 md:pt-40 pb-[clamp(3rem,6vw,5rem)]">
-        <CodeField variant="feature" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[600px] bg-[radial-gradient(60%_80%_at_20%_0%,rgba(242,210,122,0.08),transparent_70%)]" />
+      <section data-theme="canvas" aria-labelledby="page-title" className="relative isolate overflow-clip pt-36 md:pt-40 pb-[clamp(3rem,6vw,5rem)]">
         <div className="wrap relative grid lg:grid-cols-12 gap-12 lg:gap-6 items-center">
           <div className="lg:col-span-6">
             <Label>Recount · An app from Nostavia</Label>
@@ -110,7 +107,7 @@ const RecountPage: React.FC = () => {
                   For consultations
                 </Button>
               </div>
-              <p className="font-mono text-[12px] tracking-[0.04em] text-fg/45">Coming soon to the App Store · iPhone and Apple Watch</p>
+              <p className="text-[13px] text-fg/50">Coming soon to the App Store · iPhone and Apple Watch</p>
             </Reveal>
           </div>
           <Reveal className="lg:col-span-6 w-full max-w-[620px] mx-auto lg:mr-0" delay={0.6}>
@@ -119,7 +116,7 @@ const RecountPage: React.FC = () => {
         </div>
       </section>
 
-      <Section id="use" theme="paper" labelledBy="recount-use">
+      <Section id="use" theme="white" labelledBy="recount-use">
         <div className="wrap">
           <SectionHead
             id="recount-use"
@@ -157,7 +154,7 @@ const RecountPage: React.FC = () => {
         </div>
       </Section>
 
-      <Section theme="paper" labelledBy="recount-privacy">
+      <Section theme="white" labelledBy="recount-privacy">
         <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -170,7 +167,7 @@ const RecountPage: React.FC = () => {
               const Icon = privacyIcons[i];
               return (
                 <Reveal as="li" key={p} delay={i * 0.05} className="flex items-center gap-6 py-8 border-b border-fg/[0.14]">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-fg/15 text-accent">
+                  <span className="icon-square h-12 w-12 shrink-0">
                     <Icon className="h-5 w-5" strokeWidth={1.4} />
                   </span>
                   <span className="text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.2] tracking-[-0.02em]">{p}</span>
@@ -192,7 +189,7 @@ const RecountPage: React.FC = () => {
         </div>
       </Section>
 
-      <Section theme="paper" labelledBy="recount-faq">
+      <Section theme="white" labelledBy="recount-faq">
         <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionHead id="recount-faq" label="Questions" title="Good to know." className="lg:block mb-6" />

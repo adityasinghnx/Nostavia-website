@@ -11,7 +11,6 @@ import { FinalCta } from '../components/home/FinalCta';
 import { Button, Label, Section } from '../components/ui/primitives';
 import { Reveal, SplitHeading } from '../components/ui/motion';
 import { cn } from '../lib/cn';
-import { CodeField } from '../components/ui/CodeField';
 
 /* The Bees, all together: a full-bleed group shot with a slow parallax. */
 const MeadowBanner: React.FC = () => {
@@ -21,8 +20,7 @@ const MeadowBanner: React.FC = () => {
   const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
 
   return (
-    <section ref={ref} data-theme="ink" aria-labelledby="meet-title" className="relative isolate overflow-hidden">
-      <CodeField variant="feature" />
+    <section ref={ref} data-theme="canvas" aria-labelledby="meet-title" className="relative isolate overflow-hidden">
       <div className="relative h-[72vh] min-h-[420px] overflow-hidden">
         <motion.picture className="absolute inset-0 block" style={reduce ? undefined : { y, scale: 1.14 }}>
           <source media="(max-width: 768px)" srcSet="/bees/meadow-sm.webp" />
@@ -77,7 +75,7 @@ const HivePage: React.FC = () => {
 
       <MeadowBanner />
 
-      <Section theme="paper" labelledBy="ways-title">
+      <Section theme="white" labelledBy="ways-title">
         <div className="wrap">
           <SectionHead id="ways-title" label="How you work with Hive" title="Talk. Delegate. Supervise." intro="Your team works with Hive by asking, by handing things over, and by checking." />
           <ul className="grid md:grid-cols-3 border-t border-fg/[0.12]">
@@ -99,7 +97,7 @@ const HivePage: React.FC = () => {
         </div>
       </Section>
 
-      <Section theme="paper" labelledBy="control-title">
+      <Section theme="white" labelledBy="control-title">
         <div className="wrap grid lg:grid-cols-12 gap-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -110,7 +108,7 @@ const HivePage: React.FC = () => {
           <ol className="lg:col-span-7 border-t border-fg/[0.14]">
             {control.map((c, i) => (
               <Reveal as="li" key={c.title} delay={i * 0.05} className="grid grid-cols-[3rem_1fr] gap-4 py-10 border-b border-fg/[0.14]">
-                <span className="font-mono text-[12px] text-accent pt-3">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[12px] tabular-nums text-fg/40 pt-3">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.05] tracking-[-0.03em]">{c.title}</h3>
                   <p className="mt-3 text-[16.5px] leading-relaxed text-fg/60 max-w-[46ch]">{c.body}</p>
@@ -128,7 +126,7 @@ const HivePage: React.FC = () => {
         </div>
       </Section>
 
-      <Section theme="paper" labelledBy="start-title">
+      <Section theme="white" labelledBy="start-title">
         <div className="wrap">
           <SectionHead id="start-title" label="Getting started" title="It starts with a conversation." />
           <ol className="relative grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10 pt-10">
@@ -136,7 +134,7 @@ const HivePage: React.FC = () => {
             {gettingStarted.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.06} className="relative">
                 <span aria-hidden="true" className="absolute -top-10 left-0 -translate-y-1/2 h-2.5 w-2.5 rounded-full border border-accent bg-bg" />
-                <p className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')}</p>
+                <p className="text-[12px] tabular-nums text-fg/40">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="mt-4 text-[clamp(1.25rem,1.7vw,1.5rem)] tracking-[-0.025em]">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-fg/60 max-w-[28ch]">{s.body}</p>
               </Reveal>

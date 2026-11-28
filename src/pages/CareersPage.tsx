@@ -5,15 +5,15 @@ import { useSeo } from '../lib/useSeo';
 import { newRefId, submitLead } from '../lib/leads';
 import { CAREERS_PATH, careerAreas, careerValues } from '../content/company';
 import { REGIONS } from '../content/site';
-import { PageHero, RuledList, SectionHead } from '../components/page/PageKit';
+import { PageArt, PageHero, RuledList, SectionHead } from '../components/page/PageKit';
+import { Helix } from '../components/aura/art';
 import { GlobalSection } from '../components/home/GlobalSection';
 import { Button } from '../components/ui/primitives';
 import { EASE, Reveal } from '../components/ui/motion';
-import { CodeField } from '../components/ui/CodeField';
 import { cn } from '../lib/cn';
 
 const field =
-  'w-full h-12 rounded-xl border border-fg/15 bg-fg/[0.03] px-4 text-[15px] text-fg placeholder:text-fg/30 transition-colors focus:outline-none focus:border-accent/70 aria-[invalid=true]:border-signal-alert/70';
+  'w-full h-12 rounded-[8px] border border-fg/[0.1] bg-white px-4 text-[15px] text-fg placeholder:text-fg/30 transition-[border-color,box-shadow] focus:outline-none focus:border-fg/35 focus:shadow-[0_0_0_4px_rgba(242,210,122,0.35)] aria-[invalid=true]:border-signal-alert/70';
 
 const required = [
   { id: 'name', label: 'Name', type: 'text', auto: 'name', error: 'Please add your name.' },
@@ -48,11 +48,11 @@ const ApplyForm: React.FC = () => {
   };
 
   return (
-    <div className="rounded-[24px] border border-fg/10 bg-surface/60 p-6 sm:p-9">
+    <div className="rounded-panel bg-surface p-6 sm:p-9 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.3)] ring-1 ring-fg/[0.04]">
       <AnimatePresence mode="wait">
         {state === 'done' ? (
           <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="py-10 flex flex-col items-start gap-6" role="status">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-honey text-ink">
+            <span className="grid h-12 w-12 place-items-center rounded-[10px] bg-honey text-graphite shadow-[0_0_24px_rgba(242,210,122,0.6)]">
               <Check className="w-5 h-5" />
             </span>
             <h3 className="t-h2">Thank you. We read every note.</h3>
@@ -83,7 +83,7 @@ const ApplyForm: React.FC = () => {
                 {careerAreas.map((t) => {
                   const on = area === t;
                   return (
-                    <label key={t} className={cn('cursor-pointer select-none inline-flex items-center gap-2 h-10 px-4 rounded-full border text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent', on ? 'border-honey bg-honey text-ink' : 'border-fg/15 text-fg/70 hover:border-fg/35')}>
+                    <label key={t} className={cn('cursor-pointer select-none inline-flex items-center gap-2 h-10 px-4 rounded-[8px] border text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent', on ? 'border-fg bg-fg text-bg' : 'border-fg/[0.1] bg-white text-fg/70 hover:border-fg/30')}>
                       <input type="radio" name="area" value={t} className="sr-only" checked={on} onChange={() => setArea(t)} />
                       {on && <Check className="w-3.5 h-3.5" />}
                       {t}
@@ -98,7 +98,7 @@ const ApplyForm: React.FC = () => {
                   Where you are
                 </label>
                 <div className="relative">
-                  <select id="region" name="region" defaultValue="" className={cn(field, 'appearance-none pr-10 [&>option]:bg-[#1a1a1a]')}>
+                  <select id="region" name="region" defaultValue="" className={cn(field, 'appearance-none pr-10 [&>option]:bg-white')}>
                     <option value="" disabled>
                       Choose a region
                     </option>
@@ -151,6 +151,11 @@ const CareersPage: React.FC = () => {
       <PageHero
         label="Careers"
         display
+        art={
+          <PageArt tone="sun" label="Working here" caption="Work that reaches patients.">
+            <Helix className="h-[100px] w-[260px]" />
+          </PageArt>
+        }
         title="Build the health AI *people rely on.*"
         intro="We build software that sits between health data and the people it is about. If you want your work to reach patients, and to be careful about how it does, we would like to hear from you."
         actions={
@@ -160,8 +165,7 @@ const CareersPage: React.FC = () => {
         }
       />
 
-      <section data-theme="paper" aria-labelledby="values-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
-        <CodeField />
+      <section data-theme="white" aria-labelledby="values-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)]">
         <div className="wrap">
           <SectionHead id="values-title" label="Working here" title="What the work *is like.*" />
           <RuledList items={careerValues} columns={2} />
@@ -170,8 +174,7 @@ const CareersPage: React.FC = () => {
 
       <GlobalSection index="" />
 
-      <section id="apply" data-theme="ink" aria-labelledby="apply-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
-        <CodeField />
+      <section id="apply" data-theme="white" aria-labelledby="apply-title" className="relative isolate py-[clamp(5rem,9vw,8.5rem)] scroll-mt-20">
         <div className="wrap grid lg:grid-cols-12 gap-14 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionHead id="apply-title" label="Apply" title="Tell us what *you would build.*" className="lg:!grid-cols-1 !mb-8" />
