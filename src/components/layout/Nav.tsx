@@ -31,7 +31,7 @@ const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
         <div>
           <p className="t-label text-fg/75">Human OS</p>
           <p className="mt-3 text-[23px] leading-tight tracking-[-0.025em]">
-            Ready-made <span className="em">health AI</span>
+            Health AI <span className="em">you switch on</span>
           </p>
           <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">Modules for your customers and your care team. Switch one on without a new app release.</p>
         </div>

@@ -21,8 +21,8 @@ Before building anything new, check it against this page.
 
 | Tone | Means |
 | --- | --- |
-| forest | Human OS, ready-made |
-| ember | Studio, built for you |
+| forest | Human OS, the modules |
+| ember | Studio, custom builds |
 | slate | Trust, safety and developers |
 | deep | The closing call to action |
 | sun, honey, sage, mist | Readings in product views; Human OS families keep their own tone (`familyTone`) |

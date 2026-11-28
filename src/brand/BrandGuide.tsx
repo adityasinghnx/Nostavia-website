@@ -159,8 +159,8 @@ const Swatch: React.FC<{ hex: string; name: string; use: string; tall?: boolean;
 /* ── Content ────────────────────────────────────────────────────────────── */
 
 const auras: { tone: AuraTone; name: string; means: string; stops: string[] }[] = [
-  { tone: 'forest', name: 'Forest', means: 'Human OS, ready-made. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
-  { tone: 'ember', name: 'Ember', means: 'Studio, built for you. Reports and lab insight.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
+  { tone: 'forest', name: 'Forest', means: 'Human OS, the modules. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
+  { tone: 'ember', name: 'Ember', means: 'Studio, custom builds. Reports and lab insight.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
   { tone: 'slate', name: 'Slate', means: 'Trust, safety and developers. Devices.', stops: ['#E2A98C', '#8597A3', '#6B8193'] },
   { tone: 'deep', name: 'Deep', means: 'The closing call to action. Large tiles with text.', stops: ['#24592F', '#4F8B50', '#E3DC9A'] },
   { tone: 'sun', name: 'Sun', means: 'Everyday health. Readings such as blood oxygen.', stops: ['#CDBFB3', '#E0B155', '#E4C83A'] },
@@ -182,7 +182,7 @@ const principles = [
 
 const typeScale = [
   { name: 'Display', sample: 'Health AI', web: '64–108 px', doc: '40 pt', spec: '380 · 0.98 · −4%', use: 'Hero headlines, covers' },
-  { name: 'Title 1', sample: 'Built for you', web: '38–74 px', doc: '30 pt', spec: '390 · 1.0 · −3.5%', use: 'Page heroes, document titles' },
+  { name: 'Title 1', sample: 'Your product', web: '38–74 px', doc: '30 pt', spec: '390 · 1.0 · −3.5%', use: 'Page heroes, document titles' },
   { name: 'Title 2', sample: 'Two products.', web: '33–56 px', doc: '22 pt', spec: '390 · 1.02 · −3.2%', use: 'Every section title' },
   { name: 'Title 3', sample: 'Kept apart, always', web: '21–26 px', doc: '14 pt', spec: '500 · 1.15 · −1.8%', use: 'Card, clause and list titles' },
   { name: 'Lead', sample: 'Modules for the people you serve.', web: '17–19 px', doc: '11.5 pt', spec: '420 · 1.55 · −0.4%', use: 'Intros under titles' },
@@ -226,7 +226,7 @@ const Contents = () => (
           Calm, exact, <Em>and unmistakably ours.</Em>
         </h2>
         <p className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-fg/60">
-          Nostavia makes health AI for health businesses: Human OS, ready-made, and Studio, built for you. The look is a health dashboard at rest: a quiet light canvas, thin type, and colour that only appears where a reading is being taken.
+          Nostavia makes health AI for health businesses: Human OS, health AI modules you switch on, and Studio, custom products we build with you. The look is a health dashboard at rest: a quiet light canvas, thin type, and colour that only appears where a reading is being taken.
         </p>
         <p className="mt-4 max-w-[48ch] text-[14px] leading-relaxed text-fg/60">
           Use this theme as it is. When something new is needed, build it from these parts before inventing a new one.
@@ -546,7 +546,7 @@ const Parts = () => (
       </AuraTile>
       <div className="col-span-4 sheet p-6">
         <p className="t-label text-fg/45">Section label</p>
-        <div className="mt-5"><Label index="03">Human OS · Ready-made</Label></div>
+        <div className="mt-5"><Label index="03">Human OS · Modules</Label></div>
         <p className="mt-5 t-label text-fg/45">Text link</p>
         <div className="mt-3"><TextLink to="/">Visit the Trust Center</TextLink></div>
         <p className="mt-5 t-label text-fg/45">Sample note</p>
@@ -1026,7 +1026,7 @@ const Back = () => (
       <Logo className="h-[22px]" />
       <div className="mt-[150px] grid grid-cols-12 gap-8 items-end">
         <p className="col-span-7 text-[46px] leading-[1.02] tracking-[-0.035em] font-[380]">
-          Healthcare’s superintelligence, <Em>ready-made or built for you.</Em>
+          The superintelligence <Em>behind modern healthcare.</Em>
         </p>
         <div className="col-span-4 col-start-9 text-[12.5px] leading-relaxed text-fg/55">
           <p>Questions about the theme, or a part that is missing: write to contact@nostaviahealth.com.</p>

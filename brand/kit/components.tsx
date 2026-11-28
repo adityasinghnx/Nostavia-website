@@ -51,7 +51,7 @@ export const TextLink: React.FC<{ href: string; children: React.ReactNode }> = (
   </a>
 );
 
-/** Section label: "03 —— Human OS · Ready-made" */
+/** Section label: "03 —— Human OS · Modules" */
 export const Label: React.FC<{ index?: string; children: React.ReactNode }> = ({ index, children }) => (
   <p className="label">
     {index && <span className="index">{index}</span>}
@@ -60,7 +60,7 @@ export const Label: React.FC<{ index?: string; children: React.ReactNode }> = ({
   </p>
 );
 
-/** Renders "Two products. *Ready-made or built for you.*": the *starred* half is grey. */
+/** Renders "The superintelligence *behind modern healthcare.*": the *starred* half is grey. */
 export const TwoTone: React.FC<{ text: string }> = ({ text }) => (
   <>
     {text.split('*').map((part, i) =>

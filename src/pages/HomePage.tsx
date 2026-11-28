@@ -32,7 +32,7 @@ const sections: { key: string; C: Indexed; show?: boolean }[] = [
 ];
 
 export const HomePage: React.FC = () => {
-  useSeo({ title: 'Nostavia: healthcare’s superintelligence, ready-made or built for you', description: ONE_LINER, path: '/' });
+  useSeo({ title: 'Nostavia: the superintelligence behind modern healthcare', description: ONE_LINER, path: '/' });
   const shown = sections.filter((s) => s.show !== false);
   return (
     <>

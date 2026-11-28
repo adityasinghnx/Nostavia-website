@@ -37,7 +37,7 @@ export const StudioSection: React.FC<{ index?: string }> = ({ index = '04' }) =>
       <SectionHead
         id="studio-title"
         index={index}
-        label={`${STUDIO} · Built for you`}
+        label={`${STUDIO} · Custom builds`}
         title="The product you need, *built in your brand.*"
         intro={STUDIO_SUB}
         actions={<Button to="/demo">Talk to us about a build</Button>}

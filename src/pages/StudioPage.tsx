@@ -17,7 +17,7 @@ const buildIcons = [Smartphone, LayoutDashboard, Globe, Mic];
 
 const StudioPage: React.FC = () => {
   useSeo({
-    title: `${STUDIO}: health products built for you | Nostavia`,
+    title: `${STUDIO}: custom health products, in your brand | Nostavia`,
     description: STUDIO_SUB,
     path: STUDIO_PATH,
   });
@@ -25,14 +25,14 @@ const StudioPage: React.FC = () => {
   return (
     <>
       <PageHero
-        label={`${STUDIO} · Built for you`}
+        label={`${STUDIO} · Custom builds`}
         display
         art={
           <PageArt tone="ember" label={`${STUDIO} · Sample build`} caption="Your brand. Your patients.">
             <Blueprint className="h-[200px] w-[230px]" />
           </PageArt>
         }
-        title="Built for you, *in your brand.*"
+        title="Your product, *in your brand.*"
         intro={STUDIO_SUB}
         actions={
           <Button to="/demo" size="lg">

@@ -181,7 +181,7 @@ html.lenis body {
     font-variant-numeric: tabular-nums;
   }
 
-  /* The quieter half of a two-tone heading: "ready-made or *built for you.*" */
+  /* The quieter half of a two-tone heading: "The superintelligence *behind modern healthcare.*" */
   .em {
     font-style: normal;
     color: rgb(var(--fg) / var(--em));

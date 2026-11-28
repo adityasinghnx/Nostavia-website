@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * Human OS: ready-made health AI modules, in five families. No status labels
+ * Human OS: health AI modules, in five families. No status labels
  * and no counts anywhere. Module names show only while FLAGS.SHOW_MODULE_NAMES
  * is on (Anushka to confirm which can be shown). The family-to-group mapping
  * is also still to be confirmed.
@@ -106,7 +106,7 @@ export const families: Family[] = [
 
 export const familiesIn = (group: GroupId) => families.filter((f) => f.groups.includes(group));
 
-export const HUMAN_OS_SUB = 'Ready-made health AI modules you switch on through our API. Add one without a new app release.';
+export const HUMAN_OS_SUB = 'Health AI modules you switch on through our API. Add one without a new app release.';
 
 /** Ways to use Human OS. Hive stays out while FLAGS.SHOW_HIVE is off. */
 export const usage = [

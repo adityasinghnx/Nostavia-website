@@ -109,8 +109,8 @@ export const OfferSection: React.FC<{ index?: string }> = ({ index = '01' }) => 
         id="offer-title"
         index={index}
         label="What we offer"
-        title={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products. Ready-made or *built for you.*'}
-        intro={FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Start with what is ready, and have us build what is not. Both run on the same health AI.'}
+        title={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products, *one health AI underneath.*'}
+        intro={FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Switch on what already exists in Human OS, and have Studio build what does not.'}
         className="!mb-12 md:!mb-16"
       />
 

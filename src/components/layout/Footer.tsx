@@ -20,7 +20,7 @@ export const Footer: React.FC = () => (
       <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-2 md:col-span-5 flex flex-col gap-6">
           <p className="text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.08] tracking-[-0.03em] font-[400] max-w-[18ch]">
-            Health AI, ready-made or <span className="em">built for you.</span>
+            The intelligence <span className="em">behind modern healthcare.</span>
           </p>
           <p className="text-[15px] leading-relaxed text-fg/55 max-w-[46ch]">{ABOUT}</p>
           <div className="flex flex-col gap-2">

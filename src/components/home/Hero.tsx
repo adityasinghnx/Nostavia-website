@@ -227,7 +227,7 @@ const ReadingWall: React.FC = () => (
     <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore Human OS" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
       <TileHead label="Human OS" arrow />
       <p className="text-[15px] leading-snug text-fg/80">
-        Heart, blood, sleep and more, as ready-made modules.
+        Heart, blood, sleep and more, as modules you switch on.
       </p>
     </AuraTile>
   </div>

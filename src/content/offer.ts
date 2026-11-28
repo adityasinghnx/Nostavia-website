@@ -9,7 +9,7 @@ export const products = [
   {
     id: 'human-os',
     name: 'Human OS',
-    tag: 'Ready-made',
+    tag: 'Modules',
     to: '/human-os',
     headline: 'Health AI modules, ready to switch on.',
     body: 'Modules that read lab reports, score risk, guide people every day and give your care team time back. Switch one on without a new app release.',
@@ -17,7 +17,7 @@ export const products = [
   {
     id: 'studio',
     name: STUDIO,
-    tag: 'Built for you',
+    tag: 'Custom builds',
     to: STUDIO_PATH,
     headline: 'The product you need, built in your brand.',
     body: 'When what you need does not exist yet, we build it with you: apps, doctor portals, web products and voice assistants, on the same health AI.',

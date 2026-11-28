@@ -9,8 +9,8 @@ Sources: *Nostavia: Company Description and Website Source* (23 Oct 2026) for co
 
 | | What it is | One line |
 |---|---|---|
-| **Human OS** | Product: ready-made | Health AI modules, ready to switch on |
-| **Studio** | Product: built for you | The product you need, built in your brand |
+| **Human OS** | Product: health AI modules | Health AI modules, ready to switch on |
+| **Studio** | Product: custom products | The product you need, built in your brand |
 | **Hive** | How you use them | One workspace where AI Bees run the routine work; your team talks, delegates and approves |
 | API / SDK Portal | The other way to use Human OS | Call any module from your own app |
 
@@ -26,7 +26,7 @@ Human OS has a dropdown with its five families.
 
 | Route | What is on it |
 |---|---|
-| `/` | Hero ("Health AI, ready-made or built for you") · What we offer (Human OS and Studio cards with product visuals, the Hive band, the API line) · The problem · Human OS explorer · Studio (doctor portal and patient app) · Hive (workspace, the Bees, Talk / Delegate / Supervise) · Principles · Who we work with · Closing CTA |
+| `/` | Hero ("The superintelligence behind modern healthcare.") · What we offer (Human OS and Studio cards with product visuals, the Hive band, the API line) · The problem · Human OS explorer · Studio (doctor portal and patient app) · Hive (workspace, the Bees, Talk / Delegate / Supervise) · Principles · Who we work with · Closing CTA |
 | `/human-os` | Report preview · two groups · five families with module names · three ways to use it |
 | `/studio` | Device visual · what we build · five steps · promise line |
 | `/hive` | Chat-first workspace · meadow group shot of the Bees · Talk / Delegate / Supervise · choose your starting team · you stay in control · a Bee at work · getting started |
@@ -54,7 +54,7 @@ No status labels or dates, EHR or LIS, module counts, prices, customer names or 
 
 ## 8. Open items
 
-1. One-liner (draft in `src/content/site.ts`). The hero headline is "Healthcare’s superintelligence, ready-made or built for you." (24 Oct 2026); "superintelligence" is used in the headline only.
+1. One-liner (draft in `src/content/site.ts`). The hero headline is "The superintelligence behind modern healthcare." (29 Nov 2026; was "Healthcare’s superintelligence, ready-made or built for you."); "superintelligence" is used in the headline only.
 2. Studio name (one constant).
 3. Which Human OS modules can be shown, and their groups (Anushka).
 4. Demo reply time ("within one working day" is still [TO CONFIRM]).

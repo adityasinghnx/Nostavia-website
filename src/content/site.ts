@@ -1,8 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────────
  * Site-wide content and switches. Brief: docs/website-structure.md.
  *
- * Positioning (owner, 23 Oct 2026): the products are Human OS (ready-made) and
- * Studio (built for you). Hive is how you use them, with AI Bees doing the
+ * Positioning (owner, 23 Oct 2026): the products are Human OS (health AI modules) and
+ * Studio (custom products). Hive is how you use them, with AI Bees doing the
  * routine work; Human OS can also be used inside your own app through the API.
  *
  * Never on the site: status labels or dates, EHR, LIS, module counts, prices,
@@ -27,15 +27,15 @@ export const FLAGS = {
 
 /** Draft one-liner, awaiting approval. */
 export const ONE_LINER = FLAGS.SHOW_HIVE
-  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: ready-made modules in Human OS, products built for you by Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: ready-made modules in Human OS, and products built for you by Studio.';
+  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: modules you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: modules you switch on in Human OS, and custom products from Studio.';
 
 /** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears here only, never as a product or menu item. */
-export const HERO_HEADLINE = 'Healthcare’s superintelligence, ready-made or *built for you.*';
+export const HERO_HEADLINE = 'The superintelligence *behind modern healthcare.*';
 
 export const HERO_SUB = FLAGS.SHOW_HIVE
-  ? 'Human OS gives you ready-made health AI modules. Studio builds the apps, portals and voice assistants you need, in your brand. In Hive, AI Bees run the routine work while your people stay in charge.'
-  : 'Human OS gives you ready-made health AI modules. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
+  ? 'Human OS gives you health AI modules you can switch on today. Studio builds the apps, portals and voice assistants you need, in your brand. In Hive, AI Bees run the routine work while your people stay in charge.'
+  : 'Human OS gives you health AI modules you can switch on today. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
 
 export const nav = [
   { label: 'Human OS', to: '/human-os' },
@@ -80,8 +80,8 @@ export const programmes = [
 ];
 
 export const ABOUT = FLAGS.SHOW_HIVE
-  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: ready-made modules in Human OS, products built for you by Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: ready-made modules in Human OS, and products built for you by Studio, while your people stay in charge.';
+  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: modules you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: modules you switch on in Human OS, and custom products from Studio, while your people stay in charge.';
 
 /** Safety line used under any section that describes what Nostavia does. */
 export const SAFETY_LINE = 'Nostavia supports your team’s work. It does not make clinical decisions; clinicians do.';

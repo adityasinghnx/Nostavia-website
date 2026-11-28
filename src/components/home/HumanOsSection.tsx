@@ -63,7 +63,7 @@ export const HumanOsSection: React.FC<{ index?: string }> = ({ index = '03' }) =
         <SectionHead
           id="hos-title"
           index={index}
-          label="Human OS · Ready-made"
+          label="Human OS · Modules"
           title="Health AI modules, *ready to switch on.*"
           intro="Modules for the people you serve and the team that serves them. Switch one on through our API, without a new app release."
           link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS' }}

@@ -34,7 +34,7 @@ const familyArt: Record<string, React.ReactNode> = {
 
 const HumanOsPage: React.FC = () => {
   useSeo({
-    title: 'Human OS: ready-made health AI | Nostavia',
+    title: 'Human OS: health AI modules | Nostavia',
     description: `${HUMAN_OS_SUB} Modules for your customers and for your care team.`,
     path: '/human-os',
   });
@@ -42,9 +42,9 @@ const HumanOsPage: React.FC = () => {
   return (
     <>
       <PageHero
-        label="Human OS · Ready-made"
+        label="Human OS · Modules"
         display
-        title="Ready-made *health AI.*"
+        title="Every module, *ready to switch on.*"
         intro={HUMAN_OS_SUB}
         actions={
           <>
