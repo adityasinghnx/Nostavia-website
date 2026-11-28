@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- ==========================================================================
+     NOSTAVIA BRAND THEME · document-template.html
+     A4 agreement / proposal template. Open in Chrome and print to PDF
+     (margins: none, background graphics: on). Replace the placeholder text.
+     Logo: use the supplied wordmark file (logo.png, black on transparent).
+     ========================================================================== -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Data processing agreement · Nostavia</title>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..600&display=swap" />
+<style>
+  @page { size: A4; margin: 20mm 22mm 18mm; }
+  :root {
+    --graphite: #151515;
+    --honey-500: #e2b758;
+    --hair: rgb(21 21 21 / 0.08);
+    --spectrum: linear-gradient(90deg, #2f6a3b 0%, #8db77a 26%, #e1c45a 50%,
+      #ec8c66 72%, #6a8396 100%);
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Urbanist', sans-serif; font-weight: 420; font-size: 10pt;
+    line-height: 1.55; color: rgb(21 21 21 / 0.85); background: #fff; }
+
+  /* Cover rule: a 1 mm spectrum line across the top of page one only */
+  .cover-rule { position: fixed; top: -20mm; left: -22mm; right: -22mm; height: 1mm;
+    background: var(--spectrum); }
+  .cover-rule ~ .cover-rule { display: none; }
+
+  header { display: flex; justify-content: space-between; align-items: center;
+    font-size: 8pt; color: rgb(21 21 21 / 0.45); }
+  header img { height: 5mm; width: auto; }
+
+  .label { display: flex; align-items: center; gap: 6pt; margin-top: 22mm; font-size: 8pt;
+    font-weight: 500; color: rgb(21 21 21 / 0.5); }
+  .label::before { content: ''; width: 14pt; height: 1pt; border-radius: 9pt;
+    background: var(--honey-500); }
+  h1 { margin: 6pt 0 0; font-size: 30pt; line-height: 1.02; letter-spacing: -0.035em;
+    font-weight: 380; color: var(--graphite); }
+  h1 .em { color: rgb(21 21 21 / 0.4); }
+
+  /* Key terms: small sheets under the title */
+  .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt; margin-top: 14pt; }
+  .term { border: 0.75pt solid var(--hair); border-radius: 2mm; background: #fafaf9;
+    padding: 6pt 8pt; }
+  .term small { display: block; font-size: 7.5pt; color: rgb(21 21 21 / 0.45); }
+  .term span { font-size: 9.5pt; color: var(--graphite); }
+
+  /* Clauses: number, title, body, a hairline above each */
+  .clause { display: grid; grid-template-columns: 16pt 1fr; gap: 4pt; margin-top: 14pt;
+    padding-top: 9pt; border-top: 0.75pt solid var(--hair); break-inside: avoid; }
+  .clause .n { font-size: 8.5pt; color: rgb(21 21 21 / 0.35); font-variant-numeric: tabular-nums; }
+  .clause h2 { margin: 0; font-size: 14pt; font-weight: 500; letter-spacing: -0.018em;
+    line-height: 1.2; color: var(--graphite); }
+  .clause p { margin: 4pt 0 0; }
+
+  /* Tables: hairlines only, never filled header rows */
+  table { width: 100%; border-collapse: collapse; margin-top: 10pt; font-size: 9pt; }
+  th { text-align: left; font-weight: 500; font-size: 8pt; color: rgb(21 21 21 / 0.45);
+    border-bottom: 0.75pt solid var(--hair); padding: 5pt 0; }
+  td { border-bottom: 0.75pt solid rgb(21 21 21 / 0.05); padding: 6pt 0; }
+
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; margin-top: 20mm; }
+  .sign div { border-top: 0.75pt solid rgb(21 21 21 / 0.35); padding-top: 5pt; font-size: 8.5pt;
+    color: rgb(21 21 21 / 0.55); }
+
+  footer { position: fixed; bottom: -10mm; left: 0; right: 0; display: flex;
+    justify-content: space-between; border-top: 0.75pt solid var(--hair); padding-top: 4pt;
+    font-size: 7.5pt; color: rgb(21 21 21 / 0.4); }
+</style>
+</head>
+<body>
+  <div class="cover-rule"></div>
+  <header>
+    <img src="logo.png" alt="Nostavia" />
+    <span>Data processing agreement · Ref. NV-DPA-001</span>
+  </header>
+
+  <p class="label">Agreement</p>
+  <h1>Data processing <span class="em">agreement.</span></h1>
+
+  <div class="terms">
+    <div class="term"><small>Between</small><span>Nostavia Technologies Pvt. Ltd.</span></div>
+    <div class="term"><small>And</small><span>Customer name</span></div>
+    <div class="term"><small>Effective</small><span>On signature</span></div>
+    <div class="term"><small>Region</small><span>India</span></div>
+  </div>
+
+  <section class="clause">
+    <span class="n">1.</span>
+    <div>
+      <h2>What this agreement covers</h2>
+      <p>Placeholder text. Describe the services and the data they involve.</p>
+    </div>
+  </section>
+  <section class="clause">
+    <span class="n">2.</span>
+    <div>
+      <h2>Where data is kept</h2>
+      <p>Placeholder text. Region, separation from other customers, retention.</p>
+      <table>
+        <tr><th>Data</th><th>Purpose</th><th>Kept for</th></tr>
+        <tr><td>Lab reports</td><td>Report explanations</td><td>Placeholder</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="clause">
+    <span class="n">3.</span>
+    <div>
+      <h2>People in charge</h2>
+      <p>Nostavia supports the customer’s work. It does not make clinical decisions;
+        clinicians do.</p>
+    </div>
+  </section>
+
+  <div class="sign">
+    <div>For Nostavia Technologies Pvt. Ltd.<br />Name, title, date</div>
+    <div>For the customer<br />Name, title, date</div>
+  </div>
+
+  <footer>
+    <span>Nostavia Technologies Pvt. Ltd. · nostaviahealth.com</span>
+    <span>Confidential</span>
+  </footer>
+</body>
+</html>

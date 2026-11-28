@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { createContext, useContext, useRef } from 'react';
 import { motion, useInView, useReducedMotion, useTime, useTransform, type MotionValue } from 'motion/react';
 import { cn } from '../../lib/cn';
 import { EASE } from '../ui/motion';
@@ -16,14 +16,18 @@ const FAINT = 'rgba(255,255,255,0.4)';
 
 const f = (n: number) => n.toFixed(1);
 
+/** Inside this, every drawing is drawn complete and still: for print and stills (the brand guide). */
+export const StillArt = createContext(false);
+
 /** Runs `render(time)` with a live clock while the drawing is on screen; a still frame otherwise. */
 const Live: React.FC<{ children: (time: MotionValue<number> | null) => React.ReactNode; className?: string }> = ({ children, className }) => {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: '120px' });
   const reduce = useReducedMotion();
+  const still = useContext(StillArt);
   return (
     <div ref={ref} className={cn('pointer-events-none', className)} aria-hidden="true">
-      {inView && !reduce ? <Clocked render={children} /> : children(null)}
+      {inView && !reduce && !still ? <Clocked render={children} /> : children(null)}
     </div>
   );
 };
@@ -185,7 +189,8 @@ export const Helix: React.FC<{ className?: string; strands?: number }> = ({ clas
 /* ── Arcs over a scale: where a reading sits, from optimal to high ── */
 
 export const ArcScale: React.FC<{ className?: string; labels?: string[] }> = ({ className, labels = ['Optimal', 'Mid', 'Moderate', 'High'] }) => {
-  const reduce = useReducedMotion();
+  const still = useContext(StillArt);
+  const reduce = useReducedMotion() || still;
   const B = 150;
   const xs = Array.from({ length: 11 }, (_, i) => 12 + i * 29.6);
   const big = [0, 4, 7, 10];
@@ -306,7 +311,8 @@ export const Wave: React.FC<{ className?: string; lines?: number; color?: string
 /* ── Blueprint: the things Studio builds, drawn as hairlines. A portal behind, an app in front. ── */
 
 const Draw: React.FC<{ d: string; delay?: number; faint?: boolean; width?: number }> = ({ d, delay = 0, faint, width = 0.9 }) => {
-  const reduce = useReducedMotion();
+  const still = useContext(StillArt);
+  const reduce = useReducedMotion() || still;
   return (
     <motion.path
       d={d}

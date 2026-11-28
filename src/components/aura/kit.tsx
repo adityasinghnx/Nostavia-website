@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/cn';
 import { Arrow } from '../ui/primitives';
+import { StillArt } from './art';
+import { AuraVector } from './AuraVector';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Aura kit: the pieces every page is built from.
@@ -37,8 +39,18 @@ type TileProps = {
 };
 
 /** A gradient tile. Light text on every tone except mist. Pass `to` to make the whole tile a link. */
-export const AuraTile: React.FC<TileProps> = ({ tone, className, children, to, as = 'div', label, scrim }) => {
-  const classes = cn('aura rounded-tile', toneClass[tone], scrim && `aura-scrim-${scrim}`, className);
+export const AuraTile: React.FC<TileProps> = ({ tone, className, children: content, to, as = 'div', label, scrim }) => {
+  // In still mode (print), the gradient is drawn as vector SVG so it prints cleanly.
+  const still = useContext(StillArt);
+  const classes = cn('aura rounded-tile', toneClass[tone], scrim && `aura-scrim-${scrim}`, still && 'aura-vector', className);
+  const children = still ? (
+    <>
+      <AuraVector tone={tone} />
+      {content}
+    </>
+  ) : (
+    content
+  );
   const theme = tone === 'mist' ? 'white' : 'aura';
   if (to) {
     const inner = (
@@ -130,15 +142,19 @@ export const IconSquare: React.FC<{ children: React.ReactNode; className?: strin
 };
 
 /** The small aura: a gradient square with a white line icon. The icon of every content card, in its product's tone. */
-export const AuraChip: React.FC<{ tone: AuraTone; children: React.ReactNode; size?: number; className?: string }> = ({ tone, children, size = 44, className }) => (
-  <span
-    aria-hidden="true"
-    className={cn('aura inline-grid shrink-0 place-items-center rounded-[8px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]', toneClass[tone], className)}
-    style={{ width: size, height: size }}
-  >
-    {children}
-  </span>
-);
+export const AuraChip: React.FC<{ tone: AuraTone; children: React.ReactNode; size?: number; className?: string }> = ({ tone, children, size = 44, className }) => {
+  const still = useContext(StillArt);
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('aura inline-grid shrink-0 place-items-center rounded-[8px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18)]', toneClass[tone], still && 'aura-vector', className)}
+      style={{ width: size, height: size }}
+    >
+      {still && <AuraVector tone={tone} />}
+      {children}
+    </span>
+  );
+};
 
 /** "Sample data", as it travels with every product view. */
 export const SampleNote: React.FC<{ className?: string; children?: React.ReactNode }> = ({ className, children = 'Sample data' }) => (
