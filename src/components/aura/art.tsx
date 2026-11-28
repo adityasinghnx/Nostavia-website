@@ -57,19 +57,74 @@ export const HoneyPoint: React.FC<{ x: number; y: number; r?: number }> = ({ x, 
 
 /* ── Globe: latitude rings and turning meridians ── */
 
-const globeLines = (cx: number, cy: number, R: number, t: number, lats = 9, lons = 7, tilt = 0.28) => {
-  const out: string[] = [];
-  for (let j = 1; j < lats; j++) {
-    const a = -Math.PI / 2 + (j * Math.PI) / lats;
-    const rx = R * Math.cos(a);
-    out.push(ellipsePath(cx, cy + R * Math.sin(a), rx, Math.max(0.6, rx * tilt)));
+/*
+ * A true wireframe sphere, projected orthographically: tilted towards the viewer and turning on its
+ * axis. Lines on the near side are bright, lines on the far side faint, so the turn reads as a turn.
+ */
+const GLOBE_TILT = 0.32;
+const GLOBE_SPIN = 0.16;
+const GLOBE_STEPS = 72;
+const globeMeridians = 6;
+const BACK = 'rgba(255,255,255,0.2)';
+
+type Pt = readonly [x: number, y: number, depth: number];
+
+const project = (cx: number, cy: number, R: number, lat: number, lon: number): Pt => {
+  const x = R * Math.cos(lat) * Math.sin(lon);
+  const y = R * Math.sin(lat);
+  const z = R * Math.cos(lat) * Math.cos(lon);
+  return [cx + x, cy + y * Math.cos(GLOBE_TILT) + z * Math.sin(GLOBE_TILT), z * Math.cos(GLOBE_TILT) - y * Math.sin(GLOBE_TILT)];
+};
+
+/** The near or far part of a line, as one path; each step is judged at its midpoint so the halves meet with no gap. */
+const face = (pts: Pt[], near: boolean) => {
+  let d = '';
+  let pen = false;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    if ((a[2] + b[2] >= 0) === near) {
+      if (!pen) d += `M${f(a[0])} ${f(a[1])}`;
+      d += `L${f(b[0])} ${f(b[1])}`;
+      pen = true;
+    } else pen = false;
   }
-  for (let k = 0; k < lons; k++) {
-    const th = (k * Math.PI) / lons + t * 0.12;
-    const rx = Math.abs(R * Math.sin(th));
-    out.push(ellipsePath(cx, cy, Math.max(0.6, rx), R));
+  return d;
+};
+
+/** Line `i` of a globe: latitude rings first, then meridians (great circles through the poles). */
+const globeLine = (i: number, near: boolean, cx: number, cy: number, R: number, t: number, lats: number) => {
+  const pts: Pt[] = [];
+  if (i < lats - 1) {
+    const lat = -Math.PI / 2 + ((i + 1) * Math.PI) / lats;
+    for (let s = 0; s <= GLOBE_STEPS; s++) pts.push(project(cx, cy, R, lat, (s / GLOBE_STEPS) * Math.PI * 2));
+  } else {
+    const k = i - (lats - 1);
+    const lon = (k * Math.PI) / globeMeridians + t * GLOBE_SPIN;
+    for (let s = 0; s <= GLOBE_STEPS; s++) {
+      const u = (s / GLOBE_STEPS) * Math.PI * 2;
+      // Down one side from pole to pole, and back up the other.
+      pts.push(u <= Math.PI ? project(cx, cy, R, u - Math.PI / 2, lon) : project(cx, cy, R, Math.PI * 1.5 - u, lon + Math.PI));
+    }
   }
-  return out;
+  return face(pts, near);
+};
+
+
+/** The sphere's lines for an SVG: outline, then each line's far and near halves. */
+const GlobeLines: React.FC<{ time: MotionValue<number> | null; cx: number; cy: number; R: number; lats?: number; offset?: number }> = ({ time, cx, cy, R, lats = 9, offset = 0 }) => {
+  const count = lats - 1 + globeMeridians;
+  return (
+    <g fill="none" strokeWidth="0.8">
+      {Array.from({ length: count }, (_, i) => (
+        <TimedPath key={`b${i}`} time={time} d={(t) => globeLine(i, false, cx, cy, R, t + offset, lats)} stroke={BACK} />
+      ))}
+      <circle cx={cx} cy={cy} r={R} stroke={STROKE} />
+      {Array.from({ length: count }, (_, i) => (
+        <TimedPath key={`f${i}`} time={time} d={(t) => globeLine(i, true, cx, cy, R, t + offset, lats)} stroke={STROKE} />
+      ))}
+    </g>
+  );
 };
 
 /** Two globes touching at a honey point: the heart-age figure. */
@@ -77,11 +132,8 @@ export const Vessel: React.FC<{ className?: string }> = ({ className }) => (
   <Live className={className}>
     {(time) => (
       <svg viewBox="0 0 240 400" className="h-full w-full overflow-visible">
-        {[110, 290].map((cy, gi) =>
-          Array.from({ length: 16 }, (_, i) => (
-            <TimedPath key={`${gi}-${i}`} time={time} d={(t) => globeLines(120, cy, 88, t + gi * 1.3)[i] ?? ''} fill="none" stroke={i < 8 ? STROKE : FAINT} strokeWidth="0.8" />
-          )),
-        )}
+        <GlobeLines time={time} cx={120} cy={110} R={88} />
+        <GlobeLines time={time} cx={120} cy={290} R={88} offset={4} />
         <HoneyPoint x={120} y={200} r={5.5} />
       </svg>
     )}
@@ -93,9 +145,7 @@ export const Globe: React.FC<{ className?: string; dot?: boolean }> = ({ classNa
   <Live className={className}>
     {(time) => (
       <svg viewBox="0 0 240 240" className="h-full w-full overflow-visible">
-        {Array.from({ length: 15 }, (_, i) => (
-          <TimedPath key={i} time={time} d={(t) => globeLines(120, 120, 100, t, 9, 7)[i] ?? ''} fill="none" stroke={i < 8 ? STROKE : FAINT} strokeWidth="0.8" />
-        ))}
+        <GlobeLines time={time} cx={120} cy={120} R={100} />
         {dot && <HoneyPoint x={120} y={120} r={5} />}
       </svg>
     )}
