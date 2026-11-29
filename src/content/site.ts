@@ -100,11 +100,12 @@ const allClientLogos = [
   { name: 'ClinicX', src: '/client_logos/clinicx_clean.png', h: 30, permitted: true },
   { name: 'Kiosk Health', src: '/client_logos/kiosk_health_clean.png', h: 34, permitted: true },
   { name: 'Live 360', src: '/client_logos/snksn-removebg-preview 1.png', h: 38, permitted: true },
-  { name: 'Atmaram Healthcare', src: '/client_logos/atmaram_healthcare.png', h: 34, permitted: true },
+  { name: 'Atmaram Healthcare', src: '/client_logos/atmaram_healthcare.png', h: 37, permitted: true },
   { name: 'Aging Tachometer', src: '/client_logos/aging_tachometer.png', h: 24, permitted: true },
   // TODO(name): confirm the client's name for this mark's alt text
   { name: 'Client logo', src: '/client_logos/z_dna_mark.png', h: 38, permitted: true },
   { name: 'ETLAWM', src: '/client_logos/Screenshot_2025-11-06_at_6.15.42_PM-removebg-preview 1.png', h: 26, permitted: true },
+  { name: 'Ashwam', src: '/client_logos/ashwam.png', h: 34, permitted: true },
 ];
 
 export const clientLogos = allClientLogos.filter((l) => l.permitted);
