@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { cn } from '../../lib/cn';
 import { EASE } from './motion';
+import { Wordmark } from './marks';
+import { Aurora } from '../aura/Aurora';
 
 /* ── Magnetic pull towards the pointer. Fine pointers only. ── */
 
@@ -53,7 +55,7 @@ export const BlurIn: React.FC<{ children: React.ReactNode; className?: string }>
   );
 };
 
-/* ── First-visit intro: the Hive mark draws itself, then the curtain lifts. ── */
+/* ── First-visit intro: the aura colours bloom, the wordmark settles, a spectrum rail fills, then the curtain lifts. ── */
 
 const INTRO_KEY = 'nostavia-intro-seen';
 
@@ -68,8 +70,11 @@ const shouldPlayIntro = (() => {
   }
 })();
 
+/** When the curtain starts to lift, and how long it takes, in seconds. */
+const LIFT = { at: 1.2, for: 0.8 };
+
 /** Seconds the hero should wait so its entrance plays after the intro. */
-export const INTRO_DELAY = shouldPlayIntro ? 1.15 : 0;
+export const INTRO_DELAY = shouldPlayIntro ? LIFT.at + 0.3 : 0;
 
 export const Intro: React.FC = () => {
   const [show, setShow] = useState(shouldPlayIntro);
@@ -81,7 +86,7 @@ export const Intro: React.FC = () => {
     } catch {
       // Storage can be unavailable; the intro then simply plays again next visit.
     }
-    const t = window.setTimeout(() => setShow(false), 1150);
+    const t = window.setTimeout(() => setShow(false), (LIFT.at + LIFT.for) * 1000 + 50);
     return () => window.clearTimeout(t);
   }, [show]);
 
@@ -90,17 +95,30 @@ export const Intro: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 z-[90] grid place-items-center bg-canvas pointer-events-none"
+      className="fixed inset-0 z-[90] grid place-items-center overflow-hidden bg-canvas pointer-events-none"
       initial={{ clipPath: 'inset(0 0 0% 0)' }}
       animate={{ clipPath: 'inset(0 0 100% 0)' }}
-      transition={{ delay: 0.8, duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ delay: LIFT.at, duration: LIFT.for, ease: [0.76, 0, 0.24, 1] }}
     >
-      <motion.svg viewBox="0 0 100 100" className="w-20 h-20" initial={{ opacity: 1 }} animate={{ opacity: 0, y: -12 }} transition={{ delay: 0.75, duration: 0.4 }}>
-        {[38, 28, 18].map((r, i) => (
-          <motion.circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#151515" strokeOpacity={0.25 + i * 0.15} strokeWidth="0.8" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }} />
-        ))}
-        <motion.circle cx="50" cy="50" r="5" fill="#F2D27A" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4, duration: 0.4, ease: EASE }} style={{ transformOrigin: '50px 50px', filter: 'drop-shadow(0 0 6px rgba(242,210,122,0.9))' }} />
-      </motion.svg>
+      <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, ease: 'easeOut' }}>
+        <Aurora opacity={0.62} blur={90} />
+      </motion.div>
+      <motion.div
+        className="relative flex flex-col items-center gap-6"
+        initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ delay: 0.15, duration: 0.8, ease: EASE }}
+      >
+        <Wordmark tone="dark" className="h-[26px] sm:h-[30px]" />
+        <span className="relative h-[2px] w-[140px] overflow-hidden rounded-full bg-fg/10">
+          <motion.span
+            className="spectrum absolute inset-0 origin-left rounded-full"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.25, duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
+          />
+        </span>
+      </motion.div>
     </motion.div>
   );
 };

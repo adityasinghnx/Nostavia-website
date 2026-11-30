@@ -174,7 +174,7 @@ export const Nav: React.FC = () => {
                       to={item.to}
                       className={({ isActive }) =>
                         cn(
-                          'relative z-[1] flex items-center gap-1.5 px-3 xl:px-4 h-9 rounded-[8px] text-[14.5px] font-medium tracking-[-0.005em] transition-colors duration-300',
+                          'relative z-[1] flex items-center gap-1.5 px-2.5 xl:px-3.5 h-9 rounded-[8px] text-[14.5px] font-medium tracking-[-0.005em] transition-colors duration-300',
                           isActive || active ? 'text-fg' : 'text-fg/60 hover:text-fg',
                         )
                       }

@@ -2,12 +2,13 @@ import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
-import { SITE_ORIGIN, STUDIO_PATH } from './src/content/site';
+import { FLAGS, SITE_ORIGIN, STUDIO_PATH } from './src/content/site';
+import { LABS_PATH } from './src/content/labs';
 import { HUMAN_OS_PATH } from './src/content/human-os';
 import { buildVCard, founders, vcardPath } from './src/content/founders';
 
 /* Indexable routes. Old routes redirect (vercel.json) and are left out. */
-const ROUTES = ['/', HUMAN_OS_PATH, STUDIO_PATH, '/hive', '/customers', '/developers', '/demo'];
+const ROUTES = ['/', HUMAN_OS_PATH, STUDIO_PATH, '/hive', '/customers', '/developers', '/demo', ...(FLAGS.SHOW_LABS ? [LABS_PATH] : [])];
 
 const buildSitemap = () => {
   const urls = ROUTES.map((r) => `  <url><loc>${SITE_ORIGIN}${r}</loc></url>`).join('\n');

@@ -23,6 +23,7 @@ Before building anything new, check it against this page.
 | --- | --- |
 | forest | Human OS, the modules |
 | ember | Studio, custom builds |
+| sun | Nostavia Labs, products for people (sun is also a reading tone in product views) |
 | slate | Trust, safety and developers |
 | deep | The closing call to action |
 | sun, honey, sage, mist | Readings in product views; Human OS families keep their own tone (`familyTone`) |

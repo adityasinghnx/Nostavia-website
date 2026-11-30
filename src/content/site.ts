@@ -23,6 +23,8 @@ export const FLAGS = {
   SHOW_MODULE_NAMES: true,
   /** Hive and its Bees, kept but not revealed yet (owner, 24 Oct 2026). Off hides the menu item, page, home sections and every mention. */
   SHOW_HIVE: false,
+  /** Nostavia Labs, the consumer products. Shown from 30 Nov 2026 (owner). Off hides the page, its menu and footer links, and the sitemap entry. */
+  SHOW_LABS: true,
 };
 
 /** Draft one-liner, awaiting approval. */
@@ -40,11 +42,12 @@ export const HERO_SUB = FLAGS.SHOW_HIVE
 export const nav = [
   { label: 'Human OS', to: '/human-os' },
   { label: STUDIO, to: STUDIO_PATH },
+  { label: 'Labs', to: '/labs' },
   { label: 'Hive', to: '/hive' },
   { label: 'Customers', to: '/customers' },
   { label: 'Developers', to: '/developers' },
   { label: 'Company', to: '/about' },
-].filter((l) => FLAGS.SHOW_HIVE || l.to !== '/hive');
+].filter((l) => (FLAGS.SHOW_HIVE || l.to !== '/hive') && (FLAGS.SHOW_LABS || l.to !== '/labs'));
 
 export const CONTACT_EMAIL = 'contact@nostaviahealth.com';
 export const CONTACT_PHONE = '+91 95983 20559';
