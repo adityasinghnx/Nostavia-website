@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSeo } from '../lib/useSeo';
-import { advisors, assurances, regulations, SECURITY_REVIEW_HREF, TRUST_PATH } from '../content/trust';
+import { advisors, assurances, regulations, SECURITY_REVIEW_PATH, TRUST_PATH } from '../content/trust';
 import { SAFETY_LINE } from '../content/site';
 import { PageArt, PageHero, RuledList, SectionHead } from '../components/page/PageKit';
 import { Ripple } from '../components/aura/art';
@@ -36,7 +36,7 @@ const TrustPage: React.FC = () => {
         intro="How we protect your data and your patients’ data, the rules the platform is built to, and who checks the clinical work before it reaches you."
         actions={
           <>
-            <Button href={SECURITY_REVIEW_HREF} size="lg">
+            <Button to={SECURITY_REVIEW_PATH} size="lg">
               Request a security review
             </Button>
             <Button to="/demo?interest=sales" size="lg" variant="secondary">
@@ -120,7 +120,7 @@ const TrustPage: React.FC = () => {
             <SectionHead id="assurance-title" index="04" label="Agreements and disclosure" title="Ready for *your review.*" className="!mb-8 lg:!grid-cols-1" />
             <Reveal className="flex flex-col items-start gap-6">
               <p className="text-[16px] leading-relaxed text-fg/60 max-w-[42ch]">Send us your security questionnaire or ask for our data-processing agreement. Your procurement team gets answers from the people who built the platform.</p>
-              <Button href={SECURITY_REVIEW_HREF}>Request a security review</Button>
+              <Button to={SECURITY_REVIEW_PATH}>Request a security review</Button>
             </Reveal>
           </div>
           <div className="lg:col-span-7">

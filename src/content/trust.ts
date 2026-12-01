@@ -7,8 +7,6 @@
  * then add it under `standards` with the auditor and date on file.
  * ──────────────────────────────────────────────────────────────────────────── */
 
-import { CONTACT_EMAIL } from './site';
-
 export const TRUST_PATH = '/trust';
 
 export type ControlIcon = 'region' | 'isolate' | 'ai' | 'deidentify' | 'consent' | 'people';
@@ -77,4 +75,5 @@ export const advisors = [
   { name: 'Dr. Dipa Patle', role: 'BAMS', note: 'Head of Ayurvedic Department' },
 ];
 
-export const SECURITY_REVIEW_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Security review')}`;
+/* Our own form, not a mailto: a mailto does nothing for visitors with no mail app set up. */
+export const SECURITY_REVIEW_PATH = '/demo?interest=security';

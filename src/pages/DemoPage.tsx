@@ -13,6 +13,12 @@ const types = ['Lab', 'Clinic', 'Health app', 'Hospital', 'Insurer', 'Other'];
 const regions = ['India', 'UAE and GCC', 'Europe and UK', 'USA and Canada', 'Australia and New Zealand', 'Elsewhere'];
 const sizes = ['1–50 people', '51–500', '501–5,000', '5,000+'];
 
+const securityExpect = [
+  { title: 'You tell us what you need', body: 'A questionnaire, our data-processing agreement, or questions of your own.' },
+  { title: 'We answer it', body: 'Answers come from the people who built the platform.' },
+  { title: 'You get the documents', body: 'Everything your procurement team needs to sign off.' },
+];
+
 const expect = [
   { title: 'We listen', body: 'Your business, your problem, and what it costs you.' },
   { title: 'We show you', body: FLAGS.SHOW_HIVE ? 'Human OS, Studio and Hive on work like yours, with sample data.' : 'Human OS and Studio on work like yours, with sample data.' },
@@ -36,9 +42,12 @@ const required = [
 const DemoPage: React.FC = () => {
   const [params] = useSearchParams();
   const interest = params.get('interest') ?? '';
-  const sales = interest === 'sales';
+  const security = interest === 'security';
+  // A security review is a written enquiry like sales: no calendar step afterwards.
+  const sales = interest === 'sales' || security;
+  const label = security ? 'Security review' : sales ? 'Contact sales' : 'Book a demo';
   useSeo({
-    title: sales ? 'Contact sales | Nostavia' : 'Book a demo | Nostavia',
+    title: `${label} | Nostavia`,
     description: FLAGS.SHOW_HIVE ? 'Show us where the time goes. We will show you what Human OS, a Studio build and your Bees would do about it.' : 'Show us where the time goes. We will show you what Human OS and a Studio build would do about it.',
     path: '/demo',
   });
@@ -67,7 +76,7 @@ const DemoPage: React.FC = () => {
     setState('sending');
     // The requests use keepalive, so they finish even after we leave for the calendar.
     // Wait at most ~1.2s for them so a slow form service never holds the visitor up.
-    const sent = submitLead(`${sales ? 'Sales enquiry' : 'Demo request'} ${id}: ${values.organisation}`, { ref: id, ...values, type, interest, source: sales ? 'Website contact sales' : 'Website demo page' });
+    const sent = submitLead(`${security ? 'Security review' : sales ? 'Sales enquiry' : 'Demo request'} ${id}: ${values.organisation}`, { ref: id, ...values, type, interest, source: security ? 'Website security review' : sales ? 'Website contact sales' : 'Website demo page' });
     await Promise.race([sent, new Promise((r) => setTimeout(r, 1200))]);
     setRef(id);
     setState('done');
@@ -79,16 +88,18 @@ const DemoPage: React.FC = () => {
     <section data-theme="canvas" aria-labelledby="page-title" className="relative isolate overflow-hidden pt-36 md:pt-44 pb-[clamp(5rem,10vw,9rem)]">
       <div className="wrap relative grid lg:grid-cols-12 gap-14 lg:gap-10">
         <div className="lg:col-span-5">
-          <Label>{sales ? 'Contact sales' : 'Book a demo'}</Label>
-          <SplitHeading key={interest} id="page-title" as="h1" trigger="mount" delay={0.1} className="t-h1 mt-7 max-w-[11ch]" text={sales ? 'Talk to *our team.*' : 'Show us where *the time goes.*'} />
+          <Label>{label}</Label>
+          <SplitHeading key={interest} id="page-title" as="h1" trigger="mount" delay={0.1} className="t-h1 mt-7 max-w-[11ch]" text={security ? 'Request a *security review.*' : sales ? 'Talk to *our team.*' : 'Show us where *the time goes.*'} />
           <Reveal delay={0.4}>
             <p className="mt-8 t-lead text-fg/60 max-w-[40ch]">
-              {sales
+              {security
+                ? 'Send us your security questionnaire or ask for our data-processing agreement. Tell us about your organisation and the people who built the platform will reply.'
+                : sales
                 ? 'Rolling out across sites, regions or a whole network? Tell us about your organisation and the right person on our team will reply.'
                 : `Tell us where your team loses the most time. We will show you what Human OS${FLAGS.SHOW_HIVE ? ', a Studio build and your Bees' : ' and a Studio build'} would do about it.`}
             </p>
             <ol className="mt-12 border-t border-fg/10">
-              {expect.map((x, i) => (
+              {(security ? securityExpect : expect).map((x, i) => (
                 <li key={x.title} className="grid grid-cols-[2.25rem_1fr] gap-3 py-5 border-b border-fg/10">
                   <span className="text-[12px] tabular-nums text-fg/40 pt-1">{String(i + 1).padStart(2, '0')}</span>
                   <div>
@@ -237,7 +248,7 @@ const DemoPage: React.FC = () => {
                   </div>
                   <div className="flex flex-col gap-2">
                     <label htmlFor="neverGetsTo" className="text-[13.5px] text-fg/70">
-                      What is the one thing your team never gets to?
+                      {security ? 'What does your review need?' : 'What is the one thing your team never gets to?'}
                     </label>
                     <textarea id="neverGetsTo" name="neverGetsTo" rows={4} className={cn(field, 'h-auto py-3 resize-none')} />
                   </div>
@@ -246,7 +257,7 @@ const DemoPage: React.FC = () => {
                       We only use these details to reply to you.
                     </p>
                     <Button type="submit" size="lg" disabled={state === 'sending'}>
-                      {state === 'sending' ? 'Sending' : sales ? 'Contact sales' : 'Book a demo'}
+                      {state === 'sending' ? 'Sending' : security ? 'Request a review' : sales ? 'Contact sales' : 'Book a demo'}
                     </Button>
                   </div>
                 </motion.form>
