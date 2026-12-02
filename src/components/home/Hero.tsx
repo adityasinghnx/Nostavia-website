@@ -12,9 +12,11 @@ import { AuraTile, Hotspot, IconSquare, Reading, SampleNote, TileHead } from '..
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * The hero is a Human OS screen: a person seen through frosted glass with
- * readings pinned to them, and a wall of reading tiles beside. Three views on
- * the left rail (heart, metabolic, sleep) turn slowly on their own until
- * someone picks one. All sample data.
+ * readings pinned to them, the next step Human OS took from those readings
+ * (an app, what it did under the client's brand, and what happened), and a
+ * wall of reading tiles beside. Three views on the left rail (heart,
+ * metabolic, sleep) turn slowly on their own until someone picks one.
+ * All sample data.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 /* "Shirtless Man with Silver Necklace" by Asio PH on Pexels (free licence), mirrored to face the readings. */
@@ -34,6 +36,8 @@ type Mode = {
   icon: React.ElementType;
   spots: Spot[];
   notes: { icon: React.ElementType; name: string; state: string }[];
+  /** What Human OS did with these readings: the app (a live one), the step, and what happened. */
+  next: { app: string; step: string; result: string };
 };
 
 const modes: Mode[] = [
@@ -49,6 +53,7 @@ const modes: Mode[] = [
       { icon: Activity, name: 'Arterial health', state: 'Monitor' },
       { icon: Waves, name: 'Heart rhythm', state: 'Normal' },
     ],
+    next: { app: 'Front Desk Agent', step: 'Follow-up booked on WhatsApp', result: 'Thursday, 10:30, with Dr. Rao' },
   },
   {
     id: 'metabolic',
@@ -62,6 +67,7 @@ const modes: Mode[] = [
       { icon: Gauge, name: 'Glucose response', state: 'Steady' },
       { icon: Activity, name: 'Liver markers', state: 'In range' },
     ],
+    next: { app: 'Re-Test and Care Loop', step: 'Re-test invite sent, under Your Lab', result: 'Booked for Monday, 8:30' },
   },
   {
     id: 'sleep',
@@ -75,6 +81,7 @@ const modes: Mode[] = [
       { icon: MoonStar, name: 'Deep sleep', state: '1h 38m' },
       { icon: Gauge, name: 'Readiness', state: 'Ready' },
     ],
+    next: { app: 'Programmes', step: 'Recovery programme started', result: 'Week 1 of 4, overseen by a clinician' },
   },
 ];
 
@@ -138,6 +145,26 @@ const BodyPanel: React.FC = () => {
             </IconSquare>
           );
         })}
+      </div>
+
+      {/* The next step: what Human OS did with these readings, and what happened */}
+      <div className="absolute bottom-5 left-5 z-[3] w-[50%] max-w-[290px] sm:bottom-auto sm:left-auto sm:right-7 sm:top-7 sm:w-[290px]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: 0.35 } }}
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.3 } }}
+            className="sheet p-4 shadow-[0_18px_40px_-26px_rgba(21,21,21,0.35)]"
+          >
+            <p className="flex items-center justify-between gap-3 text-[12px] text-fg/45">
+              <span className="hidden sm:inline">Next step</span>
+              <span className="text-fg/60">{mode.next.app}</span>
+            </p>
+            <p className="mt-2 text-[15px] leading-snug tracking-[-0.01em] text-fg">{mode.next.step}</p>
+            <p className="mt-2 border-t border-fg/[0.08] pt-2 text-[12.5px] text-fg/55">{mode.next.result}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* The person */}
@@ -227,7 +254,7 @@ const ReadingWall: React.FC = () => (
     <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore Human OS" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
       <TileHead label="Human OS" arrow />
       <p className="text-[15px] leading-snug text-fg/80">
-        Heart, blood, sleep and more, as apps you switch on.
+        Every reading turned into the next step, under your brand.
       </p>
     </AuraTile>
   </div>

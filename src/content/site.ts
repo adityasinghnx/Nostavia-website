@@ -34,8 +34,8 @@ export const ONE_LINER = FLAGS.SHOW_HIVE
 export const HERO_HEADLINE = 'The superintelligence *behind modern healthcare.*';
 
 export const HERO_SUB = FLAGS.SHOW_HIVE
-  ? 'Human OS is one health AI engine with apps you switch on. Studio builds the apps, portals and voice assistants you need, in your brand. In Hive, AI Bees run the routine work while your people stay in charge.'
-  : 'Human OS is one health AI engine with apps you switch on. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
+  ? 'Human OS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need. In Hive, AI Bees run the routine work.'
+  : 'Human OS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need.';
 
 export const nav = [
   { label: 'Nostavia Human OS 27', to: '/human-os' },
