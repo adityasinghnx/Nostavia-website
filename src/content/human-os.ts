@@ -1,122 +1,212 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * Human OS: health AI modules, in five families. No status labels
- * and no counts anywhere. Module names show only while FLAGS.SHOW_MODULE_NAMES
- * is on (Anushka to confirm which can be shown). The family-to-group mapping
- * is also still to be confirmed.
+ * Human OS (2 Dec 2026), from the Human OS overview. One engine for health
+ * businesses: data in, action under the client's brand, and a record of what
+ * happened next. Clients choose an edition, add packs, switch on apps and set
+ * them up in the console. The engine underneath is the same for every client.
+ *
+ * Internal words never on the site: Outcome Ledger, Composer, kernel, Atlas,
+ * Nostavia Bench, crown jewels. Also never: prices or fees, projections, app
+ * counts, customer names, clinical claims, the later editions (insurer,
+ * employer, pharma, public health) unless the founders approve them.
+ * Nostavia never diagnoses, prescribes or sets doses.
  * ──────────────────────────────────────────────────────────────────────────── */
 
-import { FLAGS } from './site';
+import type { AuraTone } from '../components/aura/kit';
 
 export const HUMAN_OS_PATH = '/human-os';
 
-export type GroupId = 'customers' | 'team';
+export const HUMAN_OS_TITLE = 'One engine for *health businesses.*';
 
-export const groups: { id: GroupId; name: string; body: string }[] = [
-  {
-    id: 'customers',
-    name: 'For your customers',
-    body: 'Reports people can actually read, health scores, food and sleep guidance, and a health companion inside your app.',
-  },
-  {
-    id: 'team',
-    name: 'For your care team',
-    body: 'A short brief before every consultation, recall campaigns, front-desk support and dashboards for leaders.',
-  },
+export const HUMAN_OS_INTRO =
+  'Labs, clinics, hospitals and health apps sit on more health data than ever. Human OS turns it into action: the right patient invited back, the right programme started, and a record of what happened next. All under your brand.';
+
+export const HUMAN_OS_DESCRIPTION =
+  'Human OS is one health AI engine with apps you switch on: smart reports, re-test reminders, a health companion, front-desk agents and more, all under your brand.';
+
+/* ── What it does: the loop, from data to a recorded result ── */
+
+export const flow = {
+  data: { title: 'Your data', items: ['Lab reports', 'Wearables', 'Records', 'Meal photos', 'Calls'] },
+  engine: { title: 'Human OS', items: ['Understands it', 'Sees what is coming', 'Decides the next step'] },
+  action: { title: 'Action, under your brand', items: ['The right patient invited back', 'The right programme started', 'A brief before every visit'] },
+  result: { title: 'What happened next', items: ['Re-test booked', 'Result recorded', 'Shown to your leadership'] },
+  loop: 'Every app records what happened after each action, so value is measured, not promised.',
+};
+
+/* ── The three things that are always true ── */
+
+export const principles = [
+  { title: 'One engine, every client', body: 'Every client runs the same engine, so an improvement made for one reaches all of them. What changes is the edition, the apps and the settings.' },
+  { title: 'Your brand, not ours', body: 'Reports, apps, agents and messages all carry your name. Your patients never need to see ours.' },
+  { title: 'Results you can see', body: 'Every app records what happened after each action, so value is measured, not promised.' },
 ];
 
-export interface HumanOsModule {
+/* ── Apps ── */
+
+export type Industry = 'labs' | 'clinics' | 'hospitals' | 'apps';
+
+export const industries: { id: Industry; name: string }[] = [
+  { id: 'labs', name: 'Labs' },
+  { id: 'clinics', name: 'Clinics' },
+  { id: 'hospitals', name: 'Hospitals' },
+  { id: 'apps', name: 'Health apps' },
+];
+
+export type AppSlug =
+  | 'smart-report'
+  | 'care-loop'
+  | 'health-score'
+  | 'companion'
+  | 'programmes'
+  | 'chronic-care'
+  | 'front-desk'
+  | 'visit-brief'
+  | 'discharge'
+  | 'medication'
+  | 'command-center'
+  | 'device-hub';
+
+export interface HumanOsApp {
+  slug: AppSlug;
   name: string;
   body: string;
+  /** Who it is built for, in words. */
+  builtFor: string;
+  /** The same, for the industry filter. */
+  industries: Industry[];
 }
 
-export interface Family {
-  id: string;
-  number: string;
+export const apps: HumanOsApp[] = [
+  { slug: 'smart-report', name: 'Smart Report', body: 'A report in your brand and your patients’ language, with personal ranges, trends and next steps.', builtFor: 'Labs, test brands, clinics', industries: ['labs', 'clinics'] },
+  { slug: 'care-loop', name: 'Re-Test and Care Loop', body: 'Finds who is due, invites them back under your brand, books them and tracks the result.', builtFor: 'Labs, clinics, hospitals', industries: ['labs', 'clinics', 'hospitals'] },
+  { slug: 'health-score', name: 'Health Score and Trajectory', body: 'One living score, biological age, and where health is heading.', builtFor: 'Health apps, longevity clinics', industries: ['apps', 'clinics'] },
+  { slug: 'companion', name: 'Companion', body: 'A chat and voice guide that answers only from the member’s own data and your protocols.', builtFor: 'Health apps, labs, clinics', industries: ['apps', 'labs', 'clinics'] },
+  { slug: 'programmes', name: 'Programmes', body: 'Preventive and longevity programmes, overseen by your clinicians.', builtFor: 'Longevity clinics, hospitals', industries: ['clinics', 'hospitals'] },
+  { slug: 'chronic-care', name: 'Chronic Care', body: 'Pathways for diabetes, blood pressure, cholesterol, thyroid and PCOS, with alerts to your team.', builtFor: 'Hospitals, clinics', industries: ['hospitals', 'clinics'] },
+  { slug: 'front-desk', name: 'Front Desk Agent', body: 'Bookings, reminders and answers on voice and WhatsApp, in local languages. Urgent calls go straight to your team.', builtFor: 'Clinics, hospitals, labs', industries: ['clinics', 'hospitals', 'labs'] },
+  { slug: 'visit-brief', name: 'Visit Brief', body: 'A one-page summary of reports and history before each consultation.', builtFor: 'Clinics, hospitals', industries: ['clinics', 'hospitals'] },
+  { slug: 'discharge', name: 'Discharge to Recovery', body: 'Check-ins after a patient goes home, with alerts to your team when something changes.', builtFor: 'Hospitals', industries: ['hospitals'] },
+  { slug: 'medication', name: 'Medication Signals', body: 'Interaction and adherence signals for your clinicians to review. It never sets doses.', builtFor: 'Hospitals, clinics, pharmacies', industries: ['hospitals', 'clinics'] },
+  { slug: 'command-center', name: 'Command Center', body: 'Population, revenue and outcome dashboards for your leadership.', builtFor: 'Leadership, in every business', industries: ['labs', 'clinics', 'hospitals', 'apps'] },
+  { slug: 'device-hub', name: 'Device Hub API', body: 'Clean wearable and glucose data in one format, for your developers.', builtFor: 'Health apps, device makers', industries: ['apps'] },
+];
+
+export const getApp = (slug: AppSlug) => apps.find((a) => a.slug === slug)!;
+export const appAnchor = (slug: AppSlug) => `app-${slug}`;
+export const appLink = (slug: AppSlug) => `${HUMAN_OS_PATH}#${appAnchor(slug)}`;
+
+/* ── Packs ── */
+
+export interface Pack {
   name: string;
-  does: string;
-  groups: GroupId[];
-  modules: HumanOsModule[];
+  body: string;
+  soon?: boolean;
 }
 
-export const families: Family[] = [
+export const PACKS_TONE: AuraTone = 'sun';
+
+export const packs: Pack[] = [
+  { name: 'Women’s Health and Life Stages', body: 'Cycle phases and hormonal health, with guidance adapted to each phase.' },
+  { name: 'Mental Wellbeing', body: 'Stress resilience, mood and mindfulness.' },
+  { name: 'Metabolic and Food', body: 'Turns a meal photo into its items and shows its likely effect on blood sugar.' },
+  { name: 'Performance and Recovery', body: 'Sleep, recovery, heart rate variability and readiness for the day.' },
+  { name: 'Cardiometabolic Risk', body: 'Heart and metabolic risk tuned for South Asian and Gulf populations.', soon: true },
+  { name: 'Healthy Ageing', body: 'Longevity programmes aligned with the new Dubai longevity rules.', soon: true },
+];
+
+/* ── Editions: a ready set of apps for each industry ── */
+
+export type EditionId = Industry;
+
+export interface Edition {
+  id: EditionId;
+  name: string;
+  tone: AuraTone;
+  comesWith: string[];
+  addOns: string[];
+  /** The matching industry section, on /customers. */
+  link: { to: string; label: string };
+}
+
+export const editions: Edition[] = [
   {
-    id: 'reports',
-    number: '01',
-    name: 'Reports and lab insight',
-    does: 'Explains every marker in plain language, compares body age with real age, scores heart and metabolic risk.',
-    groups: ['customers', 'team'],
-    modules: [
-      { name: 'Smart Reports', body: 'Reads any lab report and explains every marker in plain language, in a report under your brand.' },
-      { name: 'Biological Age', body: 'The body’s functional age from biomarkers, wearables and lifestyle, compared with real age.' },
-      { name: 'Disease Risk', body: 'Metabolic and cardiovascular risk scores, with the factors behind each score.' },
-      { name: 'Correlation Engine', body: 'Finds the links that matter across data, such as sleep and glucose, and shows only the relevant ones.' },
-      { name: 'Digital Twin', body: 'A living model of the person that shows where their health is heading and what would change it.' },
-    ],
+    id: 'labs',
+    name: 'Labs',
+    tone: 'forest',
+    comesWith: ['Smart Report', 'Re-Test and Care Loop', 'Command Center'],
+    addOns: ['Companion', 'Health Score', 'Front Desk Agent', 'Metabolic and Food'],
+    link: { to: '/customers#labs', label: 'For diagnostic labs' },
   },
   {
-    id: 'everyday',
-    number: '02',
-    name: 'Everyday health',
-    does: 'Food scanning, sleep and recovery, personalised habits and a health companion.',
-    groups: ['customers'],
-    modules: [
-      { name: 'AI Health Companion', body: 'Answers questions about a member’s own health data, inside your app and under your brand.' },
-      { name: 'Personalisation Engine', body: 'Tailors habits and guidance to each person, and adapts as their data changes.' },
-      { name: 'Food Intelligence', body: 'Turns a meal photo into its items and predicts its effect on blood sugar.' },
-      { name: 'Sleep and Recovery', body: 'Sleep patterns, sleep debt and recovery, with clear guidance.' },
-      { name: 'Performance Intelligence', body: 'Recovery, fitness and readiness for the day.' },
-    ],
+    id: 'clinics',
+    name: 'Clinics and longevity',
+    tone: 'sun',
+    comesWith: ['Programmes', 'Visit Brief', 'Front Desk Agent'],
+    addOns: ['Health Score', 'Companion', 'Healthy Ageing', 'Women’s Health and Life Stages'],
+    link: { to: '/customers#clinics', label: 'For clinics' },
   },
   {
-    id: 'body',
-    number: '03',
-    name: 'Body systems and life stages',
-    does: 'Heart, women’s health, mental wellbeing and medicines.',
-    groups: ['customers', 'team'],
-    modules: [
-      { name: 'Cardiovascular', body: 'Heart rate variability and cardiovascular readiness from wearable and lab data.' },
-      { name: 'Women’s Health', body: 'Cycle phases and hormonal health, with guidance adapted to each phase.' },
-      { name: 'Mental and Behavioral Health', body: 'Stress resilience, mood and mindfulness.' },
-      { name: 'Medication Intelligence', body: 'Interaction and refill signals for a clinician to review. It never sets doses.' },
-    ],
+    id: 'hospitals',
+    name: 'Hospitals',
+    tone: 'ember',
+    comesWith: ['Front Desk Agent', 'Discharge to Recovery', 'Chronic Care', 'Programmes', 'Command Center'],
+    addOns: ['Visit Brief', 'Medication Signals'],
+    link: { to: '/customers#hospitals', label: 'For hospitals' },
   },
   {
-    id: 'devices',
-    number: '04',
-    name: 'Devices',
-    does: 'Brings in data from rings, watches and phones, and turns it into one clean, continuous record.',
-    groups: ['customers'],
-    modules: [{ name: 'Wearable Telemetry', body: 'Brings wearable data into one clean format, with sleep, recovery and activity summaries.' }],
-  },
-  {
-    id: 'care',
-    number: '05',
-    name: 'Care pathways',
-    does: 'Intake briefs, re-test recall, front-desk voice and leadership dashboards.',
-    groups: ['team'],
-    modules: [
-      { name: 'Clinical Intake Briefs', body: 'Reports and history turned into a one-page brief before every consultation.' },
-      { name: 'Re-Test Recall', body: 'Finds who is due for a re-test in your own records and invites them back under your name.' },
-      { name: 'AI Voice Agent', body: 'Answers front-desk calls in local languages and books the visit.' },
-      { name: 'Adaptive Protocols', body: 'Care pathways that adjust as a person progresses, overseen by your clinicians.' },
-      { name: 'B2B Analytics', body: 'Dashboards for leaders across your whole population.' },
-    ],
+    id: 'apps',
+    name: 'Health and wellness apps',
+    tone: 'slate',
+    comesWith: ['Device Hub API', 'Smart Report in your app', 'Companion in your app'],
+    addOns: ['Health Score', 'Packs'],
+    link: { to: '/customers#apps', label: 'For health apps' },
   },
 ];
 
-export const familiesIn = (group: GroupId) => families.filter((f) => f.groups.includes(group));
+export const getEdition = (id: EditionId) => editions.find((e) => e.id === id)!;
 
-export const HUMAN_OS_SUB = 'Health AI modules you switch on through our API. Add one without a new app release.';
+/* ── The engine: the building blocks under every app ── */
 
-/** Ways to use Human OS. Hive stays out while FLAGS.SHOW_HIVE is off. */
-export const usage = [
-  { id: 'hive', title: 'In Hive', body: 'Your Bees run the modules for your team, in one chat-first workspace.', to: '/hive' },
-  { id: 'api', title: 'In your own app', body: 'Call any module through our API. Keys and docs in the SDK Portal.', to: '/developers' },
-  { id: 'studio', title: 'In a Studio build', body: 'A product we build for you, with the modules you need inside it.', to: '/studio' },
-].filter((u) => FLAGS.SHOW_HIVE || u.id !== 'hive');
+export const blocks = [
+  { title: 'Connect', short: 'Data in', body: 'Lab PDFs, wearables, records, food photos, vitals and voice.', better: 'Reading thousands of report formats' },
+  { title: 'Health Graph', short: 'One record per person', body: 'One lifelong, consented record per person, with its sources.', better: 'A richer dictionary of tests and records' },
+  { title: 'Interpret', short: 'Meaning', body: 'The right ranges and plain language for this person.', better: 'Ranges that fit local populations' },
+  { title: 'Predict', short: 'What is coming', body: 'Health score, biological age, risk and trajectory.', better: 'Models trained on real outcomes' },
+  { title: 'Act', short: 'Insight into action', body: 'Recalls, protocols and agents, with a queue for clinician approval.', better: 'Protocols with proven results' },
+  { title: 'Engage', short: 'Under your brand', body: 'White-label app, SDK screens, companion and console.', better: 'What keeps people coming back' },
+  { title: 'Measure', short: 'Prove the result', body: 'A record of what happened after every action, and what it was worth.', better: 'The record of what works' },
+  { title: 'Trust', short: 'Safe and compliant', body: 'Consent, safety, data residency, audits and AI testing.', better: 'Its safety record' },
+];
+
+/* ── Getting started ── */
+
+export const steps = [
+  { title: 'Data review', body: 'We look at your data with you and find the overdue re-tests and abnormal results with no follow-up.' },
+  { title: '90-day pilot', body: 'Smart Report and Re-Test and Care Loop, measured against one number agreed up front.' },
+  { title: 'Switch on more', body: 'Each new app is a switch in your console, with the expected return worked out from your data.' },
+];
+
+export const trustPoints = [
+  'Consent on every piece of data.',
+  'Each partner’s data kept apart.',
+  'Your data stays in your region, and is returned to you if you leave.',
+  'Every AI change is tested and reviewed by clinicians before release.',
+];
+
+/** Old /human-os anchors, and where they lead now. */
+export const legacyAnchors: Record<string, string> = {
+  reports: 'app-smart-report',
+  everyday: 'apps',
+  body: 'packs',
+  devices: 'app-device-hub',
+  care: 'app-care-loop',
+  'apps-customers': 'apps',
+  'apps-team': 'apps',
+  'apps-developers': 'app-device-hub',
+};
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * Normalisation Engine, shown inside the Devices family (Wearable Telemetry).
+ * Normalisation Engine, the detail behind Device Hub. Not shown on the page at present.
  * Customer-safe facts only, from the engine's Complete Guide (Part 1). The
  * guide itself is internal: never put keys, cloud account details, licence
  * terms, client names, brand names or its "Honest limits" on the site.

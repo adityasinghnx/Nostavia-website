@@ -2,7 +2,7 @@ import React from 'react';
 import { Mic, LayoutDashboard, Globe, Smartphone } from 'lucide-react';
 import { useSeo } from '../lib/useSeo';
 import { FLAGS, STUDIO, STUDIO_PATH } from '../content/site';
-import { STUDIO_PROMISE, STUDIO_SUB, studioBuilds } from '../content/studio';
+import { STUDIO_ON_HUMAN_OS, STUDIO_PROMISE, STUDIO_SUB, studioBuilds } from '../content/studio';
 import { PageArt, PageHero, SectionHead } from '../components/page/PageKit';
 import { AuraChip } from '../components/aura/kit';
 import { Blueprint } from '../components/aura/art';
@@ -33,7 +33,12 @@ const StudioPage: React.FC = () => {
           </PageArt>
         }
         title="Your product, *in your brand.*"
-        intro={STUDIO_SUB}
+        intro={
+          <>
+            <p>{STUDIO_SUB}</p>
+            <p className="mt-4 text-fg/80">{STUDIO_ON_HUMAN_OS}</p>
+          </>
+        }
         actions={
           <Button to="/demo" size="lg">
             Talk to us about a build

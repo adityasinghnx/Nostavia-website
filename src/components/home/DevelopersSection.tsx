@@ -23,7 +23,7 @@ export const DevelopersSection: React.FC<{ index?: string }> = ({ index = '05' }
         index={index}
         label="Developers"
         title="Human OS, *inside your own product.*"
-        intro="Call any Human OS module from your app through one API and get a result back. Keys, docs and usage live in the SDK Portal."
+        intro="Add Smart Report, Companion and Health Score to your own product with the Human OS SDK. Keys, docs and usage live in the SDK Portal."
         link={{ to: DEVELOPERS_PATH, label: 'Build with Nostavia' }}
       />
 

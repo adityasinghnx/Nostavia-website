@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Mic, Moon } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { AMBER, BrandMark, PHONE, brands, type Brand } from './BrandedApp';
+import { BrandMark, PHONE, brands, display, type Brand } from './BrandedApp';
 import { darkCard } from './HumanOsScene';
 import { Layer, PlaneShadow, Scene } from './Scene3D';
 import { CheckInScreen, GelPhone, HealthOrb, ResultsTile, StatTile, gelOf } from './GelApp';
@@ -24,7 +24,7 @@ export const Glare: React.FC<{ radius?: number }> = ({ radius = 54 }) => (
 );
 
 export const BrandKit: React.FC<{ brand: Brand; light?: boolean }> = ({ brand, light }) => {
-  const swatches = [brand.color, brand.paper, AMBER];
+  const swatches = [brand.color, brand.glow, brand.paper];
   const muted = light ? 'text-[#15130F]/45' : 'text-white/45';
   return (
     <div className={cn('h-full w-full p-5 text-left', light ? 'rounded-[20px] bg-white shadow-[0_40px_70px_-30px_rgba(0,0,0,0.55),0_10px_24px_-14px_rgba(0,0,0,0.35)]' : darkCard)}>
@@ -33,17 +33,17 @@ export const BrandKit: React.FC<{ brand: Brand; light?: boolean }> = ({ brand, l
         <BrandMark brand={brand} size={20} />
       </div>
       <div className="mt-4 flex items-end gap-4">
-        <span className={cn('text-[54px] leading-[0.8]', brand.serif ? 'font-serif' : 'font-sans font-semibold tracking-[-0.04em]', light ? 'text-[#15130F]' : 'text-[#F2EDE3]')}>Aa</span>
+        <span className={cn('text-[54px] leading-[0.8]', display(brand), light ? 'text-[#15130F]' : 'text-[#F2EDE3]')}>Aa</span>
         <div className="pb-0.5">
-          <p className={cn('text-[12.5px]', light ? 'text-[#15130F]' : 'text-[#F2EDE3]')}>{brand.serif ? 'Instrument Serif' : 'Geist'}</p>
-          <p className={cn('text-[11px]', muted)}>{brand.serif ? 'Headings, with Geist' : 'Headings and text'}</p>
+          <p className={cn('text-[12.5px]', light ? 'text-[#15130F]' : 'text-[#F2EDE3]')}>{brand.typeName}</p>
+          <p className={cn('whitespace-nowrap text-[11px]', muted)}>{brand.face === 'light' ? 'Light headings' : brand.face === 'bold' ? 'Bold headings' : 'Headings and text'}</p>
         </div>
       </div>
       <div className="mt-5 flex items-center gap-2">
         {swatches.map((c) => (
           <span key={c} className="flex flex-1 flex-col gap-1.5">
             <span className="h-9 rounded-[10px] ring-1 ring-inset ring-black/10" style={{ background: c }} />
-            <span className={cn('font-mono text-[9px] uppercase tracking-[0.06em]', muted)}>{c.slice(1)}</span>
+            <span className={cn('text-[10px] tabular-nums', muted)}>{c.toLowerCase()}</span>
           </span>
         ))}
       </div>
@@ -92,8 +92,8 @@ export const BriefToast: React.FC<{ brand: Brand; light?: boolean }> = ({ brand,
       <p className={cn('text-[11px]', light ? 'text-[#15130F]/50' : 'text-white/45')}>Doctor portal · 08:12</p>
     </div>
     <p className={cn('mt-2 text-[13.5px] leading-snug', light ? 'text-[#15130F]' : 'text-[#F2EDE3]')}>Brief ready for Patient 2207</p>
-    <p className="mt-1 flex items-center gap-1.5 text-[11.5px] font-medium" style={{ color: light ? AMBER : '#F2D27A' }}>
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: light ? AMBER : '#F2D27A' }} />1 result to review
+    <p className="mt-1 text-[11.5px] font-medium" style={{ color: light ? brand.color : brand.glow }}>
+      1 result to review
     </p>
   </div>
 );

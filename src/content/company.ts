@@ -30,7 +30,7 @@ export const beliefs = [
 ];
 
 export const howWeWork = [
-  { title: 'Switch it on, or have it built', body: 'Human OS gives you modules that are ready to switch on. Studio builds the products that do not exist yet, on the same health AI.' },
+  { title: 'Switch it on, or have it built', body: 'Human OS gives you apps that are ready to switch on. Studio builds the products that do not exist yet, on Human OS.' },
   { title: 'Built for regulated work', body: 'Data stays in your region, apart from every other customer’s, with outside AI off unless you turn it on.' },
   { title: 'Clinically reviewed', body: 'A clinical and scientific advisory board reviews protocol outputs before they reach any customer.' },
   { title: 'Ready for your review', body: 'Your security questionnaire and our data-processing agreement are handled by the people who built the platform.' },

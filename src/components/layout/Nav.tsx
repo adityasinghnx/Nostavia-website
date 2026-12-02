@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { nav, portalLink, CONTACT_EMAIL, FLAGS } from '../../content/site';
-import { families, HUMAN_OS_PATH } from '../../content/human-os';
+import { nav, portalLink, CONTACT_EMAIL } from '../../content/site';
+import { apps, editions, HUMAN_OS_PATH, steps } from '../../content/human-os';
 import { ABOUT_PATH, companyMenu } from '../../content/company';
 import { useLenis } from '../../lib/smooth-scroll';
 import { cn } from '../../lib/cn';
@@ -10,6 +10,16 @@ import { Arrow, Button } from '../ui/primitives';
 import { HiveMark, Wordmark } from '../ui/marks';
 import { Vessel } from '../aura/art';
 import { EASE } from '../ui/motion';
+
+/* The Human OS dropdown, in the order of the page. */
+const humanOsMenu = [
+  { anchor: 'what-it-does', name: 'What it does', line: 'Your data turned into action under your brand, and a record of what happened next.' },
+  { anchor: 'how-it-works', name: 'How it fits together', line: 'Editions and apps on top. One engine underneath.' },
+  { anchor: 'editions', name: 'Editions', line: editions.map((e) => e.name).join(', ') },
+  { anchor: 'apps', name: 'Apps', line: apps.slice(0, 4).map((a) => a.name).join(', ') + ' and more' },
+  { anchor: 'get-started', name: 'Getting started', line: steps.map((s) => s.title).join(', ') },
+  { anchor: 'trust', name: 'Trust', line: 'Consent, data kept apart and in your region, every AI change reviewed.' },
+];
 
 const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
   <motion.div
@@ -33,21 +43,21 @@ const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
           <p className="mt-3 text-[23px] leading-tight tracking-[-0.025em]">
             Health AI <span className="em">you switch on</span>
           </p>
-          <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">Modules for your customers and your care team. Switch one on without a new app release.</p>
+          <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">One engine for health businesses. Switch on the apps you need, under your brand.</p>
         </div>
         <span className="inline-flex items-center gap-2 text-[13.5px] text-fg">
           Explore Human OS <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </Link>
       <ul className="grid grid-cols-2 gap-1 p-2">
-        {families.map((f) => (
-          <li key={f.id}>
-            <Link to={`${HUMAN_OS_PATH}#${f.id}`} onClick={onNavigate} className="group flex h-full flex-col rounded-[8px] px-3 py-2.5 hover:bg-fg/[0.04] transition-colors">
+        {humanOsMenu.map((f, i) => (
+          <li key={f.anchor}>
+            <Link to={`${HUMAN_OS_PATH}#${f.anchor}`} onClick={onNavigate} className="group flex h-full flex-col rounded-[8px] px-3 py-2.5 hover:bg-fg/[0.04] transition-colors">
               <span className="flex items-baseline gap-2.5">
-                <span className="text-[11px] tabular-nums text-fg/35">{f.number}</span>
+                <span className="text-[11px] tabular-nums text-fg/35">{String(i + 1).padStart(2, '0')}</span>
                 <span className="text-[14.5px] font-medium text-fg/90 group-hover:text-fg">{f.name}</span>
               </span>
-              <span className="mt-1 pl-[1.6rem] text-[12.5px] text-fg/45 leading-snug">{FLAGS.SHOW_MODULE_NAMES ? f.modules.map((m) => m.name).join(' · ') : f.does}</span>
+              <span className="mt-1 pl-[1.6rem] text-[12.5px] text-fg/45 leading-snug">{f.line}</span>
             </Link>
           </li>
         ))}

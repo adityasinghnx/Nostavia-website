@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { wearableEngine as e } from '../../content/human-os';
-import { FLAGS } from '../../content/site';
 import { EASE, Reveal } from '../ui/motion';
 import { cn } from '../../lib/cn';
 
@@ -139,7 +138,7 @@ export const WearableEngine: React.FC<{ moduleName?: string }> = ({ moduleName }
   <div className="lg:col-span-8 flex flex-col gap-3">
     <Reveal className="rounded-tile bg-surface p-6 md:p-9">
       <p className="t-label text-fg/55">
-        {FLAGS.SHOW_MODULE_NAMES && moduleName ? (
+        {moduleName ? (
           <>
             {moduleName} <span className="text-fg/30">·</span> <span className="text-accent">{e.name}</span>
           </>

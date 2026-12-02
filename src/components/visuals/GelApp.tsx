@@ -15,10 +15,11 @@ import { BrandMark, PHONE, display, type Brand } from './BrandedApp';
 /** accent: the brand's glow. alt and third: colours that sit apart from it and each other, for charts. */
 export type Gel = { accent: string; alt: string; third: string; sheet: [string, string]; tileA: string; tileB: string };
 
+/* From the aura tones: forest for the clinic, slate for the lab, ember for the app. */
 const GELS: Record<string, Gel> = {
-  clinic: { accent: '#5ED49C', alt: '#8AB4FF', third: '#F2C46A', sheet: ['#3A5DB4', '#1A2A63'], tileA: '#7A9AA4', tileB: '#A07A90' },
-  lab: { accent: '#8AACFF', alt: '#5ED4C0', third: '#F2C46A', sheet: ['#6044B8', '#24185C'], tileA: '#7486AC', tileB: '#8E7FB8' },
-  app: { accent: '#FF9F6E', alt: '#8AB4FF', third: '#C3B0FF', sheet: ['#2F7480', '#143A42'], tileA: '#A08470', tileB: '#6F948C' },
+  clinic: { accent: '#A9C98E', alt: '#E2A98C', third: '#ECE5A6', sheet: ['#4B874D', '#1F4A2A'], tileA: '#7AA86A', tileB: '#C99D88' },
+  lab: { accent: '#A9BFCE', alt: '#E2A98C', third: '#ECE5A6', sheet: ['#7F93A0', '#2E3F4C'], tileA: '#8597A3', tileB: '#B89A8A' },
+  app: { accent: '#EC8C66', alt: '#A9BFCE', third: '#ECE5A6', sheet: ['#C98468', '#4E5F6E'], tileA: '#C99D88', tileB: '#6A8396' },
 };
 
 export const gelOf = (b: Brand) => GELS[b.id] ?? GELS.clinic;

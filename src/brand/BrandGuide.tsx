@@ -159,13 +159,13 @@ const Swatch: React.FC<{ hex: string; name: string; use: string; tall?: boolean;
 /* ── Content ────────────────────────────────────────────────────────────── */
 
 const auras: { tone: AuraTone; name: string; means: string; stops: string[] }[] = [
-  { tone: 'forest', name: 'Forest', means: 'Human OS, the modules. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
-  { tone: 'ember', name: 'Ember', means: 'Studio, custom builds. Reports and lab insight.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
-  { tone: 'slate', name: 'Slate', means: 'Trust, safety and developers. Devices.', stops: ['#E2A98C', '#8597A3', '#6B8193'] },
+  { tone: 'forest', name: 'Forest', means: 'Human OS and apps for your customers. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
+  { tone: 'ember', name: 'Ember', means: 'Studio, custom builds. Human OS apps for your care team.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
+  { tone: 'slate', name: 'Slate', means: 'Trust, safety and developers. Human OS apps for developers.', stops: ['#E2A98C', '#8597A3', '#6B8193'] },
   { tone: 'deep', name: 'Deep', means: 'The closing call to action. Large tiles with text.', stops: ['#24592F', '#4F8B50', '#E3DC9A'] },
-  { tone: 'sun', name: 'Sun', means: 'Everyday health. Readings such as blood oxygen.', stops: ['#CDBFB3', '#E0B155', '#E4C83A'] },
+  { tone: 'sun', name: 'Sun', means: 'Nostavia Labs and Human OS packs. Readings such as blood oxygen.', stops: ['#CDBFB3', '#E0B155', '#E4C83A'] },
   { tone: 'honey', name: 'Honey', means: 'Measurements and tracked readings.', stops: ['#A9A07C', '#E0B673', '#E59A45'] },
-  { tone: 'sage', name: 'Sage', means: 'Care pathways and the clinical board.', stops: ['#C2A594', '#B3AD8C', '#98B882'] },
+  { tone: 'sage', name: 'Sage', means: 'The clinical board.', stops: ['#C2A594', '#B3AD8C', '#98B882'] },
   { tone: 'mist', name: 'Mist', means: 'Quiet panels. The only tone with dark text.', stops: ['#F6F3EA', '#E7E6D8', '#D9E2C4'] },
 ];
 

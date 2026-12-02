@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * What we offer. Two products, Human OS and Studio. Hive is how you use them;
+ * What we offer. Two products, Human OS (one engine, apps you switch on) and Studio (custom builds on Human OS). Hive is how you use them;
  * Human OS can also be used inside your own app through the API.
  * ──────────────────────────────────────────────────────────────────────────── */
 
@@ -9,10 +9,10 @@ export const products = [
   {
     id: 'human-os',
     name: 'Human OS',
-    tag: 'Modules',
+    tag: 'Apps',
     to: '/human-os',
-    headline: 'Health AI modules, ready to switch on.',
-    body: 'Modules that read lab reports, score risk, guide people every day and give your care team time back. Switch one on without a new app release.',
+    headline: 'One engine. The apps you switch on.',
+    body: 'Apps that explain lab reports, score health, bring people back for re-tests and answer the front desk, all on one engine and under your brand.',
   },
   {
     id: 'studio',
@@ -20,7 +20,7 @@ export const products = [
     tag: 'Custom builds',
     to: STUDIO_PATH,
     headline: 'The product you need, built in your brand.',
-    body: 'When what you need does not exist yet, we build it with you: apps, doctor portals, web products and voice assistants, on the same health AI.',
+    body: 'When what you need does not exist yet, we build it with you: apps, doctor portals, web products and voice assistants, all running on Human OS.',
   },
 ] as const;
 

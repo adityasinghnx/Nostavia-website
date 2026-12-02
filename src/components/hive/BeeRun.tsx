@@ -13,7 +13,7 @@ import { EASE } from '../ui/motion';
 
 const steps = [
   { verb: 'Receive', line: 'A lab report arrives from your system.', log: 'Received panel_4821.pdf' },
-  { verb: 'Read', line: 'The Bee reads every marker against local ranges.', log: 'Read 38 markers with Smart Reports' },
+  { verb: 'Read', line: 'The Bee reads every marker against local ranges.', log: 'Read 38 markers with Smart Report' },
   { verb: 'Check', line: 'One marker is outside the usual range.', log: 'Flagged ferritin, above range' },
   { verb: 'Draft', line: 'It drafts a plain-language summary for the patient.', log: 'Drafted patient summary' },
   { verb: 'Ask', line: 'Because it is clinical, a clinician approves it first.', log: 'Approved by a clinician' },

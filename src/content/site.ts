@@ -1,11 +1,11 @@
 /* ─────────────────────────────────────────────────────────────────────────────
  * Site-wide content and switches. Brief: docs/website-structure.md.
  *
- * Positioning (owner, 23 Oct 2026): the products are Human OS (health AI modules) and
+ * Positioning (owner, 23 Oct 2026; Human OS model updated 2 Dec 2026): the products are Human OS (one health AI engine with apps you switch on) and
  * Studio (custom products). Hive is how you use them, with AI Bees doing the
  * routine work; Human OS can also be used inside your own app through the API.
  *
- * Never on the site: status labels or dates, EHR, LIS, module counts, prices,
+ * Never on the site: dates, EHR, LIS, app or module counts, prices,
  * customer names, certifications, internal Hive words, Bee names, comparisons
  * to other AI products. Nothing implies clinical judgement.
  * ──────────────────────────────────────────────────────────────────────────── */
@@ -19,8 +19,6 @@ export const STUDIO_PATH = '/studio';
 export const FLAGS = {
   /** Client logo strip under the hero. The owner wants these shown (21 Nov 2026). */
   SHOW_CLIENT_LOGOS: true,
-  /** Module names inside each Human OS family. Anushka to confirm which modules can be shown; off leaves families only. */
-  SHOW_MODULE_NAMES: true,
   /** Hive and its Bees, kept but not revealed yet (owner, 24 Oct 2026). Off hides the menu item, page, home sections and every mention. */
   SHOW_HIVE: false,
   /** Nostavia Labs, the consumer products. Shown from 30 Nov 2026 (owner). Off hides the page, its menu and footer links, and the sitemap entry. */
@@ -29,15 +27,15 @@ export const FLAGS = {
 
 /** Draft one-liner, awaiting approval. */
 export const ONE_LINER = FLAGS.SHOW_HIVE
-  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: modules you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: modules you switch on in Human OS, and custom products from Studio.';
+  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Human OS, one engine with apps you switch on, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Human OS, one engine with apps you switch on, and custom products from Studio.';
 
-/** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears here only, never as a product or menu item. */
+/** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears only in main headlines (this one and the Human OS page title), never as a product or menu item. */
 export const HERO_HEADLINE = 'The superintelligence *behind modern healthcare.*';
 
 export const HERO_SUB = FLAGS.SHOW_HIVE
-  ? 'Human OS gives you health AI modules you can switch on today. Studio builds the apps, portals and voice assistants you need, in your brand. In Hive, AI Bees run the routine work while your people stay in charge.'
-  : 'Human OS gives you health AI modules you can switch on today. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
+  ? 'Human OS is one health AI engine with apps you switch on. Studio builds the apps, portals and voice assistants you need, in your brand. In Hive, AI Bees run the routine work while your people stay in charge.'
+  : 'Human OS is one health AI engine with apps you switch on. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
 
 export const nav = [
   { label: 'Human OS', to: '/human-os' },
@@ -57,7 +55,7 @@ export const CALENDAR_URL = 'https://calendar.app.google/np2snENvPSkgY28j6';
 /** The Experience Portal: visitors try Nostavia's health AI on their own data, with no account. */
 export const PORTAL_URL = 'https://try.nostaviahealth.com';
 /** A portal link tagged with where on the site it was clicked. Opens in the same tab. */
-export const portalLink = (medium: 'header' | 'hero' | 'footer') =>
+export const portalLink = (medium: 'header' | 'hero' | 'footer' | 'human-os') =>
   `${PORTAL_URL}?utm_source=website&utm_medium=${medium}&utm_campaign=portal`;
 export const LINKEDIN_URL = 'https://lnkd.in/p/dBqTFF95';
 
@@ -89,8 +87,8 @@ export const programmes = [
 ];
 
 export const ABOUT = FLAGS.SHOW_HIVE
-  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: modules you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: modules you switch on in Human OS, and custom products from Studio, while your people stay in charge.';
+  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in Human OS, and custom products from Studio, while your people stay in charge.';
 
 /** Safety line used under any section that describes what Nostavia does. */
 export const SAFETY_LINE = 'Nostavia supports your team’s work. It does not make clinical decisions; clinicians do.';

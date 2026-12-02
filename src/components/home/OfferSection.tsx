@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { products, ways } from '../../content/offer';
 import { FLAGS } from '../../content/site';
-import { families } from '../../content/human-os';
+import { getApp, type AppSlug } from '../../content/human-os';
 import { bees } from '../../content/bees';
 import { Arrow } from '../ui/primitives';
 import { EASE, Reveal } from '../ui/motion';
@@ -22,8 +22,9 @@ import { ScaledFrame } from '../visuals/ScaledFrame';
 const [humanOs, studio] = products;
 const [hive, api] = ways;
 
-/* The five families as readings pinned to one turning globe: one core, every module around it.
+/* Five Human OS apps as readings pinned to one turning globe: one engine, the apps around it.
    Drawn at a fixed size and scaled to the tile; on phones it becomes a plain list. */
+const orbitApps = (['smart-report', 'health-score', 'companion', 'care-loop', 'front-desk'] as AppSlug[]).map(getApp);
 const W = 600;
 const H = 300;
 const pins: { x: number; y: number; px: number; py: number; side: 'left' | 'right' }[] = [
@@ -39,7 +40,7 @@ const FamilyOrbit: React.FC = () => {
   return (
     <>
       <div className="hidden sm:block mx-auto w-full max-w-[680px]">
-        <ScaledFrame width={W} height={H} upscale label="The five Human OS families around one core: reports and lab insight, everyday health, body systems and life stages, devices, and care pathways.">
+        <ScaledFrame width={W} height={H} upscale label="Human OS apps around one engine: Smart Report, Health Score and Trajectory, Companion, Re-Test and Care Loop, and Front Desk Agent.">
           <div className="relative h-full w-full">
             <Globe dot={false} className="absolute left-[190px] top-[40px] h-[220px] w-[220px]" />
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible">
@@ -62,11 +63,11 @@ const FamilyOrbit: React.FC = () => {
                 <HoneyPoint key={`p${i}`} x={p.px} y={p.py} r={4} />
               ))}
             </svg>
-            {families.map((f, i) => {
+            {orbitApps.map((f, i) => {
               const p = pins[i];
               return (
                 <motion.div
-                  key={f.id}
+                  key={f.slug}
                   initial={reduce ? false : { opacity: 0 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
@@ -74,7 +75,7 @@ const FamilyOrbit: React.FC = () => {
                   className="absolute w-[160px] -translate-y-1/2"
                   style={p.side === 'left' ? { right: W - p.x, top: p.y, textAlign: 'right' } : { left: p.x, top: p.y }}
                 >
-                  <p className="text-[11.5px] tabular-nums text-white/65">{f.number}</p>
+                  <p className="text-[11.5px] tabular-nums text-white/65">{String(i + 1).padStart(2, '0')}</p>
                   <p className="mt-0.5 text-[15px] leading-snug text-white">{f.name}</p>
                 </motion.div>
               );
@@ -83,9 +84,9 @@ const FamilyOrbit: React.FC = () => {
         </ScaledFrame>
       </div>
       <ul className="sm:hidden border-t border-white/25">
-        {families.map((f) => (
-          <li key={f.id} className="flex items-baseline gap-4 border-b border-white/25 py-3">
-            <span className="text-[11.5px] tabular-nums text-white/65">{f.number}</span>
+        {orbitApps.map((f, i) => (
+          <li key={f.slug} className="flex items-baseline gap-4 border-b border-white/25 py-3">
+            <span className="text-[11.5px] tabular-nums text-white/65">{String(i + 1).padStart(2, '0')}</span>
             <span className="text-[15px] text-white">{f.name}</span>
           </li>
         ))}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlarmClock, ArrowUpRight, Bell, Check, ChevronDown, ChevronUp, ClipboardList, FileText, FlaskConical, MoreVertical, Pause, Play, Settings, Stethoscope, Users } from 'lucide-react';
 import { cn } from '../../lib/cn';
-import { BrandMark, type Brand } from './BrandedApp';
+import { BrandMark, display, type Brand } from './BrandedApp';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * A Studio build for the clinic itself: the doctor's dashboard. Soft cards on a
@@ -15,18 +15,19 @@ export const DASH = { w: 1280, h: 800 };
 const INK = '#1D1D1F';
 
 /** Per brand: the highlight colour, and the wash it pools into at the bottom-right corner. */
+/* Drawn from each brand's aura tone (forest, slate, ember), never the honey yellow, which marks data only. */
 const TONES: Record<string, { hi: string; wash: string }> = {
-  clinic: { hi: '#F6CF55', wash: '#F7E3A4' },
-  lab: { hi: '#A9C1FF', wash: '#D9E2FB' },
-  app: { hi: '#F6AE87', wash: '#F8D9C6' },
+  clinic: { hi: '#C6D9A2', wash: '#E2E5C2' },
+  lab: { hi: '#B4C3CD', wash: '#DCE2E5' },
+  app: { hi: '#EFB79E', wash: '#F1D9CC' },
 };
 const tonesOf = (b: Brand) => TONES[b.id] ?? TONES.clinic;
 
 /** The default highlight, for pieces shown outside a brand. */
 export const DASH_HI = TONES.clinic.hi;
 
-/** Large light type: the brand's serif where it has one, else a thin sans. */
-const light = (b: Brand) => (b.serif ? 'font-serif font-normal tracking-[-0.01em]' : 'font-sans font-light tracking-[-0.035em]');
+/** Large light type, in the brand's family. */
+const light = (b: Brand) => (b.face === 'geist' ? 'font-geist font-light tracking-[-0.035em]' : 'font-sans font-light tracking-[-0.035em]');
 
 export const Card: React.FC<{ className?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ className, style, children }) => (
   <div className={cn('relative overflow-hidden rounded-[28px] border border-white/80 bg-white/[0.62] shadow-[0_1px_2px_rgba(29,29,31,0.04),0_18px_40px_-28px_rgba(29,29,31,0.25)]', className)} style={style}>
@@ -46,7 +47,7 @@ const Header: React.FC<{ brand: Brand }> = ({ brand }) => (
   <div className="flex h-[48px] items-center justify-between">
     <span className="flex h-[46px] items-center gap-2.5 rounded-full border border-[#1D1D1F]/30 px-5">
       <BrandMark brand={brand} size={22} />
-      <span className={cn(brand.serif ? 'font-serif text-[23px]' : 'font-sans text-[18px] font-medium tracking-[-0.02em]')}>{brand.name}</span>
+      <span className={cn(display(brand), 'text-[19px]')}>{brand.name}</span>
     </span>
     <div className="flex items-center gap-2.5">
       <nav className="flex items-center gap-0.5 rounded-full bg-white/60 p-[5px]">

@@ -14,21 +14,27 @@ export type Brand = {
   /** A lighter tone of the brand colour, for light on a dark stage */
   glow: string;
   paper: string;
+  /** Kept for older views; every sample brand now sets type in the site's sans families. */
   serif: boolean;
+  /** The brand's display face, and its name as shown in the brand kit. */
+  face: 'light' | 'geist' | 'bold';
+  typeName: string;
   radius: number;
 };
 
 export const brands: Brand[] = [
-  { id: 'clinic', label: 'Your clinic', name: 'Your Clinic', domain: 'yourclinic', color: '#2F5D50', glow: '#6FA893', paper: '#F5F2EC', serif: true, radius: 999 },
-  { id: 'lab', label: 'Your lab', name: 'Your Lab', domain: 'yourlab', color: '#2A4A9A', glow: '#7D9BEA', paper: '#F4F5F8', serif: false, radius: 10 },
-  { id: 'app', label: 'Your app', name: 'Your App', domain: 'yourapp', color: '#A9512C', glow: '#E59A72', paper: '#F9F4EF', serif: false, radius: 16 },
+  /* Each sample brand is drawn from one aura tone, so the showcase sits in the site's palette: forest, slate, ember. */
+  { id: 'clinic', label: 'Your clinic', name: 'Your Clinic', domain: 'yourclinic', color: '#2C6638', glow: '#9DBF88', paper: '#F3F2EB', serif: false, face: 'light', typeName: 'Urbanist', radius: 999 },
+  { id: 'lab', label: 'Your lab', name: 'Your Lab', domain: 'yourlab', color: '#4F6879', glow: '#8597A3', paper: '#F2F3F2', serif: false, face: 'geist', typeName: 'Geist', radius: 10 },
+  { id: 'app', label: 'Your app', name: 'Your App', domain: 'yourapp', color: '#B5654A', glow: '#EC8C66', paper: '#F6F1EC', serif: false, face: 'bold', typeName: 'Urbanist', radius: 16 },
 ];
 
 export const INK = '#15130F';
 export const AMBER = '#A0660F';
 
-/** The brand's display face: a serif for the clinic, tight sans for the others. */
-export const display = (b: Brand) => (b.serif ? 'font-serif font-normal tracking-[-0.01em]' : 'font-sans font-semibold tracking-[-0.03em]');
+/** The brand's display face, always from the site's sans families: light and tight, Geist, or semibold. */
+export const display = (b: Brand) =>
+  b.face === 'light' ? 'font-sans font-light tracking-[-0.035em]' : b.face === 'geist' ? 'font-geist font-medium tracking-[-0.03em]' : 'font-sans font-semibold tracking-[-0.03em]';
 
 export const BrandMark: React.FC<{ brand: Brand; size?: number }> = ({ brand, size = 24 }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="shrink-0">

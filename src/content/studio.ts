@@ -1,6 +1,8 @@
-/* Studio: what we build for you. Outside wording only. */
+/* Studio: what we build for you. Outside wording only. Every Studio build runs on Human OS. */
 
-export const STUDIO_SUB = 'When the product you need does not exist yet, we build it with you, in your brand, using Human OS wherever it fits.';
+export const STUDIO_ON_HUMAN_OS = 'Every Studio build runs on Human OS, so it keeps improving after launch.';
+
+export const STUDIO_SUB = 'When the product you need does not exist yet, we build it with you, in your brand, on Human OS.';
 
 export const STUDIO_PROMISE = 'Your brand. Your patients. *Our intelligence behind it.*';
 

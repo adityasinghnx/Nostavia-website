@@ -128,10 +128,10 @@ const AgeCard: React.FC = () => (
 );
 
 const modules = [
-  { name: 'Smart Reports', note: 'Every report explained', Icon: FileText, on: true },
-  { name: 'Biological Age', note: 'Body age against real age', Icon: Hourglass, on: true },
-  { name: 'Disease Risk', note: 'Heart and metabolic scores', Icon: HeartPulse, on: true },
-  { name: 'Food Intelligence', note: 'Switch on any time', Icon: Utensils, on: false },
+  { name: 'Smart Report', note: 'Every report explained', Icon: FileText, on: true },
+  { name: 'Health Score and Trajectory', note: 'Score, body age and risk', Icon: Hourglass, on: true },
+  { name: 'Re-Test and Care Loop', note: 'Patients invited back', Icon: HeartPulse, on: true },
+  { name: 'Metabolic and Food', note: 'Switch on any time', Icon: Utensils, on: false },
 ];
 
 /* The modules switched on for this lab: a dark card on a stack of two, like the dashboard's briefs. */
@@ -142,7 +142,7 @@ const ModulesCard: React.FC = () => (
     <span className="absolute inset-x-3.5 top-[9px] h-10 rounded-[22px] bg-[#5A5A5E]" />
     <div className="relative h-full rounded-[24px] bg-[#1D1D1F] px-5 pb-3 pt-4 text-white shadow-[0_40px_70px_-30px_rgba(0,0,0,0.9)]">
       <div className="flex items-baseline justify-between">
-        <p className="text-[16px] tracking-[-0.01em]">Modules</p>
+        <p className="text-[16px] tracking-[-0.01em]">Apps</p>
         <p className="text-[30px] font-light leading-none tracking-[-0.04em]">
           3<span className="text-white/45">/4</span>
         </p>
@@ -178,7 +178,7 @@ export const HumanOsScene: React.FC<{ className?: string }> = ({ className }) =>
     upscale
     rotate={{ x: 16, y: -20, z: 4 }}
     className={className}
-    label="Sample Human OS output for a lab: a report with 26 of 28 results in a healthy range and an HbA1c trend, biological age on a dial, and the modules switched on."
+    label="Sample Human OS output for a lab: a report with 26 of 28 results in a healthy range and an HbA1c trend, biological age on a dial, and the apps switched on."
   >
     <Layer x={30} y={56} w={330} h={470}>
       <Report />

@@ -4,12 +4,13 @@ import { useSeo } from '../lib/useSeo';
 import { customerTypes, type CustomerType } from '../content/customers';
 import { getBee } from '../content/bees';
 import { FLAGS } from '../content/site';
+import { getEdition, HUMAN_OS_PATH } from '../content/human-os';
 import { PageArt, PageHero } from '../components/page/PageKit';
 import { Helix } from '../components/aura/art';
 import { FinalCta } from '../components/home/FinalCta';
 import { LogoStrip } from '../components/home/LogoStrip';
 import { BeeAvatar } from '../components/hive/HiveConsole';
-import { Arrow, Label } from '../components/ui/primitives';
+import { Arrow, Label, TextLink } from '../components/ui/primitives';
 import { Reveal } from '../components/ui/motion';
 import { BlurIn } from '../components/ui/effects';
 import { cn } from '../lib/cn';
@@ -39,7 +40,7 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
             <h2 id={`${c.id}-title`} className="t-h2 mt-6 max-w-[18ch] text-balance">
               {c.headline}
             </h2>
-            <div className={cn('mt-10 grid gap-8 border-t border-fg/[0.1] pt-8', FLAGS.SHOW_HIVE && 'sm:grid-cols-2')}>
+            <div className="mt-10 grid gap-8 border-t border-fg/[0.1] pt-8 sm:grid-cols-2">
               <div>
                 <p className="t-label text-fg/45">What it helps with</p>
                 <ul className="mt-4 flex flex-col gap-3">
@@ -49,6 +50,19 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
                     </li>
                   ))}
                 </ul>
+              </div>
+              <div>
+                <p className="t-label text-fg/45">Human OS apps that come with it</p>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {getEdition(c.edition).comesWith.map((a) => (
+                    <li key={a} className="text-[15.5px] text-fg/80">
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+                <TextLink to={`${HUMAN_OS_PATH}#editions`} className="mt-5">
+                  See the editions
+                </TextLink>
               </div>
               {FLAGS.SHOW_HIVE && (
                 <div>

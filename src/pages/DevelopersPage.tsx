@@ -11,7 +11,7 @@ import { PORTAL_CTA, portal } from '../content/developers';
 const DevelopersPage: React.FC = () => {
   useSeo({
     title: 'Developers: build with Nostavia',
-    description: 'Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Call any Human OS module from your app and get a result back.',
+    description: 'Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Add Human OS apps such as Smart Report, Companion and Health Score to your product with a few calls.',
     path: '/developers',
   });
 
@@ -21,12 +21,12 @@ const DevelopersPage: React.FC = () => {
         label="Developers"
         display
         art={
-          <PageArt tone="slate" label="SDK Portal" caption="Call any Human OS module from your app.">
+          <PageArt tone="slate" label="SDK Portal" caption="Human OS, inside your own app.">
             <Globe className="h-[190px] w-[190px]" />
           </PageArt>
         }
         title="Build with Nostavia."
-        intro="Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Call any Human OS module from your app and get a result back."
+        intro="Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Add Human OS apps such as Smart Report, Companion and Health Score to your product with a few calls."
         actions={
           <>
             <Button to={PORTAL_CTA} size="lg">

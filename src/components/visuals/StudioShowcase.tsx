@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
+import { Arrow } from '../ui/primitives';
 import { cn } from '../../lib/cn';
 import { EASE } from '../ui/motion';
 import { PHONE, brands, type Brand } from './BrandedApp';
 import { Layer, PlaneShadow, Scene } from './Scene3D';
 import { BrandKit, BriefToast, Glare, VoiceCard } from './StudioScene';
 import { ClinicDashboard, DASH } from './ClinicDashboard';
-import { GEL_SCREENS, GelPhone, Star, gelOf } from './GelApp';
+import { GEL_SCREENS, GelPhone } from './GelApp';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Studio's showcase: one client's clinic dashboard and patient app, floating free
@@ -42,25 +43,6 @@ const Crossfade: React.FC<{ id: string; children: React.ReactNode }> = ({ id, ch
    and the rest of the build floating at its own depth. Every brand-dependent piece crossfades. */
 const STAGE = { w: 1440, h: 760 };
 const PORTAL_SCALE = 0.66;
-
-/** The dotted surface the builds stand on; it fades out towards the edges. */
-const Surface: React.FC = () => (
-  <div
-    aria-hidden="true"
-    className="absolute"
-    style={{
-      left: -160,
-      top: -120,
-      width: STAGE.w + 320,
-      height: STAGE.h + 260,
-      transform: 'translateZ(-2px)',
-      backgroundImage: 'radial-gradient(rgb(var(--fg) / 0.14) 1px, transparent 1.4px)',
-      backgroundSize: '26px 26px',
-      maskImage: 'radial-gradient(50% 50% at 50% 50%, #000 30%, transparent 100%)',
-      WebkitMaskImage: 'radial-gradient(50% 50% at 50% 50%, #000 30%, transparent 100%)',
-    }}
-  />
-);
 
 /* ── The app's flow: one phone that spreads into all of its screens ── */
 
@@ -152,13 +134,13 @@ const PhoneFlow: React.FC<{ layout: FlowLayout; brand: Brand; open: boolean; onT
               </Crossfade>
               {layout.label > 0 && (
                 <motion.p
-                  className="absolute left-0 right-0 text-center font-mono uppercase tracking-[0.16em] text-fg/50"
+                  className="absolute left-0 right-0 text-center tracking-[-0.01em] text-fg/50"
                   style={{ top: PHONE.h + layout.label, fontSize: layout.label }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: open ? 1 : 0 }}
                   transition={{ duration: 0.6, delay: open ? 0.9 + i * 0.06 : 0 }}
                 >
-                  <span className="text-fg">{String(i + 1).padStart(2, '0')}</span> {label}
+                  <span className="tabular-nums text-fg/35">{String(i + 1).padStart(2, '0')}</span> <span className="text-fg/80">{label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}</span>
                 </motion.p>
               )}
             </motion.div>
@@ -236,8 +218,6 @@ export const StudioShowcase: React.FC<{ className?: string }> = ({ className }) 
           perspective={2800}
           label="Sample Studio build for one client: a doctor portal with pre-consultation briefs, the patient app, a voice assistant and the brand they share, shown in a choice of sample brands. Opened, the patient app shows five screens: check-in, health profile, results, today and ask."
         >
-          <Surface />
-
           <PlaneShadow x={336} y={90} w={920} h={560} strength={0.45} away={open} />
           <Layer x={366} y={66} w={DASH.w} h={DASH.h} scale={PORTAL_SCALE} away={open}>
             <Crossfade id={brand.id}>
@@ -288,11 +268,12 @@ export const StudioShowcase: React.FC<{ className?: string }> = ({ className }) 
           type="button"
           onClick={toggle}
           aria-expanded={open}
-          className="group inline-flex h-12 items-center gap-2.5 rounded-full px-6 text-[14.5px] text-white transition-transform duration-500 ease-out hover:-translate-y-0.5"
-          style={{ background: 'linear-gradient(180deg, #2C2D31 0%, #141417 100%)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2), inset 0 0 0 1px rgba(255,255,255,0.08), 0 14px 30px -12px rgba(0,0,0,0.7)' }}
+          className="group relative inline-flex h-[52px] items-center gap-2.5 overflow-hidden rounded-[10px] bg-fg px-6 text-[15.5px] font-medium tracking-[-0.005em] text-bg shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-colors duration-300 hover:text-graphite"
         >
-          {open ? <X className="h-4 w-4 text-white/70" strokeWidth={2} /> : <Star size={15} color={gelOf(brand).accent} className="transition-transform duration-700 group-hover:rotate-90" />}
-          {open ? 'Back to the build' : 'Open the app'}
+          {/* The house button: honey rises from below on hover */}
+          <span aria-hidden="true" className="absolute inset-0 translate-y-[101%] rounded-[inherit] bg-honey transition-transform duration-500 ease-out group-hover:translate-y-0" />
+          <span className="relative z-[1]">{open ? 'Back to the build' : 'Open the app'}</span>
+          {open ? <X className="relative z-[1] h-4 w-4 opacity-70" strokeWidth={1.6} /> : <Arrow diagonal className="relative z-[1] opacity-70 transition-transform duration-500 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
         </button>
       </div>
     </div>

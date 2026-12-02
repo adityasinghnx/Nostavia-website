@@ -21,12 +21,12 @@ Before building anything new, check it against this page.
 
 | Tone | Means |
 | --- | --- |
-| forest | Human OS, the modules |
-| ember | Studio, custom builds |
-| sun | Nostavia Labs, products for people (sun is also a reading tone in product views) |
-| slate | Trust, safety and developers |
+| forest | Human OS, and its apps for your customers |
+| ember | Studio, custom builds; Human OS apps for your care team |
+| sun | Nostavia Labs, products for people; Human OS packs (sun is also a reading tone in product views) |
+| slate | Trust, safety and developers; Human OS apps for developers |
 | deep | The closing call to action |
-| sun, honey, sage, mist | Readings in product views; Human OS families keep their own tone (`familyTone`) |
+| sun, honey, sage, mist | Readings in product views. Each Human OS app category keeps its tone (`appGroups[].tone` in `src/content/human-os.ts`) |
 
 The **spectrum** (`--spectrum`, `.spectrum`) runs through every tone at once. It is for brand moments only:
 the footer wordmark and progress rails.

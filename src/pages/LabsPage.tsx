@@ -2,8 +2,7 @@ import React from 'react';
 import { useSeo } from '../lib/useSeo';
 import { CONTACT_EMAIL } from '../content/site';
 import { LABS, LABS_PATH, LABS_SUB, labsShown, type LabsProduct } from '../content/labs';
-import { HUMAN_OS_PATH, families } from '../content/human-os';
-import { familyTone } from '../components/home/HumanOsSection';
+import { HUMAN_OS_PATH, apps, blocks, packs, PACKS_TONE } from '../content/human-os';
 import { PageHero, SectionHead } from '../components/page/PageKit';
 import { AuraChip, AuraTile, TileHead } from '../components/aura/kit';
 import { Cone, Globe, Helix, Orb, Vessel, Wave } from '../components/aura/art';
@@ -16,7 +15,7 @@ import { cn } from '../lib/cn';
  * Nostavia Labs: health products for people. Shown only while FLAGS.SHOW_LABS is on.
  * Colour and line drawings only: no app screens and no app icons (owner, 30 Nov 2026).
  * A row of tall aura tiles in the hero, one per app and one for what comes next,
- * then a row per app, the Human OS families behind them, and the closing tile.
+ * then a row per app, the Human OS apps and packs behind them, and the closing tile.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 /** Each app's drawing: a large one for its hero tile, another for its row further down. */
@@ -108,6 +107,13 @@ const AppRow: React.FC<{ app: LabsProduct; index: number }> = ({ app, index }) =
   );
 };
 
+/* What powers the Labs apps: Human OS apps, packs and the engine, one row each. */
+const powerRows = [
+  { id: 'apps', number: '01', name: 'Apps', does: apps.map((a) => a.name).join(', '), tone: 'forest' as const },
+  { id: 'packs', number: '02', name: 'Packs', does: packs.filter((p) => !p.soon).map((p) => p.name).join(', '), tone: PACKS_TONE },
+  { id: 'engine', number: '03', name: 'The engine', does: blocks.map((b) => b.title).join(', '), tone: 'slate' as const },
+];
+
 const LabsPage: React.FC = () => {
   useSeo({
     title: `${LABS}: health products for people | Nostavia`,
@@ -162,14 +168,14 @@ const LabsPage: React.FC = () => {
             index="02"
             label="What powers them"
             title="The same health AI *businesses switch on.*"
-            intro="Every Labs app is made from Human OS modules. When an app gets better, the modules behind it get better for everyone who uses them."
+            intro="Every Labs app runs on Human OS. When the engine gets better, every app on it gets better for everyone who uses it."
             link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS' }}
           />
           <ul className="border-t border-fg/[0.1]">
-            {families.map((f, i) => (
+            {powerRows.map((f, i) => (
               <Reveal as="li" key={f.id} delay={(i % 5) * 0.04} className="grid grid-cols-[3.5rem_1fr] md:grid-cols-12 items-center gap-x-6 gap-y-2 py-6 md:py-7 border-b border-fg/[0.1]">
                 <span className="md:col-span-1">
-                  <AuraChip tone={familyTone[f.id] ?? 'forest'}>
+                  <AuraChip tone={f.tone}>
                     <span className="text-[12px] tabular-nums">{f.number}</span>
                   </AuraChip>
                 </span>
@@ -181,7 +187,7 @@ const LabsPage: React.FC = () => {
         </div>
       </Section>
 
-      <FinalCta title="Want this *in your brand?*" body="Every Labs app is built from Human OS modules. Health businesses can switch the same modules on, or have us build their own version." />
+      <FinalCta title="Want this *in your brand?*" body="Every Labs app runs on Human OS. Health businesses can switch the same apps on, or have us build their own version." />
     </>
   );
 };
