@@ -66,11 +66,12 @@ export const AppNames: React.FC<{ names: string[]; tagClassName?: string }> = ({
  * number large and thin in the forest aura. For light surfaces only.
  */
 export const VersionLockup: React.FC<{ size?: 'md' | 'lg'; className?: string }> = ({ size = 'lg', className }) => (
-  <span role="img" aria-label={`Human OS ${HUMAN_OS_VERSION}`} className={cn('inline-flex items-end gap-[0.18em] leading-none', className)}>
-    <span aria-hidden="true" className={cn('font-[380] tracking-[-0.03em] text-fg', size === 'lg' ? 'pb-[0.35em] text-[clamp(1.5rem,2.3vw,2.1rem)]' : 'pb-[0.3em] text-[clamp(1.25rem,1.8vw,1.6rem)]')}>
+  <span role="img" aria-label={`Human OS ${HUMAN_OS_VERSION}`} className={cn('inline-flex items-baseline gap-[0.22em] leading-none', className)}>
+    <span aria-hidden="true" className={cn('font-[380] tracking-[-0.03em] text-fg', size === 'lg' ? 'text-[clamp(1.5rem,2.2vw,2rem)]' : 'text-[clamp(1.25rem,1.8vw,1.6rem)]')}>
       Human OS
     </span>
-    <span aria-hidden="true" className={cn('version-aura font-[260] tracking-[-0.06em]', size === 'lg' ? 'text-[clamp(3.6rem,6.4vw,5.8rem)]' : 'text-[clamp(2.8rem,4.6vw,4.2rem)]')}>
+    {/* Padding on the right so the gradient, clipped to the type, never cuts the last numeral */}
+    <span aria-hidden="true" className={cn('version-aura pr-[0.1em] font-[300] tracking-[-0.04em]', size === 'lg' ? 'text-[clamp(2.4rem,3.6vw,3.3rem)]' : 'text-[clamp(2rem,2.9vw,2.6rem)]')}>
       {HUMAN_OS_VERSION}
     </span>
   </span>
