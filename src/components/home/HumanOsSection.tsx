@@ -19,7 +19,7 @@ const editionIcons: Record<EditionId, LucideIcon> = { labs: FlaskConical, clinic
 export const HumanOsSection: React.FC<{ index?: string }> = ({ index = '03' }) => (
   <section id="human-os" data-theme="canvas" aria-labelledby="hos-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
     <div className="wrap">
-      <SectionHead id="hos-title" index={index} label="Human OS" title={HUMAN_OS_TITLE} intro={HUMAN_OS_INTRO} link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS' }} className="!mb-12 md:!mb-16" />
+      <SectionHead id="hos-title" index={index} label="Human OS 27" title={HUMAN_OS_TITLE} intro={HUMAN_OS_INTRO} link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS 27' }} className="!mb-12 md:!mb-16" />
 
       <ActionFlow />
 

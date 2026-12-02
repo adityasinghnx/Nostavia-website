@@ -135,7 +135,7 @@ const LabsPage: React.FC = () => {
               See the apps
             </Button>
             <Button to={HUMAN_OS_PATH} size="lg" variant="secondary">
-              See Human OS
+              See Human OS 27
             </Button>
           </>
         }
@@ -170,7 +170,7 @@ const LabsPage: React.FC = () => {
             label="What powers them"
             title="The same health AI *businesses switch on.*"
             intro="Every Labs app runs on Human OS. When the engine gets better, every app on it gets better for everyone who uses it."
-            link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS' }}
+            link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS 27' }}
           />
           <ul className="border-t border-fg/[0.1]">
             {powerRows.map((f, i) => (

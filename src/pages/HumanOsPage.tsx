@@ -257,7 +257,7 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      <FinalCta label="Human OS" title="See Human OS *on a real report.*" body="" primary={{ label: TRY_LABEL, href: portalLink('human-os') }} link={TALK} />
+      <FinalCta label="Human OS 27" title="See Human OS 27 *on a real report.*" body="" primary={{ label: TRY_LABEL, href: portalLink('human-os') }} link={TALK} />
     </>
   );
 };

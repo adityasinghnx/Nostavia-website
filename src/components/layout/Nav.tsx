@@ -50,14 +50,14 @@ const HumanOsMenu: React.FC<{ onNavigate: () => void; withBanner?: boolean }> = 
       >
         <Vessel className="!absolute right-4 bottom-4 h-[110px] w-[66px] opacity-80" />
         <div>
-          <p className="t-label text-fg/75">Human OS</p>
+          <p className="t-label text-fg/75">Human OS 27</p>
           <p className="mt-3 text-[23px] leading-tight tracking-[-0.025em]">
             Health AI <span className="em">you switch on</span>
           </p>
           <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">One engine for health businesses. Switch on the apps you need, under your brand.</p>
         </div>
         <span className="inline-flex items-center gap-2 text-[13.5px] text-fg">
-          Explore Human OS <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          Explore Human OS 27 <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </Link>
       <ul className="grid grid-cols-2 gap-1 p-2">

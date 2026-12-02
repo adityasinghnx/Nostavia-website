@@ -251,8 +251,8 @@ const ReadingWall: React.FC = () => (
       <Cone className="mx-auto mt-auto h-[96px] w-[92px]" />
     </AuraTile>
 
-    <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore Human OS" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
-      <TileHead label="Human OS" arrow />
+    <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore Human OS 27" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
+      <TileHead label="Human OS 27" arrow />
       <p className="text-[15px] leading-snug text-fg/80">
         Every reading turned into the next step, under your brand.
       </p>

@@ -8,7 +8,7 @@ import { FLAGS, STUDIO, STUDIO_PATH } from './site';
 export const products = [
   {
     id: 'human-os',
-    name: 'Human OS',
+    name: 'Human OS 27',
     tag: 'Apps',
     to: '/human-os',
     headline: 'One engine. The apps you switch on.',
