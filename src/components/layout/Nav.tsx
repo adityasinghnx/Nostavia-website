@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { nav, portalLink, CONTACT_EMAIL } from '../../content/site';
-import { apps, editions, HUMAN_OS_PATH, steps } from '../../content/human-os';
+import { apps, editions, HUMAN_OS_PATH, LAUNCH_BANNER, steps } from '../../content/human-os';
 import { ABOUT_PATH, companyMenu } from '../../content/company';
 import { useLenis } from '../../lib/smooth-scroll';
 import { cn } from '../../lib/cn';
@@ -21,14 +21,25 @@ const humanOsMenu = [
   { anchor: 'trust', name: 'Trust', line: 'Consent, data kept apart and in your region, every AI change reviewed.' },
 ];
 
-const HumanOsMenu: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => (
+/** Pages that show the launch banner above the menu bar. Each adds BANNER_SPACE at its top. */
+export const LAUNCH_BANNER_PATHS = ['/', HUMAN_OS_PATH];
+
+/** The slim launch banner: an aura strip, the words, and the house arrow after them. */
+const LaunchBanner: React.FC = () => (
+  <Link to={HUMAN_OS_PATH} data-theme="aura" className="aura aura-forest group flex h-9 items-center justify-center gap-2 px-4 text-[13.5px] tracking-[-0.005em]">
+    <span className="relative z-[1]">{LAUNCH_BANNER}</span>
+    <Arrow diagonal className="relative z-[1] h-3.5 w-3.5 opacity-80 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+  </Link>
+);
+
+const HumanOsMenu: React.FC<{ onNavigate: () => void; withBanner?: boolean }> = ({ onNavigate, withBanner }) => (
   <motion.div
     initial={{ opacity: 0, y: -8 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
     transition={{ duration: 0.45, ease: EASE }}
     style={{ x: '-50%' }}
-    className="fixed left-1/2 top-[56px] pt-3 w-[min(920px,calc(100vw-2rem))]"
+    className={cn('fixed left-1/2 pt-3 w-[min(920px,calc(100vw-2rem))]', withBanner ? 'top-[92px]' : 'top-[56px]')}
   >
     <div data-theme="white" className="rounded-[12px] border border-fg/[0.06] !bg-white/95 backdrop-blur-xl shadow-[0_40px_80px_-36px_rgba(0,0,0,0.28),0_10px_30px_-18px_rgba(0,0,0,0.16)] p-1.5 grid grid-cols-[1fr_2.4fr] gap-1.5">
       <Link
@@ -100,6 +111,7 @@ export const Nav: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<'human-os' | 'company' | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const banner = LAUNCH_BANNER_PATHS.includes(location.pathname) && !open;
 
   useEffect(() => {
     let last = window.scrollY;
@@ -157,12 +169,13 @@ export const Nav: React.FC = () => {
           hidden && !open && !menu ? '-translate-y-full' : 'translate-y-0',
         )}
       >
+        {banner && <LaunchBanner />}
         <div className="wrap h-[68px] flex items-center justify-between gap-6">
           <Link to="/" aria-label="Nostavia home" className="relative z-[2] shrink-0">
             <Wordmark tone="dark" className="h-[20px] sm:h-[21px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block absolute left-1/2 -translate-x-1/2">
+          <nav aria-label="Main" className="hidden lg:block absolute left-1/2 -translate-x-[calc(50%+44px)]">
             <ul className="flex items-center" onMouseLeave={() => setHover(null)}>
               {nav.map((item) => {
                 const itemMenu = MENUS[item.to] ?? null;
@@ -199,7 +212,7 @@ export const Nav: React.FC = () => {
                       <motion.span layoutId="nav-hover" aria-hidden="true" transition={{ type: 'spring', stiffness: 420, damping: 36 }} className="absolute inset-0 rounded-[8px] bg-fg/[0.05]" />
                     )}
                     <AnimatePresence>
-                      {menu === 'human-os' && itemMenu === 'human-os' && <HumanOsMenu onNavigate={() => setMenu(null)} />}
+                      {menu === 'human-os' && itemMenu === 'human-os' && <HumanOsMenu onNavigate={() => setMenu(null)} withBanner={banner} />}
                       {menu === 'company' && itemMenu === 'company' && <CompanyMenu onNavigate={() => setMenu(null)} />}
                     </AnimatePresence>
                   </li>

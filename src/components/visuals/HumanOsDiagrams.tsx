@@ -6,6 +6,7 @@ import { Arrow } from '../ui/primitives';
 import { Reveal } from '../ui/motion';
 import { AuraTile, TileHead } from '../aura/kit';
 import { Orb } from '../aura/art';
+import { AppName } from '../page/HumanOsKit';
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * The two Human OS diagrams, built as HTML so every word stays readable.
@@ -120,7 +121,7 @@ export const StackDiagram: React.FC<{ className?: string }> = ({ className }) =>
       <Layer name="Apps" note="What you switch on">
         {apps.map((a) => (
           <Chip key={a.slug} to={appLink(a.slug)}>
-            {a.name}
+            <AppName name={a.name} />
           </Chip>
         ))}
       </Layer>

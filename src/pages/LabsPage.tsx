@@ -2,7 +2,8 @@ import React from 'react';
 import { useSeo } from '../lib/useSeo';
 import { CONTACT_EMAIL } from '../content/site';
 import { LABS, LABS_PATH, LABS_SUB, labsShown, type LabsProduct } from '../content/labs';
-import { HUMAN_OS_PATH, apps, blocks, packs, PACKS_TONE } from '../content/human-os';
+import { HUMAN_OS_PATH, PRODUCT_NAME, apps, blocks, packs, PACKS_TONE } from '../content/human-os';
+import { AppNames } from '../components/page/HumanOsKit';
 import { PageHero, SectionHead } from '../components/page/PageKit';
 import { AuraChip, AuraTile, TileHead } from '../components/aura/kit';
 import { Cone, Globe, Helix, Orb, Vessel, Wave } from '../components/aura/art';
@@ -109,7 +110,7 @@ const AppRow: React.FC<{ app: LabsProduct; index: number }> = ({ app, index }) =
 
 /* What powers the Labs apps: Human OS apps, packs and the engine, one row each. */
 const powerRows = [
-  { id: 'apps', number: '01', name: 'Apps', does: apps.map((a) => a.name).join(', '), tone: 'forest' as const },
+  { id: 'apps', number: '01', name: 'Apps', does: <AppNames names={apps.map((a) => a.name)} /> as React.ReactNode, tone: 'forest' as const },
   { id: 'packs', number: '02', name: 'Packs', does: packs.filter((p) => !p.soon).map((p) => p.name).join(', '), tone: PACKS_TONE },
   { id: 'engine', number: '03', name: 'The engine', does: blocks.map((b) => b.title).join(', '), tone: 'slate' as const },
 ];
@@ -117,7 +118,7 @@ const powerRows = [
 const LabsPage: React.FC = () => {
   useSeo({
     title: `${LABS}: health products for people | Nostavia`,
-    description: LABS_SUB,
+    description: LABS_SUB.replace('runs on Human OS', `runs on ${PRODUCT_NAME}`),
     path: LABS_PATH,
   });
 

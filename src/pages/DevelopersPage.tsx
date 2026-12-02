@@ -11,7 +11,7 @@ import { PORTAL_CTA, portal } from '../content/developers';
 const DevelopersPage: React.FC = () => {
   useSeo({
     title: 'Developers: build with Nostavia',
-    description: 'Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Add Human OS apps such as Smart Report, Companion and Health Score to your product with a few calls.',
+    description: 'Sign up to the SDK Portal, get your API keys, read the docs and track your usage in one place. Add Nostavia Human OS 27 apps such as Smart Report, Companion and Health Score to your product with a few calls.',
     path: '/developers',
   });
 

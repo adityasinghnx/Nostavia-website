@@ -48,7 +48,7 @@ const DemoPage: React.FC = () => {
   const label = security ? 'Security review' : sales ? 'Contact sales' : 'Book a demo';
   useSeo({
     title: `${label} | Nostavia`,
-    description: FLAGS.SHOW_HIVE ? 'Show us where the time goes. We will show you what Human OS, a Studio build and your Bees would do about it.' : 'Show us where the time goes. We will show you what Human OS and a Studio build would do about it.',
+    description: FLAGS.SHOW_HIVE ? 'Show us where the time goes. We will show you what Nostavia Human OS 27, a Studio build and your Bees would do about it.' : 'Show us where the time goes. We will show you what Nostavia Human OS 27 and a Studio build would do about it.',
     path: '/demo',
   });
 

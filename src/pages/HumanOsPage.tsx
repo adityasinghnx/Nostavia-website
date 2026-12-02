@@ -18,7 +18,7 @@ import {
 } from '../content/human-os';
 import { portalLink, SAFETY_LINE, STUDIO_PATH } from '../content/site';
 import { PageHero, SectionHead } from '../components/page/PageKit';
-import { appIcons } from '../components/page/HumanOsKit';
+import { AppName, AppNames, appIcons, StatusTag } from '../components/page/HumanOsKit';
 import { FinalCta } from '../components/home/FinalCta';
 import { EngineDrawing } from '../components/visuals/EngineDrawing';
 import { ActionFlow, StackDiagram } from '../components/visuals/HumanOsDiagrams';
@@ -60,7 +60,7 @@ const useLegacyAnchors = () => {
 
 const HumanOsPage: React.FC = () => {
   useSeo({
-    title: 'Human OS: one engine for health businesses | Nostavia',
+    title: 'Nostavia Human OS 27: one engine for health businesses',
     description: HUMAN_OS_DESCRIPTION,
     path: HUMAN_OS_PATH,
   });
@@ -68,9 +68,11 @@ const HumanOsPage: React.FC = () => {
 
   return (
     <>
+      {/* Room for the launch banner above the menu bar */}
+      <div aria-hidden="true" className="h-9" />
       {/* Hero */}
       <PageHero
-        label="Human OS"
+        label="Human OS 27"
         display
         title={HUMAN_OS_TITLE}
         intro={HUMAN_OS_INTRO}
@@ -143,14 +145,16 @@ const HumanOsPage: React.FC = () => {
                         <ul className="mt-2 flex flex-col gap-1">
                           {e.comesWith.map((n) => (
                             <li key={n} className="text-[15px] text-fg">
-                              {n}
+                              <AppName name={n} tagClassName="bg-[#151515]/[0.22] text-white" />
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div>
                         <p className="t-label text-fg/70">Add when ready</p>
-                        <p className="mt-2 text-[14.5px] leading-relaxed text-fg/85">{e.addOns.join(', ')}</p>
+                        <p className="mt-2 text-[14.5px] leading-relaxed text-fg/85">
+                          <AppNames names={e.addOns} tagClassName="bg-[#151515]/[0.22] text-white" />
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -177,9 +181,12 @@ const HumanOsPage: React.FC = () => {
               return (
                 <Reveal as="li" key={a.slug} delay={(i % 4) * 0.04} className="h-full">
                   <div id={appAnchor(a.slug)} className="sheet flex h-full min-h-[200px] scroll-mt-28 flex-col gap-8 p-6">
-                    <AuraChip tone="forest" size={40}>
-                      <Icon className="h-[17px] w-[17px]" strokeWidth={1.3} />
-                    </AuraChip>
+                    <span className="flex items-start justify-between gap-3">
+                      <AuraChip tone="forest" size={40}>
+                        <Icon className="h-[17px] w-[17px]" strokeWidth={1.3} />
+                      </AuraChip>
+                      <StatusTag soon={a.status === 'soon'} />
+                    </span>
                     <div>
                       <h3 className="text-[17.5px] font-[500] tracking-[-0.015em]">{a.name}</h3>
                       <p className="mt-2 text-[14px] leading-relaxed text-fg/60">{a.body}</p>

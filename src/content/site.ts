@@ -27,8 +27,8 @@ export const FLAGS = {
 
 /** Draft one-liner, awaiting approval. */
 export const ONE_LINER = FLAGS.SHOW_HIVE
-  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Human OS, one engine with apps you switch on, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Human OS, one engine with apps you switch on, and custom products from Studio.';
+  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Nostavia Human OS 27, one engine with apps you switch on, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Nostavia Human OS 27, one engine with apps you switch on, and custom products from Studio.';
 
 /** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears only in main headlines (this one and the Human OS page title), never as a product or menu item. */
 export const HERO_HEADLINE = 'The superintelligence *behind modern healthcare.*';
@@ -38,7 +38,7 @@ export const HERO_SUB = FLAGS.SHOW_HIVE
   : 'Human OS is one health AI engine with apps you switch on. Studio builds the apps, portals and voice assistants you need, in your brand. Your people stay in charge.';
 
 export const nav = [
-  { label: 'Human OS', to: '/human-os' },
+  { label: 'Nostavia Human OS 27', to: '/human-os' },
   { label: STUDIO, to: STUDIO_PATH },
   { label: 'Labs', to: '/labs' },
   { label: 'Hive', to: '/hive' },

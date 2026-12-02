@@ -15,13 +15,22 @@ import type { AuraTone } from '../components/aura/kit';
 
 export const HUMAN_OS_PATH = '/human-os';
 
+/* Launch, 25 Dec 2026: the product's full name on its first mention on every page (navigation,
+   page titles and meta). After that, "Human OS" on its own is fine. */
+export const PRODUCT_NAME = 'Nostavia Human OS 27';
+export const LAUNCH_BANNER = `Introducing ${PRODUCT_NAME}`;
+
+/** App status tags. A "Coming in 2027" app is never described as available. */
+export const LIVE_TAG = 'Live';
+export const COMING_TAG = 'Coming in 2027';
+
 export const HUMAN_OS_TITLE = 'One engine for *health businesses.*';
 
 export const HUMAN_OS_INTRO =
   'Labs, clinics, hospitals and health apps sit on more health data than ever. Human OS turns it into action: the right patient invited back, the right programme started, and a record of what happened next. All under your brand.';
 
 export const HUMAN_OS_DESCRIPTION =
-  'Human OS is one health AI engine with apps you switch on: smart reports, re-test reminders, a health companion, front-desk agents and more, all under your brand.';
+  'Nostavia Human OS 27 is one health AI engine with apps you switch on: smart reports, re-test reminders, a health companion, front-desk agents and more, all under your brand.';
 
 /* ── What it does: the loop, from data to a recorded result ── */
 
@@ -74,24 +83,28 @@ export interface HumanOsApp {
   builtFor: string;
   /** The same, for the industry filter. */
   industries: Industry[];
+  /** Live now, or coming in 2027. */
+  status: 'live' | 'soon';
 }
 
 export const apps: HumanOsApp[] = [
-  { slug: 'smart-report', name: 'Smart Report', body: 'A report in your brand and your patients’ language, with personal ranges, trends and next steps.', builtFor: 'Labs, test brands, clinics', industries: ['labs', 'clinics'] },
-  { slug: 'care-loop', name: 'Re-Test and Care Loop', body: 'Finds who is due, invites them back under your brand, books them and tracks the result.', builtFor: 'Labs, clinics, hospitals', industries: ['labs', 'clinics', 'hospitals'] },
-  { slug: 'health-score', name: 'Health Score and Trajectory', body: 'One living score, biological age, and where health is heading.', builtFor: 'Health apps, longevity clinics', industries: ['apps', 'clinics'] },
-  { slug: 'companion', name: 'Companion', body: 'A chat and voice guide that answers only from the member’s own data and your protocols.', builtFor: 'Health apps, labs, clinics', industries: ['apps', 'labs', 'clinics'] },
-  { slug: 'programmes', name: 'Programmes', body: 'Preventive and longevity programmes, overseen by your clinicians.', builtFor: 'Longevity clinics, hospitals', industries: ['clinics', 'hospitals'] },
-  { slug: 'chronic-care', name: 'Chronic Care', body: 'Pathways for diabetes, blood pressure, cholesterol, thyroid and PCOS, with alerts to your team.', builtFor: 'Hospitals, clinics', industries: ['hospitals', 'clinics'] },
-  { slug: 'front-desk', name: 'Front Desk Agent', body: 'Bookings, reminders and answers on voice and WhatsApp, in local languages. Urgent calls go straight to your team.', builtFor: 'Clinics, hospitals, labs', industries: ['clinics', 'hospitals', 'labs'] },
-  { slug: 'visit-brief', name: 'Visit Brief', body: 'A one-page summary of reports and history before each consultation.', builtFor: 'Clinics, hospitals', industries: ['clinics', 'hospitals'] },
-  { slug: 'discharge', name: 'Discharge to Recovery', body: 'Check-ins after a patient goes home, with alerts to your team when something changes.', builtFor: 'Hospitals', industries: ['hospitals'] },
-  { slug: 'medication', name: 'Medication Signals', body: 'Interaction and adherence signals for your clinicians to review. It never sets doses.', builtFor: 'Hospitals, clinics, pharmacies', industries: ['hospitals', 'clinics'] },
-  { slug: 'command-center', name: 'Command Center', body: 'Population, revenue and outcome dashboards for your leadership.', builtFor: 'Leadership, in every business', industries: ['labs', 'clinics', 'hospitals', 'apps'] },
-  { slug: 'device-hub', name: 'Device Hub API', body: 'Clean wearable and glucose data in one format, for your developers.', builtFor: 'Health apps, device makers', industries: ['apps'] },
+  { slug: 'smart-report', name: 'Smart Report', body: 'A report in your brand and your patients’ language, with personal ranges, trends and next steps.', builtFor: 'Labs, test brands, clinics', industries: ['labs', 'clinics'], status: 'live' },
+  { slug: 'care-loop', name: 'Re-Test and Care Loop', body: 'Finds who is due, invites them back under your brand, books them and tracks the result.', builtFor: 'Labs, clinics, hospitals', industries: ['labs', 'clinics', 'hospitals'], status: 'live' },
+  { slug: 'health-score', name: 'Health Score and Trajectory', body: 'One living score, biological age, and where health is heading.', builtFor: 'Health apps, longevity clinics', industries: ['apps', 'clinics'], status: 'live' },
+  { slug: 'companion', name: 'Companion', body: 'A chat and voice guide that answers only from the member’s own data and your protocols.', builtFor: 'Health apps, labs, clinics', industries: ['apps', 'labs', 'clinics'], status: 'live' },
+  { slug: 'programmes', name: 'Programmes', body: 'Preventive and longevity programmes, overseen by your clinicians.', builtFor: 'Longevity clinics, hospitals', industries: ['clinics', 'hospitals'], status: 'live' },
+  { slug: 'chronic-care', name: 'Chronic Care', body: 'Pathways for diabetes, blood pressure, cholesterol, thyroid and PCOS, with alerts to your team.', builtFor: 'Hospitals, clinics', industries: ['hospitals', 'clinics'], status: 'soon' },
+  { slug: 'front-desk', name: 'Front Desk Agent', body: 'Bookings, reminders and answers on voice and WhatsApp, in local languages. Urgent calls go straight to your team.', builtFor: 'Clinics, hospitals, labs', industries: ['clinics', 'hospitals', 'labs'], status: 'live' },
+  { slug: 'visit-brief', name: 'Visit Brief', body: 'A one-page summary of reports and history before each consultation.', builtFor: 'Clinics, hospitals', industries: ['clinics', 'hospitals'], status: 'live' },
+  { slug: 'discharge', name: 'Discharge to Recovery', body: 'Check-ins after a patient goes home, with alerts to your team when something changes.', builtFor: 'Hospitals', industries: ['hospitals'], status: 'soon' },
+  { slug: 'medication', name: 'Medication Signals', body: 'Interaction and adherence signals for your clinicians to review. It never sets doses.', builtFor: 'Hospitals, clinics, pharmacies', industries: ['hospitals', 'clinics'], status: 'soon' },
+  { slug: 'command-center', name: 'Command Center', body: 'Population, revenue and outcome dashboards for your leadership.', builtFor: 'Leadership, in every business', industries: ['labs', 'clinics', 'hospitals', 'apps'], status: 'soon' },
+  { slug: 'device-hub', name: 'Device Hub API', body: 'Clean wearable and glucose data in one format, for your developers.', builtFor: 'Health apps, device makers', industries: ['apps'], status: 'live' },
 ];
 
 export const getApp = (slug: AppSlug) => apps.find((a) => a.slug === slug)!;
+/** True for an app, named as on the site, that is coming in 2027 rather than live. */
+export const isComing = (name: string) => apps.some((a) => a.status === 'soon' && a.name === name);
 export const appAnchor = (slug: AppSlug) => `app-${slug}`;
 export const appLink = (slug: AppSlug) => `${HUMAN_OS_PATH}#${appAnchor(slug)}`;
 

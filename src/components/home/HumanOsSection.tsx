@@ -7,6 +7,7 @@ import { Reveal } from '../ui/motion';
 import { SectionHead } from '../page/PageKit';
 import { AuraChip } from '../aura/kit';
 import { ActionFlow } from '../visuals/HumanOsDiagrams';
+import { AppNames } from '../page/HumanOsKit';
 
 const editionIcons: Record<EditionId, LucideIcon> = { labs: FlaskConical, clinics: Stethoscope, hospitals: Building2, apps: Smartphone };
 
@@ -41,7 +42,9 @@ export const HumanOsSection: React.FC<{ index?: string }> = ({ index = '03' }) =
                 </span>
                 <span>
                   <span className="block text-[19px] font-[500] tracking-[-0.015em]">{e.name}</span>
-                  <span className="mt-2 block text-[14px] leading-relaxed text-fg/55">{e.comesWith.join(', ')}</span>
+                  <span className="mt-2 block text-[14px] leading-relaxed text-fg/55">
+                    <AppNames names={e.comesWith} />
+                  </span>
                 </span>
               </Link>
             </li>

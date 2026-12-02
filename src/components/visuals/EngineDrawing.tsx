@@ -35,7 +35,7 @@ const labels: { name: string; x: number; y: number; side: 'left' | 'right' }[] =
   { name: 'Visit Brief', x: 96, y: 162, side: 'left' },
   { name: 'Re-Test and Care Loop', x: 272, y: 46, side: 'right' },
   { name: 'Front Desk Agent', x: 322, y: 104, side: 'right' },
-  { name: 'Command Center', x: 330, y: 162, side: 'right' },
+  { name: 'Programmes', x: 344, y: 162, side: 'right' },
 ];
 
 const line = (x: number, y: number) => {
@@ -44,7 +44,7 @@ const line = (x: number, y: number) => {
 };
 
 export const ENGINE_ALT =
-  'Line drawing of Human OS as one engine of stacked layers, with apps around it: Smart Report, Companion, Visit Brief, Re-Test and Care Loop, Front Desk Agent and Command Center. Their lines meet the engine at one point.';
+  'Line drawing of Human OS as one engine of stacked layers, with apps around it: Smart Report, Companion, Visit Brief, Re-Test and Care Loop, Front Desk Agent and Programmes. Their lines meet the engine at one point.';
 
 export const EngineDrawing: React.FC<{ className?: string }> = ({ className }) => {
   const reduce = useReducedMotion();

@@ -36,6 +36,8 @@ export const HomePage: React.FC = () => {
   const shown = sections.filter((s) => s.show !== false);
   return (
     <>
+      {/* Room for the launch banner above the menu bar */}
+      <div aria-hidden="true" className="h-9" />
       <Hero />
       <LogoStrip />
       {shown.map(({ key, C }, i) => (

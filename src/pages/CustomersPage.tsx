@@ -4,7 +4,8 @@ import { useSeo } from '../lib/useSeo';
 import { customerTypes, type CustomerType } from '../content/customers';
 import { getBee } from '../content/bees';
 import { FLAGS } from '../content/site';
-import { getEdition, HUMAN_OS_PATH } from '../content/human-os';
+import { getEdition, HUMAN_OS_PATH, PRODUCT_NAME } from '../content/human-os';
+import { AppName } from '../components/page/HumanOsKit';
 import { PageArt, PageHero } from '../components/page/PageKit';
 import { Helix } from '../components/aura/art';
 import { FinalCta } from '../components/home/FinalCta';
@@ -56,7 +57,7 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
                 <ul className="mt-4 flex flex-col gap-3">
                   {getEdition(c.edition).comesWith.map((a) => (
                     <li key={a} className="text-[15.5px] text-fg/80">
-                      {a}
+                      <AppName name={a} />
                     </li>
                   ))}
                 </ul>
@@ -88,7 +89,7 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
 const CustomersPage: React.FC = () => {
   useSeo({
     title: 'Customers: labs, clinics, health apps and hospitals | Nostavia',
-    description: FLAGS.SHOW_HIVE ? 'What Human OS, Studio and Hive help diagnostic labs, clinics, wellness and health apps, and hospitals with.' : 'What Human OS and Studio help diagnostic labs, clinics, wellness and health apps, and hospitals with.',
+    description: FLAGS.SHOW_HIVE ? `What ${PRODUCT_NAME}, Studio and Hive help diagnostic labs, clinics, wellness and health apps, and hospitals with.` : `What ${PRODUCT_NAME} and Studio help diagnostic labs, clinics, wellness and health apps, and hospitals with.`,
     path: '/customers',
   });
 
