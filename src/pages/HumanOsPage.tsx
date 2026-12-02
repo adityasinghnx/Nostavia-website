@@ -14,18 +14,20 @@ import {
   principles,
   steps,
   trustPoints,
+  whatsNew,
+  worksWith,
   type EditionId,
 } from '../content/human-os';
 import { portalLink, SAFETY_LINE, STUDIO_PATH } from '../content/site';
 import { PageHero, SectionHead } from '../components/page/PageKit';
-import { AppName, AppNames, appIcons, StatusTag } from '../components/page/HumanOsKit';
+import { AppName, AppNames, appIcons, StatusTag, VersionLockup } from '../components/page/HumanOsKit';
 import { FinalCta } from '../components/home/FinalCta';
 import { EngineDrawing } from '../components/visuals/EngineDrawing';
 import { ActionFlow, StackDiagram } from '../components/visuals/HumanOsDiagrams';
 import { Button, Section, TextLink } from '../components/ui/primitives';
 import { Reveal } from '../components/ui/motion';
 import { AuraChip, AuraTile, TileHead } from '../components/aura/kit';
-import { ArcScale, Cone, Globe, Vessel } from '../components/aura/art';
+import { ArcScale, Cone, Globe, Helix, Vessel } from '../components/aura/art';
 import { cn } from '../lib/cn';
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -73,6 +75,7 @@ const HumanOsPage: React.FC = () => {
       {/* Hero */}
       <PageHero
         label="Human OS 27"
+        lockup={<VersionLockup />}
         display
         title={HUMAN_OS_TITLE}
         intro={HUMAN_OS_INTRO}
@@ -91,12 +94,50 @@ const HumanOsPage: React.FC = () => {
         }
       />
 
-      {/* 01 What it does */}
-      <Section id="what-it-does" theme="white" labelledBy="does-title" className="scroll-mt-16">
+      {/* 01 What's new in Human OS 27 */}
+      <Section id="whats-new" theme="white" labelledBy="new-title" className="scroll-mt-16">
+        <div className="wrap">
+          <SectionHead id="new-title" index="01" label="What’s new" title="What’s new in *Human OS 27.*" intro={whatsNew.intro} />
+          <div className="grid lg:grid-cols-12 gap-1.5">
+            <Reveal className="lg:col-span-6">
+              <AuraTile tone="forest" scrim="top" className="flex h-full min-h-[380px] flex-col p-6 md:p-8">
+                <TileHead label="New in Human OS 27" />
+                <h3 className="mt-6 text-[clamp(1.7rem,2.6vw,2.3rem)] leading-[1.05] tracking-[-0.03em] font-[400]">{whatsNew.lead.title}</h3>
+                <p className="mt-3 max-w-[44ch] text-[15.5px] leading-relaxed text-fg/90">{whatsNew.lead.body}</p>
+                <div className="flex flex-1 items-end justify-center pt-10">
+                  <Helix className="h-[90px] w-[300px]" />
+                </div>
+              </AuraTile>
+            </Reveal>
+            <ul className="lg:col-span-6 grid gap-1.5">
+              {whatsNew.tiles.map((t, i) => (
+                <Reveal as="li" key={t.title} delay={0.06 + i * 0.05} className="sheet flex flex-col justify-center p-6">
+                  <h3 className="text-[18px] font-[500] tracking-[-0.015em]">{t.title}</h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-fg/60">{t.body}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <Reveal className="mt-10">
+            <p className="t-label text-fg/45">Also in Human OS 27</p>
+            <ul className="mt-4 grid border-t border-fg/[0.1] md:grid-cols-2 md:gap-x-12">
+              {whatsNew.also.map((a) => (
+                <li key={a.name} className="grid gap-1 border-b border-fg/[0.1] py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
+                  <span className="text-[15.5px] font-[500]">{a.name}</span>
+                  <span className="text-[15px] leading-relaxed text-fg/60">{a.body}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* 02 What it does */}
+      <Section id="what-it-does" labelledBy="does-title" className="scroll-mt-16">
         <div className="wrap">
           <SectionHead
             id="does-title"
-            index="01"
+            index="02"
             label="What it does"
             title="From your data *to a result you can see.*"
             intro="Human OS reads what you already have, works out what should happen next, does it under your name, and records what happened."
@@ -105,12 +146,12 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      {/* 02 How it fits together */}
-      <Section id="how-it-works" labelledBy="fits-title" className="scroll-mt-16">
+      {/* 03 How it fits together */}
+      <Section id="how-it-works" theme="white" labelledBy="fits-title" className="scroll-mt-16">
         <div className="wrap">
           <SectionHead
             id="fits-title"
-            index="02"
+            index="03"
             label="How it fits together"
             title="What you choose, *and what powers it.*"
             intro="Pick the edition for your industry and switch on the apps you need. Underneath, every client runs the same engine."
@@ -127,10 +168,10 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      {/* 03 Editions */}
-      <Section id="editions" theme="white" labelledBy="editions-title" className="scroll-mt-16">
+      {/* 04 Editions */}
+      <Section id="editions" labelledBy="editions-title" className="scroll-mt-16">
         <div className="wrap">
-          <SectionHead id="editions-title" index="03" label="Editions" title="Ready for *your industry.*" intro="Each edition comes with the right apps switched on. Add more when you are ready." />
+          <SectionHead id="editions-title" index="04" label="Editions" title="Ready for *your industry.*" intro="Each edition comes with the right apps switched on. Add more when you are ready." />
           <ul className="grid md:grid-cols-2 gap-1.5">
             {editions.map((e, i) => (
               <Reveal as="li" key={e.id} delay={(i % 2) * 0.06} className="h-full">
@@ -165,12 +206,12 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      {/* 04 Apps */}
-      <Section id="apps" labelledBy="apps-title" className="scroll-mt-16">
+      {/* 05 Apps */}
+      <Section id="apps" theme="white" labelledBy="apps-title" className="scroll-mt-16">
         <div className="wrap">
           <SectionHead
             id="apps-title"
-            index="04"
+            index="05"
             label="Apps"
             title="Switch on *what you need.*"
             intro="Each app does one job under your brand, and records what happened after it. Start with one and add more from your console."
@@ -199,25 +240,43 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      {/* 05 Set up, not built */}
-      <Section id="setup" theme="white" labelledBy="setup-title" tight className="scroll-mt-16">
+      {/* 06 Set up, not built, and what it works with */}
+      <Section id="setup" labelledBy="setup-title" className="scroll-mt-16">
         <div className="wrap">
           <SectionHead
             id="setup-title"
-            index="05"
+            index="06"
             label="Set up"
             title="Set up, *not built.*"
             intro="Your brand, programmes, protocols, outreach messages and dashboards are set up in the console, without code. Need something unique? Studio builds it for you, on Human OS."
             link={{ to: STUDIO_PATH, label: 'Explore Studio' }}
-            className="!mb-0"
           />
+          <div id="works-with" className="scroll-mt-28">
+          <Reveal className="sheet p-6 md:p-8">
+            <p className="t-label text-fg/45">Works with</p>
+            <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-10">
+              {worksWith.map((g) => (
+                <div key={g.title}>
+                  <h3 className="text-[17px] font-[500] tracking-[-0.015em]">{g.title}</h3>
+                  <ul className="mt-3 border-t border-fg/[0.08]">
+                    {g.items.map((it) => (
+                      <li key={it} className="border-b border-fg/[0.08] py-2.5 text-[15px] text-fg/70">
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          </div>
         </div>
       </Section>
 
-      {/* 06 Getting started */}
-      <Section id="get-started" labelledBy="start-title" className="scroll-mt-16">
+      {/* 07 Getting started */}
+      <Section id="get-started" theme="white" labelledBy="start-title" className="scroll-mt-16">
         <div className="wrap">
-          <SectionHead id="start-title" index="06" label="Getting started" title="Start small. *Measure, then add more.*" link={{ to: TALK.to, label: 'Talk to us' }} />
+          <SectionHead id="start-title" index="07" label="Getting started" title="Start small. *Measure, then add more.*" link={{ to: TALK.to, label: 'Talk to us' }} />
           <ol className="grid md:grid-cols-3 gap-1.5">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.06} className="sheet relative flex min-h-[200px] flex-col gap-6 p-6">
@@ -236,10 +295,10 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      {/* 07 Trust */}
-      <Section id="trust" theme="white" labelledBy="trust-title" className="scroll-mt-16">
+      {/* 08 Trust */}
+      <Section id="trust" labelledBy="trust-title" className="scroll-mt-16">
         <div className="wrap">
-          <SectionHead id="trust-title" index="07" label="Trust" title="Safe by *design.*" className="!mb-12 md:!mb-16" />
+          <SectionHead id="trust-title" index="08" label="Trust" title="Safe by *design.*" className="!mb-12 md:!mb-16" />
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-1.5">
             {trustPoints.map((t, i) => {
               const Icon = trustIcons[i];

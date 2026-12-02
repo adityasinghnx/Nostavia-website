@@ -345,6 +345,13 @@ html.lenis body {
   }
 
   /* Honey marker with a soft glow: the signature yellow accent. */
+  /* The version numerals of the Human OS lockup: the forest aura, clipped to the type. */
+  .version-aura {
+    background-image: linear-gradient(165deg, #2c6638 0%, #4b874d 38%, #9dbf88 72%, #d8dda6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
   .honey-dot {
     position: relative;
     display: inline-block;

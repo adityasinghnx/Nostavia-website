@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import React from 'react';
-import { COMING_TAG, isComing, LIVE_TAG, type AppSlug } from '../../content/human-os';
+import { COMING_TAG, HUMAN_OS_VERSION, isComing, LIVE_TAG, type AppSlug } from '../../content/human-os';
 import { cn } from '../../lib/cn';
 
 /* Pieces shared by the Human OS page and the home page's Human OS section. */
@@ -59,4 +59,19 @@ export const AppNames: React.FC<{ names: string[]; tagClassName?: string }> = ({
       </React.Fragment>
     ))}
   </>
+);
+
+/**
+ * The Human OS version lockup: the platform name in light type, and the release
+ * number large and thin in the forest aura. For light surfaces only.
+ */
+export const VersionLockup: React.FC<{ size?: 'md' | 'lg'; className?: string }> = ({ size = 'lg', className }) => (
+  <span role="img" aria-label={`Human OS ${HUMAN_OS_VERSION}`} className={cn('inline-flex items-end gap-[0.18em] leading-none', className)}>
+    <span aria-hidden="true" className={cn('font-[380] tracking-[-0.03em] text-fg', size === 'lg' ? 'pb-[0.35em] text-[clamp(1.5rem,2.3vw,2.1rem)]' : 'pb-[0.3em] text-[clamp(1.25rem,1.8vw,1.6rem)]')}>
+      Human OS
+    </span>
+    <span aria-hidden="true" className={cn('version-aura font-[260] tracking-[-0.06em]', size === 'lg' ? 'text-[clamp(3.6rem,6.4vw,5.8rem)]' : 'text-[clamp(2.8rem,4.6vw,4.2rem)]')}>
+      {HUMAN_OS_VERSION}
+    </span>
+  </span>
 );

@@ -27,7 +27,7 @@ Human OS has a dropdown that follows the page: what it does, how it fits togethe
 | Route | What is on it |
 |---|---|
 | `/` | Hero ("The superintelligence behind modern healthcare.") · What we offer (Human OS and Studio cards with product visuals, the Hive band, the API line) · The problem · Human OS (action flow and the four editions) · Studio (doctor portal and patient app) · Hive (workspace, the Bees, Talk / Delegate / Supervise) · Principles · Who we work with · Closing CTA |
-| `/human-os` | Hero · What it does (`#what-it-does`, action flow diagram) · How it fits together (`#how-it-works`, stack diagram with packs at `#packs`, three principles) · Editions (`#editions`) · Apps (`#apps`, `#app-<slug>`) · Set up, not built (`#setup`) · Getting started (`#get-started`) · Trust (`#trust`) · closing. Enough to decide to talk; detail is for the conversation. |
+| `/human-os` | Hero with the Human OS 27 version lockup · What's new in Human OS 27 (`#whats-new`) · What it does (`#what-it-does`, action flow diagram) · How it fits together (`#how-it-works`, stack diagram with packs at `#packs`, three principles) · Editions (`#editions`) · Apps (`#apps`, `#app-<slug>`) · Set up, not built, with Works with (`#setup`, `#works-with`) · Getting started (`#get-started`) · Trust (`#trust`) · closing. Enough to decide to talk; detail is for the conversation. |
 | `/studio` | Device visual, with "Every Studio build runs on Human OS" · what we build · five steps · promise line |
 | `/hive` | Chat-first workspace · meadow group shot of the Bees · Talk / Delegate / Supervise · choose your starting team · you stay in control · a Bee at work · getting started |
 | `/customers` | Labs, clinics, health apps, hospitals: what we help with and the Bees that usually start |
@@ -43,6 +43,7 @@ Old URLs (`/superintelligence`, `/platform`, `/company`, `/security`, `/clinical
 - Clients choose an **edition** (Labs, Clinics and longevity, Hospitals, Health and wellness apps), add **packs** and switch on **apps**, then set them up in the **console**. Developers build on the **developer platform**. Underneath, every client runs the same **engine** (Connect, Health Graph, Interpret, Predict, Act, Engage, Measure, Trust).
 - Every app records what happened after each action, so value is measured, not promised.
 - How a client starts: data review, 90-day pilot, switch on more.
+- Naming, like an OS release: the platform is "Human OS" in explanatory sentences; product labels and calls to action carry the version ("Human OS 27"); the first mention on each page is "Nostavia Human OS 27". The version lockup (`VersionLockup` in `src/components/page/HumanOsKit.tsx`) shows the number in the forest aura, on light surfaces only.
 - Internal words never on the site: Outcome Ledger, Composer, kernel, Nostavia Bench. No app counts. The later editions (insurer, employer, pharma, public health) stay off until the founders approve them.
 - Old anchors redirect on `/human-os`: `#reports` to `#app-smart-report`, `#everyday` to `#apps`, `#body` to `#packs`, `#devices` to `#app-device-hub`, `#care` to `#app-care-loop`.
 

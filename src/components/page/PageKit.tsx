@@ -17,6 +17,8 @@ export const PageArt: React.FC<{ tone: AuraTone; label: string; caption?: string
 
 export const PageHero: React.FC<{
   label: string;
+  /** A product lockup shown in place of the small label (the Human OS version lockup). */
+  lockup?: React.ReactNode;
   title: string;
   intro: React.ReactNode;
   actions?: React.ReactNode;
@@ -25,12 +27,12 @@ export const PageHero: React.FC<{
   children?: React.ReactNode;
   theme?: 'canvas' | 'white';
   display?: boolean;
-}> = ({ label, title, intro, actions, aside, art, children, theme = 'canvas', display }) => (
+}> = ({ label, lockup, title, intro, actions, aside, art, children, theme = 'canvas', display }) => (
   <section data-theme={theme} aria-labelledby="page-title" className="relative isolate overflow-clip pt-32 md:pt-40 pb-[clamp(4rem,8vw,7rem)]">
     <div className="wrap relative">
       <div className="grid lg:grid-cols-12 gap-10 items-start">
         <div className={art ? 'lg:col-span-8' : 'lg:col-span-12'}>
-          <Label>{label}</Label>
+          {lockup ?? <Label>{label}</Label>}
           <SplitHeading id="page-title" as="h1" trigger="mount" delay={0.15} className={cn('mt-7', display ? 't-display max-w-[13ch]' : 't-h1 max-w-[16ch]')} text={title} />
         </div>
         {art && (

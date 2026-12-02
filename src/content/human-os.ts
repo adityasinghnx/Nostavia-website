@@ -17,7 +17,8 @@ export const HUMAN_OS_PATH = '/human-os';
 
 /* Launch, 25 Dec 2026: the product's full name on its first mention on every page (navigation,
    page titles and meta). After that, "Human OS" on its own is fine. */
-export const PRODUCT_NAME = 'Nostavia Human OS 27';
+export const HUMAN_OS_VERSION = '27';
+export const PRODUCT_NAME = `Nostavia Human OS ${HUMAN_OS_VERSION}`;
 export const LAUNCH_BANNER = `Introducing ${PRODUCT_NAME}`;
 
 /** App status tags. A "Coming in 2027" app is never described as available. */
@@ -189,6 +190,32 @@ export const blocks = [
   { title: 'Engage', short: 'Under your brand', body: 'White-label app, SDK screens, companion and console.', better: 'What keeps people coming back' },
   { title: 'Measure', short: 'Prove the result', body: 'A record of what happened after every action, and what it was worth.', better: 'The record of what works' },
   { title: 'Trust', short: 'Safe and compliant', body: 'Consent, safety, data residency, audits and AI testing.', better: 'Its safety record' },
+];
+
+/* ── What's new in Human OS 27 (founders to confirm each item counts as new in this release) ── */
+
+export const whatsNew = {
+  intro: 'Human OS 27 makes everything Human OS does an app on one engine: ready for your industry, set up without code, and measured after every action.',
+  lead: { title: 'Apps, on one engine', body: 'Every capability is now an app you switch on. Start with one and add more from your console, with no new build.' },
+  tiles: [
+    { title: 'Editions', body: 'A ready set of apps for labs, clinics and longevity, hospitals, and health apps.' },
+    { title: 'The console', body: 'Your brand, programmes, outreach messages and dashboards, as settings rather than code.' },
+    { title: 'A record of results', body: 'Every app records what happened after each action, so value is measured, not promised.' },
+  ],
+  also: [
+    { name: 'Health Score and Trajectory', body: 'One living score, biological age, and where health is heading.' },
+    { name: 'Companion', body: 'Answers only from a member’s own data and your protocols.' },
+    { name: 'Front Desk Agent', body: 'Bookings and reminders on voice and WhatsApp, in local languages.' },
+    { name: 'Packs', body: 'Women’s health, mental wellbeing, metabolic and food, and performance and recovery.' },
+  ],
+};
+
+/* ── Works with: where data comes from, where people are reached, what developers build on. Types only, no vendor names. ── */
+
+export const worksWith = [
+  { title: 'Brings in', items: ['Lab reports and PDFs', 'Health records', 'Wearables and glucose monitors', 'Meal photos', 'Calls and voice'] },
+  { title: 'Reaches people on', items: ['Your own app', 'Our white-label app', 'WhatsApp', 'Voice calls', 'SMS'] },
+  { title: 'Builds on', items: ['The Human OS SDK', 'APIs', 'A developer sandbox', 'Your console'] },
 ];
 
 /* ── Getting started ── */

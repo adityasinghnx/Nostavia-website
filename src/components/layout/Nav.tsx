@@ -13,12 +13,12 @@ import { EASE } from '../ui/motion';
 
 /* The Human OS dropdown, in the order of the page. */
 const humanOsMenu = [
+  { anchor: 'whats-new', name: 'What’s new in Human OS 27', line: 'Apps on one engine, editions, the console and a record of results.' },
   { anchor: 'what-it-does', name: 'What it does', line: 'Your data turned into action under your brand, and a record of what happened next.' },
   { anchor: 'how-it-works', name: 'How it fits together', line: 'Editions and apps on top. One engine underneath.' },
   { anchor: 'editions', name: 'Editions', line: editions.map((e) => e.name).join(', ') },
   { anchor: 'apps', name: 'Apps', line: apps.slice(0, 4).map((a) => a.name).join(', ') + ' and more' },
   { anchor: 'get-started', name: 'Getting started', line: steps.map((s) => s.title).join(', ') },
-  { anchor: 'trust', name: 'Trust', line: 'Consent, data kept apart and in your region, every AI change reviewed.' },
 ];
 
 /** Pages that show the launch banner above the menu bar. Each adds BANNER_SPACE at its top. */
@@ -26,7 +26,7 @@ export const LAUNCH_BANNER_PATHS = ['/', HUMAN_OS_PATH];
 
 /** The slim launch banner: an aura strip, the words, and the house arrow after them. */
 const LaunchBanner: React.FC = () => (
-  <Link to={HUMAN_OS_PATH} data-theme="aura" className="aura aura-forest group flex h-9 items-center justify-center gap-2 px-4 text-[13.5px] tracking-[-0.005em]">
+  <Link to={`${HUMAN_OS_PATH}#whats-new`} data-theme="aura" className="aura aura-forest group flex h-9 items-center justify-center gap-2 px-4 text-[13.5px] tracking-[-0.005em]">
     <span className="relative z-[1]">{LAUNCH_BANNER}</span>
     <Arrow diagonal className="relative z-[1] h-3.5 w-3.5 opacity-80 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
   </Link>
