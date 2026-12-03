@@ -16,7 +16,7 @@ import { cn } from '../lib/cn';
  * Nostavia Labs: health products for people. Shown only while FLAGS.SHOW_LABS is on.
  * Colour and line drawings only: no app screens and no app icons (owner, 30 Nov 2026).
  * A row of tall aura tiles in the hero, one per app and one for what comes next,
- * then a row per app, the Human OS apps and packs behind them, and the closing tile.
+ * then a row per app, the NostaviaOS apps and packs behind them, and the closing tile.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 /** Each app's drawing: a large one for its hero tile, another for its row further down. */
@@ -54,7 +54,7 @@ const NextTile: React.FC = () => (
       <Cone className="h-[clamp(170px,17vw,230px)] w-[clamp(160px,16vw,220px)]" />
     </div>
     <h2 className="text-[clamp(1.7rem,2.4vw,2.3rem)] leading-[1.02] tracking-[-0.03em] font-[380]">In the works</h2>
-    <p className="mt-2 text-[15px] leading-snug text-fg/85 max-w-[30ch]">More small, careful health apps, each built on Human OS.</p>
+    <p className="mt-2 text-[15px] leading-snug text-fg/85 max-w-[30ch]">More small, careful health apps, each built on NostaviaOS.</p>
   </AuraTile>
 );
 
@@ -108,7 +108,7 @@ const AppRow: React.FC<{ app: LabsProduct; index: number }> = ({ app, index }) =
   );
 };
 
-/* What powers the Labs apps: Human OS apps, packs and the engine, one row each. */
+/* What powers the Labs apps: NostaviaOS apps, packs and the engine, one row each. */
 const powerRows = [
   { id: 'apps', number: '01', name: 'Apps', does: <AppNames names={apps.map((a) => a.name)} /> as React.ReactNode, tone: 'forest' as const },
   { id: 'packs', number: '02', name: 'Packs', does: packs.filter((p) => !p.soon).map((p) => p.name).join(', '), tone: PACKS_TONE },
@@ -118,7 +118,7 @@ const powerRows = [
 const LabsPage: React.FC = () => {
   useSeo({
     title: `${LABS}: health products for people | Nostavia`,
-    description: LABS_SUB.replace('runs on Human OS', `runs on ${PRODUCT_NAME}`),
+    description: LABS_SUB.replace('runs on NostaviaOS', `runs on ${PRODUCT_NAME}`),
     path: LABS_PATH,
   });
 
@@ -135,7 +135,7 @@ const LabsPage: React.FC = () => {
               See the apps
             </Button>
             <Button to={HUMAN_OS_PATH} size="lg" variant="secondary">
-              See Human OS 27
+              See NostaviaOS 27
             </Button>
           </>
         }
@@ -145,7 +145,7 @@ const LabsPage: React.FC = () => {
 
       <Section theme="white" labelledBy="labs-apps">
         <div className="wrap">
-          <SectionHead id="labs-apps" index="01" label="The apps" title="Made for people, *built on Human OS.*" intro="Each app does one job well, and gets better with the people who use it." />
+          <SectionHead id="labs-apps" index="01" label="The apps" title="Made for people, *built on NostaviaOS.*" intro="Each app does one job well, and gets better with the people who use it." />
           <div className="flex flex-col gap-1.5">
             {labsShown.map((app, i) => (
               <AppRow key={app.id} app={app} index={i} />
@@ -169,8 +169,8 @@ const LabsPage: React.FC = () => {
             index="02"
             label="What powers them"
             title="The same health AI *businesses switch on.*"
-            intro="Every Labs app runs on Human OS. When the engine gets better, every app on it gets better for everyone who uses it."
-            link={{ to: HUMAN_OS_PATH, label: 'Explore Human OS 27' }}
+            intro="Every Labs app runs on NostaviaOS. When the engine gets better, every app on it gets better for everyone who uses it."
+            link={{ to: HUMAN_OS_PATH, label: 'Explore NostaviaOS 27' }}
           />
           <ul className="border-t border-fg/[0.1]">
             {powerRows.map((f, i) => (
@@ -188,7 +188,7 @@ const LabsPage: React.FC = () => {
         </div>
       </Section>
 
-      <FinalCta title="Want this *in your brand?*" body="Every Labs app runs on Human OS. Health businesses can switch the same apps on, or have us build their own version." />
+      <FinalCta title="Want this *in your brand?*" body="Every Labs app runs on NostaviaOS. Health businesses can switch the same apps on, or have us build their own version." />
     </>
   );
 };

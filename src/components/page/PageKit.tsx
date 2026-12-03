@@ -17,7 +17,7 @@ export const PageArt: React.FC<{ tone: AuraTone; label: string; caption?: string
 
 export const PageHero: React.FC<{
   label: string;
-  /** A product lockup shown in place of the small label (the Human OS version lockup). */
+  /** A product lockup shown in place of the small label (the NostaviaOS version lockup). */
   lockup?: React.ReactNode;
   title: string;
   intro: React.ReactNode;

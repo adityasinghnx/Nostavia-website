@@ -4,7 +4,7 @@ import { EASE } from '../ui/motion';
 import { ScaledFrame } from './ScaledFrame';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * The Human OS hero drawing: the engine as stacked hairline layers, with app
+ * The NostaviaOS hero drawing: the engine as stacked hairline layers, with app
  * names set around it as text. Their lines meet at one honey point above the
  * engine. Motion: the lines draw once, the layers drift slowly. Drawn at a
  * fixed size and scaled to its tile.
@@ -44,7 +44,7 @@ const line = (x: number, y: number) => {
 };
 
 export const ENGINE_ALT =
-  'Line drawing of Human OS as one engine of stacked layers, with apps around it: Smart Report, Companion, Visit Brief, Re-Test and Care Loop, Front Desk Agent and Programmes. Their lines meet the engine at one point.';
+  'Line drawing of NostaviaOS as one engine of stacked layers, with apps around it: Smart Report, Companion, Visit Brief, Re-Test and Care Loop, Front Desk Agent and Programmes. Their lines meet the engine at one point.';
 
 export const EngineDrawing: React.FC<{ className?: string }> = ({ className }) => {
   const reduce = useReducedMotion();
@@ -111,7 +111,7 @@ export const EngineDrawing: React.FC<{ className?: string }> = ({ className }) =
             {l.name}
           </motion.p>
         ))}
-        <p className="absolute inset-x-0 bottom-0 text-center text-[13px] text-white/75">Human OS</p>
+        <p className="absolute inset-x-0 bottom-0 text-center text-[13px] text-white/75">NostaviaOS</p>
       </div>
     </ScaledFrame>
   );

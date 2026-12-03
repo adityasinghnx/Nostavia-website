@@ -21,7 +21,7 @@ const securityExpect = [
 
 const expect = [
   { title: 'We listen', body: 'Your business, your problem, and what it costs you.' },
-  { title: 'We show you', body: FLAGS.SHOW_HIVE ? 'Human OS, Studio and Hive on work like yours, with sample data.' : 'Human OS and Studio on work like yours, with sample data.' },
+  { title: 'We show you', body: FLAGS.SHOW_HIVE ? 'NostaviaOS, Studio and Hive on work like yours, with sample data.' : 'NostaviaOS and Studio on work like yours, with sample data.' },
   { title: 'You get a plan', body: 'What it would take on first, and how your people stay in charge.' },
 ];
 
@@ -48,7 +48,7 @@ const DemoPage: React.FC = () => {
   const label = security ? 'Security review' : sales ? 'Contact sales' : 'Book a demo';
   useSeo({
     title: `${label} | Nostavia`,
-    description: FLAGS.SHOW_HIVE ? 'Show us where the time goes. We will show you what Nostavia Human OS 27, a Studio build and your Bees would do about it.' : 'Show us where the time goes. We will show you what Nostavia Human OS 27 and a Studio build would do about it.',
+    description: FLAGS.SHOW_HIVE ? 'Show us where the time goes. We will show you what NostaviaOS 27, a Studio build and your Bees would do about it.' : 'Show us where the time goes. We will show you what NostaviaOS 27 and a Studio build would do about it.',
     path: '/demo',
   });
 
@@ -96,7 +96,7 @@ const DemoPage: React.FC = () => {
                 ? 'Send us your security questionnaire or ask for our data-processing agreement. Tell us about your organisation and the people who built the platform will reply.'
                 : sales
                 ? 'Rolling out across sites, regions or a whole network? Tell us about your organisation and the right person on our team will reply.'
-                : `Tell us where your team loses the most time. We will show you what Human OS${FLAGS.SHOW_HIVE ? ', a Studio build and your Bees' : ' and a Studio build'} would do about it.`}
+                : `Tell us where your team loses the most time. We will show you what NostaviaOS${FLAGS.SHOW_HIVE ? ', a Studio build and your Bees' : ' and a Studio build'} would do about it.`}
             </p>
             <ol className="mt-12 border-t border-fg/10">
               {(security ? securityExpect : expect).map((x, i) => (

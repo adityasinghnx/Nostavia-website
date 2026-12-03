@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * What we offer. Two products, Human OS (one engine, apps you switch on) and Studio (custom builds on Human OS). Hive is how you use them;
- * Human OS can also be used inside your own app through the API.
+ * What we offer. Two products, NostaviaOS (one engine, apps you switch on) and Studio (custom builds on NostaviaOS). Hive is how you use them;
+ * NostaviaOS can also be used inside your own app through the API.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 import { FLAGS, STUDIO, STUDIO_PATH } from './site';
@@ -8,7 +8,7 @@ import { FLAGS, STUDIO, STUDIO_PATH } from './site';
 export const products = [
   {
     id: 'human-os',
-    name: 'Human OS 27',
+    name: 'NostaviaOS 27',
     tag: 'Apps',
     to: '/human-os',
     headline: 'One engine. The apps you switch on.',
@@ -20,7 +20,7 @@ export const products = [
     tag: 'Custom builds',
     to: STUDIO_PATH,
     headline: 'The product you need, built in your brand.',
-    body: 'When what you need does not exist yet, we build it with you: apps, doctor portals, web products and voice assistants, all running on Human OS.',
+    body: 'When what you need does not exist yet, we build it with you: apps, doctor portals, web products and voice assistants, all running on NostaviaOS.',
   },
 ] as const;
 
@@ -37,7 +37,7 @@ export const ways = [
     name: 'Your own product',
     to: '/developers',
     headline: 'Or build it into your app.',
-    body: 'Call Human OS from your own app through our API. Keys, docs and usage in the SDK Portal.',
+    body: 'Call NostaviaOS from your own app through our API. Keys, docs and usage in the SDK Portal.',
   },
 ] as const;
 
@@ -63,5 +63,5 @@ export const principles = [
 
 export const CLOSING = {
   title: 'Tell us where your team loses *the most time.*',
-  body: FLAGS.SHOW_HIVE ? 'We will show you what Human OS, a Studio build and your Bees would do about it.' : 'We will show you what Human OS and a Studio build would do about it.',
+  body: FLAGS.SHOW_HIVE ? 'We will show you what NostaviaOS, a Studio build and your Bees would do about it.' : 'We will show you what NostaviaOS and a Studio build would do about it.',
 };

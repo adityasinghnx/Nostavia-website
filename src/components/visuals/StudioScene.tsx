@@ -8,7 +8,7 @@ import { Layer, PlaneShadow, Scene } from './Scene3D';
 import { CheckInScreen, GelPhone, HealthOrb, ResultsTile, StatTile, gelOf } from './GelApp';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * Studio, as a tilted stage leaning the same way as Human OS: a clinic's own
+ * Studio, as a tilted stage leaning the same way as NostaviaOS: a clinic's own
  * patient app, with pieces of the same app floating around it: the profile orb,
  * the results ring and last night's sleep. The brand, voice and brief cards
  * below are used by the Studio showcase. Sample brand and data.

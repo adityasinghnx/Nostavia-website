@@ -159,11 +159,11 @@ const Swatch: React.FC<{ hex: string; name: string; use: string; tall?: boolean;
 /* ── Content ────────────────────────────────────────────────────────────── */
 
 const auras: { tone: AuraTone; name: string; means: string; stops: string[] }[] = [
-  { tone: 'forest', name: 'Forest', means: 'Human OS and apps for your customers. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
-  { tone: 'ember', name: 'Ember', means: 'Studio, custom builds. Human OS apps for your care team.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
-  { tone: 'slate', name: 'Slate', means: 'Trust, safety and developers. Human OS apps for developers.', stops: ['#E2A98C', '#8597A3', '#6B8193'] },
+  { tone: 'forest', name: 'Forest', means: 'NostaviaOS and apps for your customers. Health readings.', stops: ['#2C6638', '#9DBF88', '#ECE5A6'] },
+  { tone: 'ember', name: 'Ember', means: 'Studio, custom builds. NostaviaOS apps for your care team.', stops: ['#EC8C66', '#C99D88', '#6A8396'] },
+  { tone: 'slate', name: 'Slate', means: 'Trust, safety and developers. NostaviaOS apps for developers.', stops: ['#E2A98C', '#8597A3', '#6B8193'] },
   { tone: 'deep', name: 'Deep', means: 'The closing call to action. Large tiles with text.', stops: ['#24592F', '#4F8B50', '#E3DC9A'] },
-  { tone: 'sun', name: 'Sun', means: 'Nostavia Labs and Human OS packs. Readings such as blood oxygen.', stops: ['#CDBFB3', '#E0B155', '#E4C83A'] },
+  { tone: 'sun', name: 'Sun', means: 'Nostavia Labs and NostaviaOS packs. Readings such as blood oxygen.', stops: ['#CDBFB3', '#E0B155', '#E4C83A'] },
   { tone: 'honey', name: 'Honey', means: 'Measurements and tracked readings.', stops: ['#A9A07C', '#E0B673', '#E59A45'] },
   { tone: 'sage', name: 'Sage', means: 'The clinical board.', stops: ['#C2A594', '#B3AD8C', '#98B882'] },
   { tone: 'mist', name: 'Mist', means: 'Quiet panels. The only tone with dark text.', stops: ['#F6F3EA', '#E7E6D8', '#D9E2C4'] },
@@ -172,7 +172,7 @@ const auras: { tone: AuraTone; name: string; means: string; stops: string[] }[] 
 const principles = [
   { t: 'One canvas, one sheet', b: 'Warm light canvas underneath. Every box without colour is a white sheet with one hairline.' },
   { t: 'Colour lives in aura', b: 'Colour appears only inside aura gradients: large tiles, or small chips for icons.' },
-  { t: 'Tones mean something', b: 'Forest is Human OS, ember is Studio, slate is trust and developers, deep closes.' },
+  { t: 'Tones mean something', b: 'Forest is NostaviaOS, ember is Studio, slate is trust and developers, deep closes.' },
   { t: 'Honey marks the reading', b: 'Yellow is for data points and short rules. Never a fill, never a dot before text.' },
   { t: 'One section head', b: 'Index and label over a honey rule, a light title with a grey second half.' },
   { t: 'Light, tight type', b: 'Urbanist, set light and tight. One size per level, everywhere.' },
@@ -226,13 +226,13 @@ const Contents = () => (
           Calm, exact, <Em>and unmistakably ours.</Em>
         </h2>
         <p className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-fg/60">
-          Nostavia makes health AI for health businesses: Human OS, health AI modules you switch on, and Studio, custom products we build with you. The look is a health dashboard at rest: a quiet light canvas, thin type, and colour that only appears where a reading is being taken.
+          Nostavia makes health AI for health businesses: NostaviaOS, health AI modules you switch on, and Studio, custom products we build with you. The look is a health dashboard at rest: a quiet light canvas, thin type, and colour that only appears where a reading is being taken.
         </p>
         <p className="mt-4 max-w-[48ch] text-[14px] leading-relaxed text-fg/60">
           Use this theme as it is. When something new is needed, build it from these parts before inventing a new one.
         </p>
         <AuraTile tone="deep" className="mt-auto flex h-[220px] flex-col p-5">
-          <TileHead label="Human OS · Sample data" arrow />
+          <TileHead label="NostaviaOS · Sample data" arrow />
           <div className="mt-auto flex items-end justify-between">
             <Reading value="34" unit="years" />
             <Helix className="h-[60px] w-[240px]" />
@@ -355,7 +355,7 @@ const ColourProduct = () => (
     <Head index="03" label="Colour" title={<>Product and <Em>status colours.</Em></>} intro="Flat colours for what gradients cannot do: charts, status, small text on light grounds. Status colours are only ever for status." />
     <div className="mt-8 grid grid-cols-4 gap-4">
       <Swatch hex="#1F4A28" name="Forest 900" use="Deep text on light green, chart ends." dark />
-      <Swatch hex="#2F6A3B" name="Forest 700" use="Human OS in flat use: charts, icons." dark />
+      <Swatch hex="#2F6A3B" name="Forest 700" use="NostaviaOS in flat use: charts, icons." dark />
       <Swatch hex="#5E9A5C" name="Forest 500" use="Chart fills, progress." dark />
       <Swatch hex="#A9C691" name="Forest 300" use="Soft fills, positive ranges." />
     </div>
@@ -546,7 +546,7 @@ const Parts = () => (
       </AuraTile>
       <div className="col-span-4 sheet p-6">
         <p className="t-label text-fg/45">Section label</p>
-        <div className="mt-5"><Label index="03">Human OS · Modules</Label></div>
+        <div className="mt-5"><Label index="03">NostaviaOS · Modules</Label></div>
         <p className="mt-5 t-label text-fg/45">Text link</p>
         <div className="mt-3"><TextLink to="/">Visit the Trust Center</TextLink></div>
         <p className="mt-5 t-label text-fg/45">Sample note</p>
@@ -716,7 +716,7 @@ const AgreementSheet = () => (
         ))}
       </div>
       {[
-        ['1', 'What this agreement covers', 'This agreement sets out how Nostavia processes personal and health data on the customer’s behalf when the customer uses Human OS or a Studio build.'],
+        ['1', 'What this agreement covers', 'This agreement sets out how Nostavia processes personal and health data on the customer’s behalf when the customer uses NostaviaOS or a Studio build.'],
         ['2', 'Where data is kept', 'Data is kept in the region the customer works in. Each customer’s data is kept apart from every other customer’s.'],
         ['3', 'People in charge', 'Nostavia supports the customer’s work. It does not make clinical decisions; clinicians do.'],
       ].map(([n, t, b]) => (
@@ -896,7 +896,7 @@ const Words = () => (
             'Write for the customer: labs, clinics, hospitals, wellness and health apps.',
             'Say what it does for them: “Lab reports patients understand.”',
             'Use sentence case everywhere, including buttons and labels.',
-            'Name products exactly: Human OS, Studio. Bees by their job only.',
+            'Name products exactly: NostaviaOS, Studio. Bees by their job only.',
             'Mark every product view “Sample data”.',
             'Carry the safety line where we describe what Nostavia does.',
           ].map((t) => (

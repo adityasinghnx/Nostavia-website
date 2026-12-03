@@ -11,9 +11,9 @@ import { HiveMark, Wordmark } from '../ui/marks';
 import { Vessel } from '../aura/art';
 import { EASE } from '../ui/motion';
 
-/* The Human OS dropdown, in the order of the page. */
+/* The NostaviaOS dropdown, in the order of the page. */
 const humanOsMenu = [
-  { anchor: 'whats-new', name: 'What’s new in Human OS 27', line: 'Apps on one engine, editions, the console and a record of results.' },
+  { anchor: 'whats-new', name: 'What’s new in NostaviaOS 27', line: 'Apps on one engine, editions, the console and a record of results.' },
   { anchor: 'what-it-does', name: 'What it does', line: 'Your data turned into action under your brand, and a record of what happened next.' },
   { anchor: 'how-it-works', name: 'How it fits together', line: 'Editions and apps on top. One engine underneath.' },
   { anchor: 'editions', name: 'Editions', line: editions.map((e) => e.name).join(', ') },
@@ -50,14 +50,14 @@ const HumanOsMenu: React.FC<{ onNavigate: () => void; withBanner?: boolean }> = 
       >
         <Vessel className="!absolute right-4 bottom-4 h-[110px] w-[66px] opacity-80" />
         <div>
-          <p className="t-label text-fg/75">Human OS 27</p>
+          <p className="t-label text-fg/75">NostaviaOS 27</p>
           <p className="mt-3 text-[23px] leading-tight tracking-[-0.025em]">
             Health AI <span className="em">you switch on</span>
           </p>
           <p className="mt-2 text-[13.5px] text-fg/80 leading-relaxed max-w-[24ch]">One engine for health businesses. Switch on the apps you need, under your brand.</p>
         </div>
         <span className="inline-flex items-center gap-2 text-[13.5px] text-fg">
-          Explore Human OS 27 <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          Explore NostaviaOS 27 <Arrow diagonal className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </Link>
       <ul className="grid grid-cols-2 gap-1 p-2">
@@ -175,7 +175,7 @@ export const Nav: React.FC = () => {
             <Wordmark tone="dark" className="h-[20px] sm:h-[21px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block absolute left-1/2 -translate-x-[calc(50%+44px)]">
+          <nav aria-label="Main" className="hidden lg:block absolute left-1/2 -translate-x-[calc(50%+24px)]">
             <ul className="flex items-center" onMouseLeave={() => setHover(null)}>
               {nav.map((item) => {
                 const itemMenu = MENUS[item.to] ?? null;

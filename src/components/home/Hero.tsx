@@ -11,8 +11,8 @@ import { ArcScale, Cone, Helix, Orb, Vessel } from '../aura/art';
 import { AuraTile, Hotspot, IconSquare, Reading, SampleNote, TileHead } from '../aura/kit';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * The hero is a Human OS screen: a person seen through frosted glass with
- * readings pinned to them, the next step Human OS took from those readings
+ * The hero is a NostaviaOS screen: a person seen through frosted glass with
+ * readings pinned to them, the next step NostaviaOS took from those readings
  * (an app, what it did under the client's brand, and what happened), and a
  * wall of reading tiles beside. Three views on the left rail (heart,
  * metabolic, sleep) turn slowly on their own until someone picks one.
@@ -36,7 +36,7 @@ type Mode = {
   icon: React.ElementType;
   spots: Spot[];
   notes: { icon: React.ElementType; name: string; state: string }[];
-  /** What Human OS did with these readings: the app (a live one), the step, and what happened. */
+  /** What NostaviaOS did with these readings: the app (a live one), the step, and what happened. */
   next: { app: string; step: string; result: string };
 };
 
@@ -147,7 +147,7 @@ const BodyPanel: React.FC = () => {
         })}
       </div>
 
-      {/* The next step: what Human OS did with these readings, and what happened */}
+      {/* The next step: what NostaviaOS did with these readings, and what happened */}
       <div className="absolute bottom-5 left-5 z-[3] w-[50%] max-w-[290px] sm:bottom-auto sm:left-auto sm:right-7 sm:top-7 sm:w-[290px]">
         <AnimatePresence mode="wait">
           <motion.div
@@ -251,8 +251,8 @@ const ReadingWall: React.FC = () => (
       <Cone className="mx-auto mt-auto h-[96px] w-[92px]" />
     </AuraTile>
 
-    <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore Human OS 27" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
-      <TileHead label="Human OS 27" arrow />
+    <AuraTile tone="mist" to={HUMAN_OS_PATH} label="Explore NostaviaOS 27" className="col-span-2 sm:col-span-2 flex h-full min-h-[150px] flex-col justify-between p-4">
+      <TileHead label="NostaviaOS 27" arrow />
       <p className="text-[15px] leading-snug text-fg/80">
         Every reading turned into the next step, under your brand.
       </p>

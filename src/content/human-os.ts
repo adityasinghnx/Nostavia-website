@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
- * Human OS (2 Dec 2026), from the Human OS overview. One engine for health
+ * NostaviaOS (2 Dec 2026), from the NostaviaOS overview. One engine for health
  * businesses: data in, action under the client's brand, and a record of what
  * happened next. Clients choose an edition, add packs, switch on apps and set
  * them up in the console. The engine underneath is the same for every client.
@@ -16,9 +16,9 @@ import type { AuraTone } from '../components/aura/kit';
 export const HUMAN_OS_PATH = '/human-os';
 
 /* Launch, 25 Dec 2026: the product's full name on its first mention on every page (navigation,
-   page titles and meta). After that, "Human OS" on its own is fine. */
+   page titles and meta). After that, "NostaviaOS" on its own is fine. */
 export const HUMAN_OS_VERSION = '27';
-export const PRODUCT_NAME = `Nostavia Human OS ${HUMAN_OS_VERSION}`;
+export const PRODUCT_NAME = `NostaviaOS ${HUMAN_OS_VERSION}`;
 export const LAUNCH_BANNER = `Introducing ${PRODUCT_NAME}`;
 
 /** App status tags. A "Coming in 2027" app is never described as available. */
@@ -28,16 +28,16 @@ export const COMING_TAG = 'Coming in 2027';
 export const HUMAN_OS_TITLE = 'One engine for *health businesses.*';
 
 export const HUMAN_OS_INTRO =
-  'Labs, clinics, hospitals and health apps sit on more health data than ever. Human OS turns it into action: the right patient invited back, the right programme started, and a record of what happened next. All under your brand.';
+  'Labs, clinics, hospitals and health apps sit on more health data than ever. NostaviaOS turns it into action: the right patient invited back, the right programme started, and a record of what happened next. All under your brand.';
 
 export const HUMAN_OS_DESCRIPTION =
-  'Nostavia Human OS 27 is one health AI engine with apps you switch on: smart reports, re-test reminders, a health companion, front-desk agents and more, all under your brand.';
+  'NostaviaOS 27 is one health AI engine with apps you switch on: smart reports, re-test reminders, a health companion, front-desk agents and more, all under your brand.';
 
 /* ── What it does: the loop, from data to a recorded result ── */
 
 export const flow = {
   data: { title: 'Your data', items: ['Lab reports', 'Wearables', 'Records', 'Meal photos', 'Calls'] },
-  engine: { title: 'Human OS', items: ['Understands it', 'Sees what is coming', 'Decides the next step'] },
+  engine: { title: 'NostaviaOS', items: ['Understands it', 'Sees what is coming', 'Decides the next step'] },
   action: { title: 'Action, under your brand', items: ['The right patient invited back', 'The right programme started', 'A brief before every visit'] },
   result: { title: 'What happened next', items: ['Re-test booked', 'Result recorded', 'Shown to your leadership'] },
   loop: 'Every app records what happened after each action, so value is measured, not promised.',
@@ -192,10 +192,10 @@ export const blocks = [
   { title: 'Trust', short: 'Safe and compliant', body: 'Consent, safety, data residency, audits and AI testing.', better: 'Its safety record' },
 ];
 
-/* ── What's new in Human OS 27 (founders to confirm each item counts as new in this release) ── */
+/* ── What's new in NostaviaOS 27 (founders to confirm each item counts as new in this release) ── */
 
 export const whatsNew = {
-  intro: 'Human OS 27 makes everything Human OS does an app on one engine: ready for your industry, set up without code, and measured after every action.',
+  intro: 'NostaviaOS 27 makes everything the platform does an app on one engine: ready for your industry, set up without code, and measured after every action.',
   lead: { title: 'Apps, on one engine', body: 'Every capability is now an app you switch on. Start with one and add more from your console, with no new build.' },
   tiles: [
     { title: 'Editions', body: 'A ready set of apps for labs, clinics and longevity, hospitals, and health apps.' },
@@ -215,7 +215,7 @@ export const whatsNew = {
 export const worksWith = [
   { title: 'Brings in', items: ['Lab reports and PDFs', 'Health records', 'Wearables and glucose monitors', 'Meal photos', 'Calls and voice'] },
   { title: 'Reaches people on', items: ['Your own app', 'Our white-label app', 'WhatsApp', 'Voice calls', 'SMS'] },
-  { title: 'Builds on', items: ['The Human OS SDK', 'APIs', 'A developer sandbox', 'Your console'] },
+  { title: 'Builds on', items: ['The NostaviaOS SDK', 'APIs', 'A developer sandbox', 'Your console'] },
 ];
 
 /* ── Getting started ── */

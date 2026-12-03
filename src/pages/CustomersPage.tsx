@@ -53,7 +53,7 @@ const TypeSection: React.FC<{ c: CustomerType; i: number }> = ({ c, i }) => {
                 </ul>
               </div>
               <div>
-                <p className="t-label text-fg/45">Human OS apps that come with it</p>
+                <p className="t-label text-fg/45">NostaviaOS apps that come with it</p>
                 <ul className="mt-4 flex flex-col gap-3">
                   {getEdition(c.edition).comesWith.map((a) => (
                     <li key={a} className="text-[15.5px] text-fg/80">

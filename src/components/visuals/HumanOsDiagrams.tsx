@@ -9,8 +9,8 @@ import { Orb } from '../aura/art';
 import { AppName } from '../page/HumanOsKit';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * The two Human OS diagrams, built as HTML so every word stays readable.
- *   ActionFlow    what it does: your data, Human OS, action under your brand,
+ * The two NostaviaOS diagrams, built as HTML so every word stays readable.
+ *   ActionFlow    what it does: your data, NostaviaOS, action under your brand,
  *                 what happened next, and the loop back
  *   StackDiagram  how it fits together: what you choose on top, what powers
  *                 it underneath, and the record of results down the side
@@ -132,7 +132,7 @@ export const StackDiagram: React.FC<{ className?: string }> = ({ className }) =>
         </Link>
         <Link to="/developers" className="flex-1 basis-[240px] rounded-[6px] border border-fg/[0.1] bg-white px-4 py-3 hover:border-fg/25 transition-colors">
           <span className="block text-[14.5px] text-fg">Developer platform</span>
-          <span className="mt-0.5 block text-[13px] leading-snug text-fg/55">APIs, SDKs and a sandbox to build on Human OS</span>
+          <span className="mt-0.5 block text-[13px] leading-snug text-fg/55">APIs, SDKs and a sandbox to build on NostaviaOS</span>
         </Link>
       </Layer>
 

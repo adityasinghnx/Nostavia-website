@@ -14,7 +14,7 @@ const portalIcons: Record<(typeof portal)[number]['id'], LucideIcon> = {
   usage: BarChart3,
 };
 
-/* Home: Human OS inside your own product. A sample call on the slate aura, and the SDK Portal in four sheets. */
+/* Home: NostaviaOS inside your own product. A sample call on the slate aura, and the SDK Portal in four sheets. */
 export const DevelopersSection: React.FC<{ index?: string }> = ({ index = '05' }) => (
   <section id="developers" data-theme="canvas" aria-labelledby="developers-title" className="relative isolate py-[clamp(4.25rem,10vw,9.5rem)]">
     <div className="wrap">
@@ -22,8 +22,8 @@ export const DevelopersSection: React.FC<{ index?: string }> = ({ index = '05' }
         id="developers-title"
         index={index}
         label="Developers"
-        title="Human OS, *inside your own product.*"
-        intro="Add Smart Report, Companion and Health Score to your own product with the Human OS SDK. Keys, docs and usage live in the SDK Portal."
+        title="NostaviaOS, *inside your own product.*"
+        intro="Add Smart Report, Companion and Health Score to your own product with the NostaviaOS SDK. Keys, docs and usage live in the SDK Portal."
         link={{ to: DEVELOPERS_PATH, label: 'Build with Nostavia' }}
       />
 

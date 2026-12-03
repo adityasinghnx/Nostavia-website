@@ -31,7 +31,7 @@ import { ArcScale, Cone, Globe, Helix, Vessel } from '../components/aura/art';
 import { cn } from '../lib/cn';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * Human OS, read the way a buyer reads it: what it does, how it is built, is
+ * NostaviaOS, read the way a buyer reads it: what it does, how it is built, is
  * it for my business, what can I switch on, how do we start, can I trust it.
  * Enough to decide to talk; the detail is for the conversation.
  * Copy in src/content/human-os.ts.
@@ -62,7 +62,7 @@ const useLegacyAnchors = () => {
 
 const HumanOsPage: React.FC = () => {
   useSeo({
-    title: 'Nostavia Human OS 27: one engine for health businesses',
+    title: 'NostaviaOS 27: one engine for health businesses',
     description: HUMAN_OS_DESCRIPTION,
     path: HUMAN_OS_PATH,
   });
@@ -74,7 +74,7 @@ const HumanOsPage: React.FC = () => {
       <div aria-hidden="true" className="h-9" />
       {/* Hero */}
       <PageHero
-        label="Human OS 27"
+        label="NostaviaOS 27"
         lockup={<VersionLockup />}
         display
         title={HUMAN_OS_TITLE}
@@ -94,14 +94,14 @@ const HumanOsPage: React.FC = () => {
         }
       />
 
-      {/* 01 What's new in Human OS 27 */}
+      {/* 01 What's new in NostaviaOS 27 */}
       <Section id="whats-new" theme="white" labelledBy="new-title" className="scroll-mt-16">
         <div className="wrap">
-          <SectionHead id="new-title" index="01" label="What’s new" title="What’s new in *Human OS 27.*" intro={whatsNew.intro} />
+          <SectionHead id="new-title" index="01" label="What’s new" title="What’s new in *NostaviaOS 27.*" intro={whatsNew.intro} />
           <div className="grid lg:grid-cols-12 gap-1.5">
             <Reveal className="lg:col-span-6">
               <AuraTile tone="forest" scrim="top" className="flex h-full min-h-[380px] flex-col p-6 md:p-8">
-                <TileHead label="New in Human OS 27" />
+                <TileHead label="New in NostaviaOS 27" />
                 <h3 className="mt-6 text-[clamp(1.7rem,2.6vw,2.3rem)] leading-[1.05] tracking-[-0.03em] font-[400]">{whatsNew.lead.title}</h3>
                 <p className="mt-3 max-w-[44ch] text-[15.5px] leading-relaxed text-fg/90">{whatsNew.lead.body}</p>
                 <div className="flex flex-1 items-end justify-center pt-10">
@@ -119,7 +119,7 @@ const HumanOsPage: React.FC = () => {
             </ul>
           </div>
           <Reveal className="mt-10">
-            <p className="t-label text-fg/45">Also in Human OS 27</p>
+            <p className="t-label text-fg/45">Also in NostaviaOS 27</p>
             <ul className="mt-4 grid border-t border-fg/[0.1] md:grid-cols-2 md:gap-x-12">
               {whatsNew.also.map((a) => (
                 <li key={a.name} className="grid gap-1 border-b border-fg/[0.1] py-4 sm:grid-cols-[220px_1fr] sm:gap-6">
@@ -140,7 +140,7 @@ const HumanOsPage: React.FC = () => {
             index="02"
             label="What it does"
             title="From your data *to a result you can see.*"
-            intro="Human OS reads what you already have, works out what should happen next, does it under your name, and records what happened."
+            intro="NostaviaOS reads what you already have, works out what should happen next, does it under your name, and records what happened."
           />
           <ActionFlow />
         </div>
@@ -248,7 +248,7 @@ const HumanOsPage: React.FC = () => {
             index="06"
             label="Set up"
             title="Set up, *not built.*"
-            intro="Your brand, programmes, protocols, outreach messages and dashboards are set up in the console, without code. Need something unique? Studio builds it for you, on Human OS."
+            intro="Your brand, programmes, protocols, outreach messages and dashboards are set up in the console, without code. Need something unique? Studio builds it for you, on NostaviaOS."
             link={{ to: STUDIO_PATH, label: 'Explore Studio' }}
           />
           <div id="works-with" className="scroll-mt-28">
@@ -316,7 +316,7 @@ const HumanOsPage: React.FC = () => {
         </div>
       </Section>
 
-      <FinalCta label="Human OS 27" title="See Human OS 27 *on a real report.*" body="" primary={{ label: TRY_LABEL, href: portalLink('human-os') }} link={TALK} />
+      <FinalCta label="NostaviaOS 27" title="See NostaviaOS 27 *on a real report.*" body="" primary={{ label: TRY_LABEL, href: portalLink('human-os') }} link={TALK} />
     </>
   );
 };

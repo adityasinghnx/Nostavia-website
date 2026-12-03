@@ -5,7 +5,7 @@ import { Card, DASH_HI, Dial, RoundButton } from './ClinicDashboard';
 import { Layer, PlaneShadow, Scene } from './Scene3D';
 
 /* ─────────────────────────────────────────────────────────────────────────────
- * Human OS, as a tilted stage built from the same pieces as the clinic
+ * NostaviaOS, as a tilted stage built from the same pieces as the clinic
  * dashboard: a lab's report lies on the plane, and what the modules work out
  * from it floats above: biological age on a dial, and the modules switched on,
  * in a dark stacked card. Sample data.
@@ -178,7 +178,7 @@ export const HumanOsScene: React.FC<{ className?: string }> = ({ className }) =>
     upscale
     rotate={{ x: 16, y: -20, z: 4 }}
     className={className}
-    label="Sample Human OS output for a lab: a report with 26 of 28 results in a healthy range and an HbA1c trend, biological age on a dial, and the apps switched on."
+    label="Sample NostaviaOS output for a lab: a report with 26 of 28 results in a healthy range and an HbA1c trend, biological age on a dial, and the apps switched on."
   >
     <Layer x={30} y={56} w={330} h={470}>
       <Report />

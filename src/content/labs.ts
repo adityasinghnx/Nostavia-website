@@ -5,7 +5,7 @@
  * the page, the menu and footer links, and the sitemap entry.
  *
  * Always "Nostavia Labs" in full where it is introduced: on its own, "Labs" can read as
- * diagnostic labs, who are customers of Human OS.
+ * diagnostic labs, who are customers of NostaviaOS.
  * ──────────────────────────────────────────────────────────────────────────── */
 
 import type { AuraTone } from '../components/aura/kit';
@@ -14,11 +14,11 @@ import { RECOUNT_PATH } from './recount';
 export const LABS = 'Nostavia Labs';
 /** Also in the main menu (`nav` in site.ts). */
 export const LABS_PATH = '/labs';
-/** Labs' tone in the design system: warm amber, apart from Human OS (forest) and Studio (ember). */
+/** Labs' tone in the design system: warm amber, apart from NostaviaOS (forest) and Studio (ember). */
 export const LABS_TONE: AuraTone = 'sun';
 
 export const LABS_SUB =
-  'Nostavia Labs is where we build health products for people, not businesses. We try ideas quickly, release them small, and keep what helps. Each one runs on Human OS, the same health AI that health businesses use.';
+  'Nostavia Labs is where we build health products for people, not businesses. We try ideas quickly, release them small, and keep what helps. Each one runs on NostaviaOS, the same health AI that health businesses use.';
 
 export type LabsProduct = {
   id: string;

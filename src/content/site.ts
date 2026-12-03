@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────────
  * Site-wide content and switches. Brief: docs/website-structure.md.
  *
- * Positioning (owner, 23 Oct 2026; Human OS model updated 2 Dec 2026): the products are Human OS (one health AI engine with apps you switch on) and
+ * Positioning (owner, 23 Oct 2026; NostaviaOS model updated 2 Dec 2026): the products are NostaviaOS (one health AI engine with apps you switch on) and
  * Studio (custom products). Hive is how you use them, with AI Bees doing the
- * routine work; Human OS can also be used inside your own app through the API.
+ * routine work; NostaviaOS can also be used inside your own app through the API.
  *
  * Never on the site: dates, EHR, LIS, app or module counts, prices,
  * customer names, certifications, internal Hive words, Bee names, comparisons
@@ -27,18 +27,18 @@ export const FLAGS = {
 
 /** Draft one-liner, awaiting approval. */
 export const ONE_LINER = FLAGS.SHOW_HIVE
-  ? 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Nostavia Human OS 27, one engine with apps you switch on, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia makes health AI for labs, clinics, hospitals and health apps: Nostavia Human OS 27, one engine with apps you switch on, and custom products from Studio.';
+  ? 'Health AI for labs, clinics, hospitals and health apps: NostaviaOS 27, one engine with apps you switch on, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Health AI for labs, clinics, hospitals and health apps: NostaviaOS 27, one engine with apps you switch on, and custom products from Studio.';
 
-/** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears only in main headlines (this one and the Human OS page title), never as a product or menu item. */
+/** Hero headline, set by Aditya on 24 Oct 2026. "Superintelligence" appears only in main headlines (this one and the NostaviaOS page title), never as a product or menu item. */
 export const HERO_HEADLINE = 'The superintelligence *behind modern healthcare.*';
 
 export const HERO_SUB = FLAGS.SHOW_HIVE
-  ? 'Human OS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need. In Hive, AI Bees run the routine work.'
-  : 'Human OS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need.';
+  ? 'NostaviaOS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need. In Hive, AI Bees run the routine work.'
+  : 'NostaviaOS turns your lab reports, wearables and calls into the next step, under your brand: the right patient invited back, the right programme started, and a record of what happened. Studio builds anything else you need.';
 
 export const nav = [
-  { label: 'Nostavia Human OS 27', to: '/human-os' },
+  { label: 'NostaviaOS 27', to: '/human-os' },
   { label: STUDIO, to: STUDIO_PATH },
   { label: 'Labs', to: '/labs' },
   { label: 'Hive', to: '/hive' },
@@ -87,8 +87,8 @@ export const programmes = [
 ];
 
 export const ABOUT = FLAGS.SHOW_HIVE
-  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in Human OS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
-  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in Human OS, and custom products from Studio, while your people stay in charge.';
+  ? 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in NostaviaOS, custom products from Studio, and Hive, where AI Bees run the routine work while your people stay in charge.'
+  : 'Nostavia Technologies Pvt. Ltd. makes health AI for health businesses: apps you switch on in NostaviaOS, and custom products from Studio, while your people stay in charge.';
 
 /** Safety line used under any section that describes what Nostavia does. */
 export const SAFETY_LINE = 'Nostavia supports your team’s work. It does not make clinical decisions; clinicians do.';

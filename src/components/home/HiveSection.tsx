@@ -9,7 +9,7 @@ import { Label, TextLink } from '../ui/primitives';
 import { Reveal, SplitHeading } from '../ui/motion';
 import { HiveMark } from '../ui/marks';
 
-/* Hive on the homepage: how you run Human OS and your Studio builds. The workspace, the Bees, and the three ways of working. */
+/* Hive on the homepage: how you run NostaviaOS and your Studio builds. The workspace, the Bees, and the three ways of working. */
 
 export const HiveSection: React.FC<{ index?: string }> = ({ index = '05' }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ export const HiveSection: React.FC<{ index?: string }> = ({ index = '05' }) => {
             <SplitHeading id="hive-title" className="t-h2 mt-6 max-w-[14ch]" text="One workspace. Bees do the routine work." />
           </div>
           <Reveal className="lg:col-span-5 flex flex-col gap-6">
-            <p className="t-lead text-fg/60 text-pretty">Hive is how your team uses Human OS and your {STUDIO} builds. AI Bees take on the routine work across your systems, and ask a person before anything important.</p>
+            <p className="t-lead text-fg/60 text-pretty">Hive is how your team uses NostaviaOS and your {STUDIO} builds. AI Bees take on the routine work across your systems, and ask a person before anything important.</p>
             <TextLink to="/hive">See how Hive works</TextLink>
           </Reveal>
         </div>

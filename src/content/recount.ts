@@ -70,8 +70,8 @@ export const recountStory: { screen: RecountScreen; label: string; title: string
 export const recountConsult = [
   {
     label: 'Before',
-    title: 'Human OS prepares the brief.',
-    body: 'In clinics that use Nostavia, Human OS turns reports and history into a one-page brief before every consultation.',
+    title: 'NostaviaOS prepares the brief.',
+    body: 'In clinics that use NostaviaOS, it turns reports and history into a one-page brief before every consultation.',
   },
   {
     label: 'During',

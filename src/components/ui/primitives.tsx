@@ -133,7 +133,7 @@ export const Section: React.FC<{
   </section>
 );
 
-/* ── Status dot for Human OS modules ── */
+/* ── Status dot for NostaviaOS modules ── */
 
 export const StatusDot: React.FC<{ status: 'live' | 'next' | 'vision'; className?: string }> = ({ status, className }) => (
   <span

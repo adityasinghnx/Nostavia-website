@@ -22,7 +22,7 @@ import { ScaledFrame } from '../visuals/ScaledFrame';
 const [humanOs, studio] = products;
 const [hive, api] = ways;
 
-/* Five Human OS apps as readings pinned to one turning globe: one engine, the apps around it.
+/* Five NostaviaOS apps as readings pinned to one turning globe: one engine, the apps around it.
    Drawn at a fixed size and scaled to the tile; on phones it becomes a plain list. */
 const orbitApps = (['smart-report', 'health-score', 'companion', 'care-loop', 'front-desk'] as AppSlug[]).map(getApp);
 const W = 600;
@@ -40,7 +40,7 @@ const FamilyOrbit: React.FC = () => {
   return (
     <>
       <div className="hidden sm:block mx-auto w-full max-w-[680px]">
-        <ScaledFrame width={W} height={H} upscale label="Human OS apps around one engine: Smart Report, Health Score and Trajectory, Companion, Re-Test and Care Loop, and Front Desk Agent.">
+        <ScaledFrame width={W} height={H} upscale label="NostaviaOS apps around one engine: Smart Report, Health Score and Trajectory, Companion, Re-Test and Care Loop, and Front Desk Agent.">
           <div className="relative h-full w-full">
             <Globe dot={false} className="absolute left-[190px] top-[40px] h-[220px] w-[220px]" />
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible">
@@ -111,7 +111,7 @@ export const OfferSection: React.FC<{ index?: string }> = ({ index = '01' }) => 
         index={index}
         label="What we offer"
         title={FLAGS.SHOW_HIVE ? 'Two products. One place *to run them.*' : 'Two products, *one health AI underneath.*'}
-        intro={FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Switch on what already exists in Human OS, and have Studio build what does not.'}
+        intro={FLAGS.SHOW_HIVE ? 'Start with what is ready, have us build what is not, and run all of it the same way.' : 'Switch on what already exists in NostaviaOS, and have Studio build what does not.'}
         className="!mb-12 md:!mb-16"
       />
 

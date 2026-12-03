@@ -43,8 +43,8 @@ const MeadowBanner: React.FC = () => {
 
 const HivePage: React.FC = () => {
   useSeo({
-    title: 'Hive: how you run Human OS and Studio | Nostavia',
-    description: `Hive is how your team uses Human OS and your ${STUDIO} builds. ${HIVE_SUB}`,
+    title: 'Hive: how you run NostaviaOS and Studio | Nostavia',
+    description: `Hive is how your team uses NostaviaOS and your ${STUDIO} builds. ${HIVE_SUB}`,
     path: '/hive',
   });
 
@@ -56,7 +56,7 @@ const HivePage: React.FC = () => {
         title="One workspace. *Bees do the routine work.*"
         intro={
           <>
-            Hive is how your team uses Human OS and your {STUDIO} builds. {HIVE_SUB}
+            Hive is how your team uses NostaviaOS and your {STUDIO} builds. {HIVE_SUB}
           </>
         }
         actions={

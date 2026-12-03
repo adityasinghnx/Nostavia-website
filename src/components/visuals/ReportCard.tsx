@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/cn';
 import { ScaledFrame } from './ScaledFrame';
 
-/* A Human OS report: every marker explained in plain language, under the lab's own brand. Sample data.
+/* A NostaviaOS report: every marker explained in plain language, under the lab's own brand. Sample data.
    Drawn in the aura style: a white sheet, two reading tiles, markers on hairline scales. */
 
 const markers = [
@@ -23,7 +23,7 @@ const GRAIN =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.3 -0.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 
 export const ReportCard: React.FC<{ className?: string; upscale?: boolean }> = ({ className, upscale }) => (
-  <ScaledFrame width={520} height={560} className={className} upscale={upscale} label="Sample Human OS report: biological age, heart risk and four lab markers, each explained in plain language.">
+  <ScaledFrame width={520} height={560} className={className} upscale={upscale} label="Sample NostaviaOS report: biological age, heart risk and four lab markers, each explained in plain language.">
     <div className="h-full w-full rounded-[10px] bg-white p-5 font-sans text-left text-[#151515] shadow-[0_50px_90px_-50px_rgba(0,0,0,0.35),0_12px_30px_-20px_rgba(0,0,0,0.2)] ring-1 ring-black/[0.04]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">

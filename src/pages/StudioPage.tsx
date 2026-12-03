@@ -18,7 +18,7 @@ const buildIcons = [Smartphone, LayoutDashboard, Globe, Mic];
 const StudioPage: React.FC = () => {
   useSeo({
     title: `${STUDIO}: custom health products, in your brand | Nostavia`,
-    description: STUDIO_SUB.replace('on Human OS', 'on Nostavia Human OS 27'),
+    description: STUDIO_SUB.replace('on NostaviaOS', 'on NostaviaOS 27'),
     path: STUDIO_PATH,
   });
 

@@ -142,7 +142,7 @@ const RecountPage: React.FC = () => {
                 <p className="t-label text-accent">{c.label}</p>
                 <h3 className="mt-8 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-[1.05] tracking-[-0.03em]">{c.title}</h3>
                 <p className="mt-4 text-[16px] leading-relaxed text-fg/60 max-w-[38ch]">{c.body}</p>
-                {i === 0 && <TextLink to={HUMAN_OS_PATH} className="mt-6">See Human OS 27</TextLink>}
+                {i === 0 && <TextLink to={HUMAN_OS_PATH} className="mt-6">See NostaviaOS 27</TextLink>}
               </Reveal>
             ))}
           </ol>

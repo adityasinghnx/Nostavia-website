@@ -13,7 +13,7 @@ export interface CustomerType {
   helps: string[];
   /** Bees most likely in a suggested starting team. */
   bees: BeeId[];
-  /** The Human OS edition for this kind of business. */
+  /** The NostaviaOS edition for this kind of business. */
   edition: EditionId;
 }
 
@@ -44,7 +44,7 @@ export const customerTypes: CustomerType[] = [
     short: 'Health apps',
     photo: '/photos/industry-wellness.jpg',
     headline: 'Health intelligence inside your product.',
-    helps: ['Health intelligence inside your product', 'One app at a time, through the Human OS SDK', 'No new app release to add one'],
+    helps: ['Health intelligence inside your product', 'One app at a time, through the NostaviaOS SDK', 'No new app release to add one'],
     bees: ['questions', 'reports'],
     edition: 'apps',
   },
