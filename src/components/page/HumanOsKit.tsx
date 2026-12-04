@@ -62,13 +62,13 @@ export const AppNames: React.FC<{ names: string[]; tagClassName?: string }> = ({
 );
 
 /**
- * The NostaviaOS version lockup: the platform name in light type with OS in bold, and the release
+ * The NostaviaOS version lockup: the platform name in light type, and the release
  * number large and thin in the forest aura. For light surfaces only.
  */
 export const VersionLockup: React.FC<{ size?: 'md' | 'lg'; className?: string }> = ({ size = 'lg', className }) => (
   <span role="img" aria-label={`NostaviaOS ${HUMAN_OS_VERSION}`} className={cn('inline-flex items-baseline gap-[0.22em] leading-none', className)}>
     <span aria-hidden="true" className={cn('font-[380] tracking-[-0.03em] text-fg', size === 'lg' ? 'text-[clamp(1.5rem,2.2vw,2rem)]' : 'text-[clamp(1.25rem,1.8vw,1.6rem)]')}>
-      Nostavia<span className="font-[650]">OS</span>
+      NostaviaOS
     </span>
     {/* Padding on the right so the gradient, clipped to the type, never cuts the last numeral */}
     <span aria-hidden="true" className={cn('version-aura pr-[0.1em] font-[300] tracking-[-0.04em]', size === 'lg' ? 'text-[clamp(2.4rem,3.6vw,3.3rem)]' : 'text-[clamp(2rem,2.9vw,2.6rem)]')}>
